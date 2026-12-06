@@ -8,6 +8,7 @@
     :root {
       --green-dark: #14532d;
       --green-main: #166534;
+      --green-bright: #16a34a;
       --green-light: #dcfce7;
       --red-main: #dc2626;
       --red-light: #fee2e2;
@@ -22,130 +23,817 @@
       --border: #e2e8f0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px; display: flex; justify-content: center; }
-    .app { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 12px; padding-bottom: 32px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 36px;
+    }
 
     /* Header */
     .header {
       background: linear-gradient(135deg, var(--green-dark), var(--green-main));
-      color: #fff; border-radius: 16px; padding: 16px;
-      display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.2);
+      color: #fff;
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.22);
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .logo-box {
-      width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.15);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .brand h1 { font-size: 15px; font-weight: 800; letter-spacing: 0.3px; }
-    .brand p { font-size: 11px; color: #bbf7d0; margin-top: 2px; font-weight: 600; }
-    .btn-admin {
-      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
-      color: #fff; padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+
+    .brand h1 {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: #bbf7d0;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-header:active {
+      transform: scale(0.97);
     }
 
     /* Card */
     .card {
-      background: var(--card); border-radius: 16px; padding: 16px;
-      border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Auth / Activation Banner */
+    .auth-banner {
+      text-align: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .auth-badge {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .auth-banner h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .auth-banner p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    /* Photo Uploader on Activation */
+    .photo-upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+    }
+
+    .photo-preview-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 2.5px solid var(--green-main);
+      background: var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--green-dark);
+    }
+
+    .photo-preview-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .btn-pick-photo {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-pick-photo:hover {
+      border-color: var(--green-main);
+      color: var(--green-dark);
+    }
+
+    .photo-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .switch-auth-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .btn-link-auth {
+      background: none;
+      border: none;
+      color: var(--green-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Sheet URL section at bottom of Activation Form */
+    .sheet-url-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .field-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* Post-activation next step box */
+    .post-activation-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--green-light);
+      border: 1px solid #86efac;
+      text-align: center;
+    }
+
+    .post-activation-box p {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .btn-go-login {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Employee Profile Banner on Attendance Screen */
+    .emp-profile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .emp-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid var(--green-main);
+      background: var(--green-light);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .avatar-initials {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .emp-meta {
+      min-width: 0;
+    }
+
+    .emp-name-locked {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .emp-role-badge {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .emp-lock-note {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .btn-mini-logout {
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #fecaca;
+      background: var(--red-light);
+      color: #991b1b;
+      flex-shrink: 0;
     }
 
     /* Clock */
-    .clock-box { text-align: center; }
-    .date-text { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .time-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin-top: 4px; }
-    .time-text { font-size: 34px; font-weight: 800; color: var(--green-dark); font-variant-numeric: tabular-nums; }
-    .wib-badge { background: var(--amber-light); color: var(--amber-main); font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 6px; }
+    .clock-box {
+      text-align: center;
+    }
+
+    .date-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .time-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .time-text {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--green-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wib-badge {
+      background: var(--amber-light);
+      color: var(--amber-main);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
     .sheet-pill {
-      display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
-      background: var(--green-light); color: var(--green-dark); font-size: 11px; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .sheet-pill.warn {
+      background: var(--amber-light);
+      color: #92400e;
     }
 
     /* GPS Section */
-    .gps-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .gps-status-wrap { display: flex; align-items: center; gap: 10px; }
+    .gps-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .gps-status-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .gps-dot {
-      width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-      background: var(--amber-light); color: var(--amber-main); flex-shrink: 0; font-weight: 800;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--amber-light);
+      color: var(--amber-main);
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 12px;
     }
-    .gps-dot.ok { background: var(--green-light); color: var(--green-main); }
-    .gps-dot.err { background: var(--red-light); color: var(--red-main); }
-    .gps-title { font-size: 14px; font-weight: 800; }
-    .gps-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .gps-dot.ok {
+      background: var(--green-light);
+      color: var(--green-main);
+    }
+
+    .gps-dot.err {
+      background: var(--red-light);
+      color: var(--red-main);
+    }
+
+    .gps-title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .gps-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .coords-bar {
-      margin-top: 10px; padding: 8px 10px; background: #f8fafc; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 11px; color: var(--muted); display: flex; justify-content: space-between;
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
     }
+
     .btn-gps {
-      width: 100%; margin-top: 10px; padding: 11px; border: none; border-radius: 10px;
-      background: var(--blue-main); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: var(--blue-main);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .btn-gps:active { opacity: 0.9; }
+
+    .btn-gps:active {
+      opacity: 0.92;
+    }
+
     .gps-help {
-      display: none; margin-top: 8px; padding: 10px; border-radius: 10px;
-      background: var(--red-light); color: #991b1b; font-size: 12px; line-height: 1.45;
+      display: none;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--red-light);
+      color: #991b1b;
+      font-size: 12px;
+      line-height: 1.45;
     }
 
     /* Form */
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .sec-head h2 { font-size: 15px; font-weight: 800; }
-    .status-chip { font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: #e2e8f0; color: #334155; }
-    .status-chip.in { background: var(--amber-light); color: var(--amber-main); }
-    .status-chip.done { background: var(--green-light); color: var(--green-dark); }
-
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #334155; }
-    .field input, .field select {
-      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px;
-      font-size: 14px; background: #fff; color: var(--text); outline: none;
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
     }
-    .field input:focus, .field select:focus { border-color: var(--green-main); }
-    .field input:disabled, .field select:disabled { background: #f1f5f9; color: var(--muted); }
+
+    .sec-head h2 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .status-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .status-chip.in {
+      background: var(--amber-light);
+      color: var(--amber-main);
+    }
+
+    .status-chip.done {
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--green-main);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap input {
+      padding-right: 44px;
+    }
+
+    .btn-toggle-pass {
+      position: absolute;
+      right: 8px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .check-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green-main);
+    }
 
     /* Shift Summary Box */
     .shift-box {
-      display: none; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; margin-bottom: 12px; font-size: 12px;
+      display: none;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
     }
-    .shift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
-    .shift-item span { display: block; color: var(--muted); font-size: 11px; }
-    .shift-item strong { font-size: 13px; color: var(--text); }
 
-    /* Main Action Button */
-    .btn-absen {
-      width: 100%; padding: 15px; border: none; border-radius: 12px;
-      font-size: 15px; font-weight: 800; letter-spacing: 0.4px; color: #fff;
-      background: #94a3b8; cursor: not-allowed; transition: 0.15s;
+    .shift-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
     }
-    .btn-absen.ready-in { background: var(--green-main); cursor: pointer; box-shadow: 0 4px 12px rgba(22, 101, 52, 0.28); }
-    .btn-absen.ready-out { background: var(--red-main); cursor: pointer; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28); }
-    .btn-absen:active:not(:disabled) { transform: scale(0.99); }
+
+    .shift-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .shift-item strong {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn-primary-full {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--green-main);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 101, 52, 0.24);
+    }
+
+    .btn-primary-full:active {
+      transform: scale(0.99);
+    }
+
+    .btn-absen {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #fff;
+      background: #94a3b8;
+      cursor: not-allowed;
+      transition: 0.15s;
+    }
+
+    .btn-absen.ready-in {
+      background: var(--green-bright);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-absen.ready-out {
+      background: var(--red-main);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+    }
+
+    .btn-absen:active:not(:disabled) {
+      transform: scale(0.99);
+    }
 
     .btn-reset-shift {
-      display: none; width: 100%; margin-top: 8px; padding: 10px; border: 1px solid var(--border);
-      background: #fff; color: var(--muted); border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    /* Toast / Alert */
+    /* Toast */
     .toast {
-      display: none; padding: 12px; border-radius: 12px; font-size: 13px; font-weight: 700; text-align: center;
+      display: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
     }
-    .toast.ok { display: block; background: var(--green-light); color: var(--green-dark); border: 1px solid #86efac; }
-    .toast.err { display: block; background: var(--red-light); color: #991b1b; border: 1px solid #fca5a5; }
+
+    .toast.ok {
+      display: block;
+      background: var(--green-light);
+      color: var(--green-dark);
+      border: 1px solid #86efac;
+    }
+
+    .toast.err {
+      display: block;
+      background: var(--red-light);
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
 
     /* Modal Admin */
     .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6);
-      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+      overflow-y: auto;
     }
-    .modal-bg.open { display: flex; }
-    .modal { background: #fff; width: 100%; max-width: 420px; border-radius: 16px; padding: 18px; }
-    .modal h3 { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
-    .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
-    .btn-sec { flex: 1; padding: 11px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; font-weight: 700; cursor: pointer; }
-    .btn-pri { flex: 1; padding: 11px; border-radius: 10px; border: none; background: var(--green-main); color: #fff; font-weight: 700; cursor: pointer; }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 16px;
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--green-main);
+      color: #fff;
+      border-color: var(--green-main);
+    }
+
+    .acc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      font-size: 12px;
+    }
+
+    .acc-mini-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--green-dark);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .acc-mini-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-sec {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-pri {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      background: var(--green-main);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -163,82 +851,204 @@
           <p>TALUN - GARUT</p>
         </div>
       </div>
-      <button class="btn-admin" onclick="openAdmin()">Admin</button>
-    </div>
-
-    <!-- Jam Realtime -->
-    <div class="card clock-box">
-      <div class="date-text" id="dateText">MEMUAT TANGGAL...</div>
-      <div class="time-row">
-        <div class="time-text" id="clockText">00:00:00</div>
-        <span class="wib-badge">WIB</span>
+      <div class="header-actions">
+        <button type="button" class="btn-header" id="btnLogoutTop" style="display:none;" onclick="logoutEmployee()">Ganti Akun</button>
+        <button type="button" class="btn-header" onclick="openAdmin()">Admin</button>
       </div>
-      <div class="sheet-pill">● Terhubung ke Sheet ABSENSI</div>
     </div>
 
-    <!-- Lokasi GPS -->
-    <div class="card">
-      <div class="gps-top">
-        <div class="gps-status-wrap">
-          <div class="gps-dot" id="gpsDot">GPS</div>
-          <div>
-            <div class="gps-title" id="gpsTitle">Mendeteksi Lokasi GPS...</div>
-            <div class="gps-sub" id="gpsSub">Pastikan izin lokasi browser diaktifkan</div>
+    <!-- ========================================================= -->
+    <!-- HALAMAN 1: AKTIVASI / DAFTAR AKUN KARYAWAN                -->
+    <!-- ========================================================= -->
+    <div class="card" id="activationView" style="display:none;">
+      <div class="auth-banner">
+        <span class="auth-badge">Aktivasi Pertama Kali</span>
+        <h2>Aktivasi &amp; Daftar Akun Karyawan</h2>
+        <p>Daftarkan foto, nama lengkap, bagian, dan buat password bebas agar data absensi selalu selaras di Google Sheet.</p>
+      </div>
+
+      <form id="activationForm" onsubmit="handleActivation(event)">
+        <!-- Upload Foto Karyawan saat Pendaftaran -->
+        <div class="photo-upload-box">
+          <div class="photo-preview-circle">
+            <img id="regPhotoPreview" alt="Preview Foto Karyawan" />
+            <svg id="regPhotoPlaceholder" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <label class="btn-pick-photo" for="regPhotoInput">📷 Upload Foto Karyawan</label>
+          <input type="file" id="regPhotoInput" accept="image/*" style="display:none;" onchange="handleRegPhotoSelect(event)" />
+          <span class="photo-hint" id="regPhotoStatus">Foto otomatis dikompres agar ringan (Opsional)</span>
+        </div>
+
+        <div class="field">
+          <label for="regName">Nama Lengkap Karyawan *</label>
+          <input type="text" id="regName" placeholder="Contoh: UDI / Ujang Syamsu" required />
+        </div>
+
+        <div class="field">
+          <label for="regRoleSelect">Jabatan / Bagian *</label>
+          <select id="regRoleSelect" onchange="toggleRegCustomRole()">
+            <option value="OPERATION">OPERATION</option>
+            <option value="Op">Op</option>
+            <option value="CEO">CEO</option>
+            <option value="GUDANG">GUDANG</option>
+            <option value="SOPIR / PENGIRIMAN">SOPIR / PENGIRIMAN</option>
+            <option value="ADMIN">ADMIN</option>
+            <option value="LAINNYA">Lainnya (Ketik manual)...</option>
+          </select>
+          <input type="text" id="regRoleCustom" placeholder="Ketik jabatan / bagian Anda..." style="display:none; margin-top:8px;" />
+        </div>
+
+        <div class="field">
+          <label for="regPassword">Password Bebas *</label>
+          <div class="password-wrap">
+            <input type="password" id="regPassword" placeholder="Buat password untuk login..." required />
+            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('regPassword', this)">Lihat</button>
           </div>
         </div>
+
+        <button type="submit" class="btn-primary-full">Daftar &amp; Aktifkan Akun</button>
+
+        <!-- Kolom URL Google Sheet tepat di bagian paling bawah form daftar & aktivasi -->
+        <div class="sheet-url-box">
+          <div class="field" style="margin-bottom:0;">
+            <label for="regSheetUrl">URL Google Sheet (Google Apps Script Web App)</label>
+            <input
+              type="url"
+              id="regSheetUrl"
+              placeholder="https://script.google.com/macros/s/.../exec"
+              oninput="syncSheetUrlFromActivation(this.value)"
+            />
+            <div class="field-note">
+              Otomatis tersimpan untuk pengiriman data Check-In &amp; Check-Out ke Google Sheet.
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="post-activation-box" id="postActivationBox">
+        <p id="postActivationMsg">Akun berhasil diaktifkan!</p>
+        <button type="button" class="btn-go-login" onclick="goToLoginAfterActivation()">Lanjut ke Halaman Login</button>
       </div>
-      <div class="coords-bar">
-        <span id="coordText">Lat: -, Lng: -</span>
-        <span id="radiusLabel">Radius Maks: 100m</span>
+
+      <div class="switch-auth-wrap" id="backToLoginWrap">
+        <button type="button" class="btn-link-auth" onclick="showLoginView()">Sudah punya akun? Masuk di sini</button>
       </div>
-      <button class="btn-gps" onclick="requestGPS()">📍 Izinkan & Cek Lokasi Sekarang</button>
-      <div class="gps-help" id="gpsHelp"></div>
     </div>
 
-    <!-- Form Absensi -->
-    <div class="card">
-      <div class="sec-head">
-        <h2>Absensi Karyawan</h2>
-        <span class="status-chip" id="statusChip">BELUM CHECK-IN</span>
+    <!-- ========================================================= -->
+    <!-- HALAMAN 2: LOGIN KARYAWAN (BERSIH TANPA DAFTAR AKUN)      -->
+    <!-- ========================================================= -->
+    <div class="card" id="loginView" style="display:none;">
+      <div class="auth-banner">
+        <h2>Login Akun Karyawan</h2>
+        <p>Masuk dengan Nama Karyawan &amp; Password untuk membuka halaman absensi</p>
       </div>
 
-      <div class="field">
-        <label>Nama Karyawan *</label>
-        <input type="text" id="namaInput" placeholder="Contoh: UDI / Ujang Syamsu" oninput="updateButtonState()" />
-      </div>
-
-      <div class="field">
-        <label>Jabatan / Bagian *</label>
-        <select id="jabatanInput" onchange="toggleCustomJabatan()">
-          <option value="OPERATION">OPERATION</option>
-          <option value="Op">Op (Operator)</option>
-          <option value="CEO">CEO</option>
-          <option value="GUDANG">GUDANG</option>
-          <option value="SOPIR / PENGIRIMAN">SOPIR / PENGIRIMAN</option>
-          <option value="ADMIN">ADMIN</option>
-          <option value="LAINNYA">Lainnya (Ketik Manual)...</option>
-        </select>
-        <input type="text" id="jabatanCustom" placeholder="Ketik jabatan / bagian..." style="display:none; margin-top:8px;" />
-      </div>
-
-      <div class="field">
-        <label>Catatan (Opsional)</label>
-        <input type="text" id="catatanInput" placeholder="Otomatis terisi OT jika lembur > 8 jam" />
-      </div>
-
-      <!-- Info Shift Aktif -->
-      <div class="shift-box" id="shiftBox">
-        <strong style="color:var(--green-dark);">Ringkasan Absensi Hari Ini</strong>
-        <div class="shift-grid">
-          <div class="shift-item"><span>Tanggal</span><strong id="infoTanggal">-</strong></div>
-          <div class="shift-item"><span>Jam Check-In</span><strong id="infoIn">-</strong></div>
-          <div class="shift-item"><span>Jam Check-Out</span><strong id="infoOut">-</strong></div>
-          <div class="shift-item"><span>Total Kerja / Lembur</span><strong id="infoDurasi">-</strong></div>
+      <form onsubmit="handleLogin(event)">
+        <div class="field">
+          <label for="loginName">Nama Karyawan *</label>
+          <input type="text" id="loginName" placeholder="Masukkan nama karyawan terdaftar..." autocomplete="username" required />
         </div>
+
+        <div class="field">
+          <label for="loginPassword">Password *</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" placeholder="Masukkan password akun..." autocomplete="current-password" required />
+            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('loginPassword', this)">Lihat</button>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="rememberSession" checked />
+          <span>Ingat sesi login di perangkat ini</span>
+        </label>
+
+        <button type="submit" class="btn-primary-full">Masuk ke Halaman Absensi</button>
+      </form>
+
+      <div class="switch-auth-wrap">
+        <button type="button" class="btn-link-auth" onclick="showActivationView()">Daftar / Aktivasi Akun Baru</button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 3: ABSENSI KARYAWAN (SETELAH BERHASIL LOGIN)      -->
+    <!-- ========================================================= -->
+    <div id="attendanceView" style="display:none; flex-direction:column; gap:12px;">
+      <!-- Jam Realtime -->
+      <div class="card clock-box">
+        <div class="date-text" id="dateText">MEMUAT TANGGAL...</div>
+        <div class="time-row">
+          <div class="time-text" id="clockText">00:00:00</div>
+          <span class="wib-badge">WIB</span>
+        </div>
+        <div class="sheet-pill" id="sheetStatusPill">● Terhubung ke Google Sheet</div>
       </div>
 
-      <button class="btn-absen" id="btnAbsen" disabled onclick="handleAbsen()">MENUNGGU LOKASI GPS...</button>
-      <button class="btn-reset-shift" id="btnResetShift" onclick="resetShift()">Mulai Shift Baru</button>
+      <!-- Lokasi GPS -->
+      <div class="card">
+        <div class="gps-top">
+          <div class="gps-status-wrap">
+            <div class="gps-dot" id="gpsDot">GPS</div>
+            <div>
+              <div class="gps-title" id="gpsTitle">Mendeteksi Lokasi GPS...</div>
+              <div class="gps-sub" id="gpsSub">Pastikan izin lokasi browser diaktifkan</div>
+            </div>
+          </div>
+        </div>
+        <div class="coords-bar">
+          <span id="coordText">Lat: -, Lng: -</span>
+          <span id="radiusLabel">Radius Maks: 100m</span>
+        </div>
+        <button type="button" class="btn-gps" onclick="requestGPS()">📍 Izinkan &amp; Cek Lokasi Sekarang</button>
+        <div class="gps-help" id="gpsHelp"></div>
+      </div>
+
+      <!-- Kartu Profil Karyawan Terkunci & Form Absen -->
+      <div class="card">
+        <div class="sec-head">
+          <h2>Absensi Karyawan</h2>
+          <span class="status-chip" id="statusChip">BELUM CHECK-IN</span>
+        </div>
+
+        <!-- Profil Karyawan Terkunci + Foto -->
+        <div class="emp-profile">
+          <div class="emp-left">
+            <div class="avatar-wrap" id="empAvatarWrap">
+              <img id="empAvatarImg" alt="Foto Karyawan" />
+              <span class="avatar-initials" id="empAvatarInitials">KR</span>
+            </div>
+            <div class="emp-meta">
+              <div class="emp-name-locked" id="empDisplayName">-</div>
+              <span class="emp-role-badge" id="empDisplayRole">-</span>
+              <div class="emp-lock-note">Nama &amp; Bagian terkunci sesuai akun</div>
+            </div>
+          </div>
+          <button type="button" class="btn-mini-logout" onclick="logoutEmployee()">Ganti Akun / Logout</button>
+        </div>
+
+        <div class="field">
+          <label for="catatanInput">Catatan (Opsional)</label>
+          <input type="text" id="catatanInput" placeholder="Otomatis terisi OT jika lembur &gt; 8 jam" />
+        </div>
+
+        <!-- Info Shift Aktif -->
+        <div class="shift-box" id="shiftBox">
+          <strong style="color:var(--green-dark);">Ringkasan Absensi Hari Ini</strong>
+          <div class="shift-grid">
+            <div class="shift-item"><span>Tanggal</span><strong id="infoTanggal">-</strong></div>
+            <div class="shift-item"><span>Jam Check-In</span><strong id="infoIn">-</strong></div>
+            <div class="shift-item"><span>Jam Check-Out</span><strong id="infoOut">-</strong></div>
+            <div class="shift-item"><span>Total Kerja / Lembur</span><strong id="infoDurasi">-</strong></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-absen" id="btnAbsen" disabled onclick="handleAbsen()">MENUNGGU LOKASI GPS...</button>
+        <button type="button" class="btn-reset-shift" id="btnResetShift" onclick="resetShift()">Mulai Shift Baru</button>
+      </div>
     </div>
 
     <div class="toast" id="toastBox"></div>
@@ -247,48 +1057,80 @@
   <!-- Modal Pengaturan Admin -->
   <div class="modal-bg" id="adminModal">
     <div class="modal">
-      <h3>Pengaturan Lokasi Pabrik</h3>
-      <div class="field">
-        <label>Latitude Pabrik (Talun - Garut)</label>
-        <input type="number" step="any" id="cfgLat" />
+      <h3>Panel Admin Pabrik</h3>
+
+      <div class="modal-tabs">
+        <button type="button" class="tab-btn active" id="tabLokasiBtn" onclick="switchAdminTab('lokasi')">Lokasi &amp; Sheet</button>
+        <button type="button" class="tab-btn" id="tabAkunBtn" onclick="switchAdminTab('akun')">Akun Terdaftar</button>
       </div>
-      <div class="field">
-        <label>Longitude Pabrik (Talun - Garut)</label>
-        <input type="number" step="any" id="cfgLng" />
+
+      <!-- Tab 1: Lokasi & Google Sheet -->
+      <div id="tabLokasiContent">
+        <div class="field">
+          <label for="cfgLat">Latitude Pabrik (Talun - Garut)</label>
+          <input type="number" step="any" id="cfgLat" />
+        </div>
+        <div class="field">
+          <label for="cfgLng">Longitude Pabrik (Talun - Garut)</label>
+          <input type="number" step="any" id="cfgLng" />
+        </div>
+        <button type="button" class="btn-gps" style="margin-top:0; margin-bottom:12px;" onclick="useCurrentAsOffice()">
+          📌 Pakai Titik GPS Saya Sekarang sebagai Pabrik
+        </button>
+        <div class="field">
+          <label for="cfgRadius">Radius Maksimal (Meter)</label>
+          <input type="number" id="cfgRadius" />
+        </div>
+        <div class="field">
+          <label for="cfgUrl">URL Google Sheet (Google Apps Script Web App)</label>
+          <input type="url" id="cfgUrl" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-sec" onclick="closeAdmin()">Tutup</button>
+          <button type="button" class="btn-pri" onclick="saveAdmin()">Simpan Pengaturan</button>
+        </div>
       </div>
-      <button class="btn-gps" style="margin-top:0; margin-bottom:12px;" onclick="useCurrentAsOffice()">
-        📌 Pakai Titik GPS Saya Sekarang sebagai Pabrik
-      </button>
-      <div class="field">
-        <label>Radius Maksimal (Meter)</label>
-        <input type="number" id="cfgRadius" />
-      </div>
-      <div class="field">
-        <label>URL Google Apps Script</label>
-        <input type="text" id="cfgUrl" />
-      </div>
-      <div class="modal-actions">
-        <button class="btn-sec" onclick="closeAdmin()">Batal</button>
-        <button class="btn-pri" onclick="saveAdmin()">Simpan</button>
+
+      <!-- Tab 2: Kelola Akun Karyawan -->
+      <div id="tabAkunContent" style="display:none;">
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+          Daftar akun yang telah diaktivasi di perangkat ini:
+        </p>
+        <div id="adminAccountList"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-sec" onclick="closeAdmin()">Tutup</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    // URL Google Apps Script Anda
+    // Konfigurasi Default UD BERAS JASMINE TALUN - GARUT
     var DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDbWk8dN6IUbtLUDsY5pl5bdm_JWz7ExJHIvy6SODv4enPVISVttAVNBw7L2kIq57svg/exec";
-    // Koordinat default area Talun, Garut (silakan kunci titik pasnya via tombol Admin saat di pabrik)
     var DEFAULT_LAT = -7.2165;
     var DEFAULT_LNG = 107.9015;
     var DEFAULT_RADIUS = 100;
 
+    var ACCOUNTS_KEY = "bj_registered_accounts_v2";
+    var SESSION_KEY = "bj_active_session_v2";
+
+    // Penyimpanan aman dengan fallback memori jika localStorage diblokir
     var memStore = {};
     function safeGet(k, def) {
-      try { var v = localStorage.getItem(k); return v !== null ? v : def; }
-      catch (e) { return memStore[k] !== undefined ? memStore[k] : def; }
+      try {
+        var v = localStorage.getItem(k);
+        return v !== null ? v : def;
+      } catch (e) {
+        return memStore[k] !== undefined ? memStore[k] : def;
+      }
     }
+
     function safeSet(k, v) {
-      try { localStorage.setItem(k, v); } catch (e) { memStore[k] = v; }
+      try {
+        localStorage.setItem(k, v);
+      } catch (e) {
+        memStore[k] = v;
+      }
     }
 
     var config = {
@@ -298,13 +1140,294 @@
       url: safeGet("bj_url", DEFAULT_SCRIPT_URL)
     };
 
+    function syncSheetUrlInputs() {
+      var val = config.url || DEFAULT_SCRIPT_URL;
+      var regInput = document.getElementById("regSheetUrl");
+      var cfgInput = document.getElementById("cfgUrl");
+      if (regInput) regInput.value = val;
+      if (cfgInput) cfgInput.value = val;
+
+      var pill = document.getElementById("sheetStatusPill");
+      if (pill) {
+        if (val.trim()) {
+          pill.className = "sheet-pill";
+          pill.textContent = "● Terhubung ke Google Sheet";
+        } else {
+          pill.className = "sheet-pill warn";
+          pill.textContent = "● URL Google Sheet belum diatur";
+        }
+      }
+    }
+
+    function syncSheetUrlFromActivation(val) {
+      var trimmed = (val || "").trim();
+      config.url = trimmed;
+      safeSet("bj_url", trimmed);
+      var cfgInput = document.getElementById("cfgUrl");
+      if (cfgInput) cfgInput.value = trimmed;
+      syncSheetUrlInputs();
+    }
+
+    function getAccounts() {
+      var raw = safeGet(ACCOUNTS_KEY, "");
+      if (!raw) return [];
+      try {
+        var arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAccounts(arr) {
+      safeSet(ACCOUNTS_KEY, JSON.stringify(arr));
+      renderAdminAccounts();
+    }
+
+    var activeUser = null; // { name, role, photo }
+    var lastActivatedName = "";
+    var regPhotoBase64 = "";
     var userLat = null;
     var userLng = null;
     var isInsideArea = false;
     var currentDistance = null;
     var isSubmitting = false;
 
-    // Format Tanggal DD/MM/YYYY sesuai sheet (contoh: 01/01/2027)
+    function togglePasswordVisibility(inputId, btnEl) {
+      var inp = document.getElementById(inputId);
+      if (!inp) return;
+      if (inp.type === "password") {
+        inp.type = "text";
+        btnEl.textContent = "Sembunyi";
+      } else {
+        inp.type = "password";
+        btnEl.textContent = "Lihat";
+      }
+    }
+
+    function getInitials(name) {
+      var parts = (name || "KR").trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function renderAvatar(imgEl, initialsEl, name, photoData) {
+      initialsEl.textContent = getInitials(name);
+      if (photoData) {
+        imgEl.src = photoData;
+        imgEl.style.display = "block";
+        initialsEl.style.display = "none";
+      } else {
+        imgEl.removeAttribute("src");
+        imgEl.style.display = "none";
+        initialsEl.style.display = "block";
+      }
+    }
+
+    // Kompres foto via Canvas max 250x250px agar ringan
+    function compressImageToBase64(file, callback) {
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          var maxDim = 250;
+          var w = img.width;
+          var h = img.height;
+          if (w > h) {
+            if (w > maxDim) {
+              h = Math.round(h * (maxDim / w));
+              w = maxDim;
+            }
+          } else {
+            if (h > maxDim) {
+              w = Math.round(w * (maxDim / h));
+              h = maxDim;
+            }
+          }
+          var canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        img.onerror = function() {
+          callback(ev.target.result);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleRegPhotoSelect(e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById("regPhotoStatus").textContent = "Mengompres foto...";
+      compressImageToBase64(file, function(base64) {
+        regPhotoBase64 = base64;
+        var prev = document.getElementById("regPhotoPreview");
+        var ph = document.getElementById("regPhotoPlaceholder");
+        prev.src = base64;
+        prev.style.display = "block";
+        ph.style.display = "none";
+        document.getElementById("regPhotoStatus").textContent = "Foto siap disimpan ✓";
+      });
+    }
+
+    function toggleRegCustomRole() {
+      var val = document.getElementById("regRoleSelect").value;
+      document.getElementById("regRoleCustom").style.display = val === "LAINNYA" ? "block" : "none";
+    }
+
+    function showActivationView() {
+      syncSheetUrlInputs();
+      document.getElementById("activationView").style.display = "block";
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("attendanceView").style.display = "none";
+      document.getElementById("btnLogoutTop").style.display = "none";
+      document.getElementById("toastBox").className = "toast";
+
+      var hasExisting = getAccounts().length > 0;
+      document.getElementById("backToLoginWrap").style.display = hasExisting ? "block" : "none";
+    }
+
+    function showLoginView(prefillName) {
+      document.getElementById("activationView").style.display = "none";
+      document.getElementById("loginView").style.display = "block";
+      document.getElementById("attendanceView").style.display = "none";
+      document.getElementById("btnLogoutTop").style.display = "none";
+      if (prefillName) {
+        document.getElementById("loginName").value = prefillName;
+        document.getElementById("loginPassword").value = "";
+        document.getElementById("loginPassword").focus();
+      }
+    }
+
+    function goToLoginAfterActivation() {
+      document.getElementById("postActivationBox").style.display = "none";
+      showLoginView(lastActivatedName);
+    }
+
+    function handleActivation(e) {
+      e.preventDefault();
+      var name = document.getElementById("regName").value.trim();
+      var roleSel = document.getElementById("regRoleSelect").value;
+      var role = roleSel === "LAINNYA"
+        ? (document.getElementById("regRoleCustom").value.trim() || "KARYAWAN")
+        : roleSel;
+      var pass = document.getElementById("regPassword").value;
+      var sheetUrlInput = document.getElementById("regSheetUrl").value.trim();
+
+      if (!name) {
+        showToast("Nama lengkap karyawan wajib diisi!", false);
+        return;
+      }
+      if (!pass) {
+        showToast("Password wajib diisi!", false);
+        return;
+      }
+
+      // Simpan URL Google Sheet dari kolom bawah form aktivasi
+      config.url = sheetUrlInput || DEFAULT_SCRIPT_URL;
+      safeSet("bj_url", config.url);
+      syncSheetUrlInputs();
+
+      var accounts = getAccounts();
+      var exists = accounts.some(function(acc) {
+        return acc.name.toLowerCase() === name.toLowerCase();
+      });
+      if (exists) {
+        showToast("Nama '" + name + "' sudah terdaftar! Silakan masuk lewat halaman Login.", false);
+        return;
+      }
+
+      accounts.push({
+        name: name,
+        role: role,
+        password: pass,
+        photo: regPhotoBase64 || ""
+      });
+      saveAccounts(accounts);
+
+      lastActivatedName = name;
+
+      // Reset input form aktivasi namun pertahankan URL Google Sheet
+      document.getElementById("regName").value = "";
+      document.getElementById("regRoleSelect").value = "OPERATION";
+      document.getElementById("regRoleCustom").value = "";
+      document.getElementById("regRoleCustom").style.display = "none";
+      document.getElementById("regPassword").value = "";
+      document.getElementById("regPassword").type = "password";
+      document.getElementById("regPhotoInput").value = "";
+      regPhotoBase64 = "";
+      document.getElementById("regPhotoPreview").style.display = "none";
+      document.getElementById("regPhotoPlaceholder").style.display = "block";
+      document.getElementById("regPhotoStatus").textContent = "Foto otomatis dikompres agar ringan (Opsional)";
+
+      document.getElementById("postActivationMsg").textContent = "Akun '" + name + "' (" + role + ") berhasil diaktifkan & URL Google Sheet tersimpan!";
+      document.getElementById("postActivationBox").style.display = "block";
+      document.getElementById("backToLoginWrap").style.display = "block";
+
+      showToast("Aktivasi berhasil! Klik 'Lanjut ke Halaman Login' untuk masuk.", true);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      var nameInput = document.getElementById("loginName").value.trim();
+      var passInput = document.getElementById("loginPassword").value;
+      var remember = document.getElementById("rememberSession").checked;
+
+      var accounts = getAccounts();
+      var found = accounts.find(function(acc) {
+        return acc.name.toLowerCase() === nameInput.toLowerCase() && acc.password === passInput;
+      });
+
+      if (!found) {
+        showToast("Nama karyawan atau password salah!", false);
+        return;
+      }
+
+      activeUser = { name: found.name, role: found.role, photo: found.photo || "" };
+      if (remember) {
+        safeSet(SESSION_KEY, JSON.stringify(activeUser));
+      } else {
+        safeSet(SESSION_KEY, "");
+      }
+
+      document.getElementById("loginPassword").value = "";
+      document.getElementById("toastBox").className = "toast";
+      enterAttendanceScreen();
+      showToast("Selamat datang, " + activeUser.name + "!", true);
+    }
+
+    function logoutEmployee() {
+      activeUser = null;
+      safeSet(SESSION_KEY, "");
+      document.getElementById("toastBox").className = "toast";
+      showLoginView("");
+    }
+
+    function enterAttendanceScreen() {
+      document.getElementById("activationView").style.display = "none";
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("attendanceView").style.display = "flex";
+      document.getElementById("btnLogoutTop").style.display = "inline-block";
+
+      syncSheetUrlInputs();
+      document.getElementById("empDisplayName").textContent = activeUser.name;
+      document.getElementById("empDisplayRole").textContent = activeUser.role;
+      renderAvatar(
+        document.getElementById("empAvatarImg"),
+        document.getElementById("empAvatarInitials"),
+        activeUser.name,
+        activeUser.photo
+      );
+
+      renderUIState();
+      requestGPS();
+    }
+
+    // Format Tanggal DD/MM/YYYY
     function getFormattedDate(d) {
       var dd = String(d.getDate()).padStart(2, "0");
       var mm = String(d.getMonth() + 1).padStart(2, "0");
@@ -312,9 +1435,9 @@
       return dd + "/" + mm + "/" + yyyy;
     }
 
-    // Format Jam HH:MM sesuai sheet (contoh: 8:00 atau 18:00)
+    // Format Jam HH:MM
     function getFormattedTimeShort(d) {
-      var h = d.getHours();
+      var h = String(d.getHours()).padStart(2, "0");
       var m = String(d.getMinutes()).padStart(2, "0");
       return h + ":" + m;
     }
@@ -350,11 +1473,13 @@
 
       help.style.display = "none";
       dot.className = "gps-dot";
+      dot.textContent = "GPS";
       title.textContent = "Meminta Izin & Sinyal GPS...";
       sub.textContent = "Tekan 'Izinkan / Allow' jika muncul pop-up";
 
       if (!navigator.geolocation) {
         dot.className = "gps-dot err";
+        dot.textContent = "✕";
         title.textContent = "Browser Tidak Mendukung GPS";
         sub.textContent = "Gunakan Chrome atau Safari terbaru";
         return;
@@ -369,10 +1494,11 @@
         function(err) {
           isInsideArea = false;
           dot.className = "gps-dot err";
+          dot.textContent = "✕";
           if (err.code === 1) {
             title.textContent = "Izin Lokasi Ditolak";
             sub.textContent = "Akses GPS diblokir oleh browser HP";
-            help.innerHTML = "<strong>Cara membuka izin lokasi:</strong><br>1. Klik ikon gembok / pengaturan di samping alamat website (URL) atas.<br>2. Pilih <b>Izin / Permissions -> Lokasi -> Izinkan</b>, lalu muat ulang halaman.";
+            help.innerHTML = "<strong>Cara membuka izin lokasi:</strong><br>1. Klik ikon gembok / pengaturan di samping alamat website (URL).<br>2. Pilih <b>Izin / Permissions &rarr; Lokasi &rarr; Izinkan</b>, lalu muat ulang halaman.";
             help.style.display = "block";
           } else if (err.code === 2) {
             title.textContent = "Sinyal GPS Tidak Tersedia";
@@ -414,57 +1540,43 @@
       updateButtonState();
     }
 
+    function getShiftKey() {
+      var uname = activeUser ? activeUser.name.toLowerCase().replace(/\s+/g, "_") : "default";
+      return "bj_shift_" + uname;
+    }
+
     function getShiftState() {
-      var raw = safeGet("bj_shift_state", "");
+      if (!activeUser) return null;
+      var raw = safeGet(getShiftKey(), "");
       if (!raw) return null;
       try {
         var st = JSON.parse(raw);
         var today = getFormattedDate(new Date());
         if (st.tanggal !== today) {
-          safeSet("bj_shift_state", "");
+          safeSet(getShiftKey(), "");
           return null;
         }
         return st;
-      } catch (e) { return null; }
-    }
-
-    function toggleCustomJabatan() {
-      var sel = document.getElementById("jabatanInput").value;
-      document.getElementById("jabatanCustom").style.display = sel === "LAINNYA" ? "block" : "none";
-    }
-
-    function getSelectedJabatan() {
-      var sel = document.getElementById("jabatanInput").value;
-      if (sel === "LAINNYA") {
-        return document.getElementById("jabatanCustom").value.trim() || "KARYAWAN";
+      } catch (e) {
+        return null;
       }
-      return sel;
     }
 
     function renderUIState() {
+      if (!activeUser) return;
       var st = getShiftState();
       var chip = document.getElementById("statusChip");
-      var namaEl = document.getElementById("namaInput");
-      var jabEl = document.getElementById("jabatanInput");
-      var customEl = document.getElementById("jabatanCustom");
       var shiftBox = document.getElementById("shiftBox");
       var resetBtn = document.getElementById("btnResetShift");
 
       if (!st) {
         chip.className = "status-chip";
         chip.textContent = "BELUM CHECK-IN";
-        namaEl.disabled = false;
-        jabEl.disabled = false;
-        customEl.disabled = false;
         shiftBox.style.display = "none";
         resetBtn.style.display = "none";
       } else if (st.status === "CHECKED_IN") {
         chip.className = "status-chip in";
         chip.textContent = "SUDAH CHECK-IN (" + st.jamIn + ")";
-        namaEl.value = st.nama;
-        namaEl.disabled = true;
-        jabEl.disabled = true;
-        customEl.disabled = true;
         shiftBox.style.display = "block";
         document.getElementById("infoTanggal").textContent = st.tanggal;
         document.getElementById("infoIn").textContent = st.jamIn;
@@ -474,10 +1586,6 @@
       } else if (st.status === "CHECKED_OUT") {
         chip.className = "status-chip done";
         chip.textContent = "SELESAI SHIFT";
-        namaEl.value = st.nama;
-        namaEl.disabled = true;
-        jabEl.disabled = true;
-        customEl.disabled = true;
         shiftBox.style.display = "block";
         document.getElementById("infoTanggal").textContent = st.tanggal;
         document.getElementById("infoIn").textContent = st.jamIn;
@@ -490,8 +1598,8 @@
 
     function updateButtonState() {
       var btn = document.getElementById("btnAbsen");
+      if (!activeUser) return;
       var st = getShiftState();
-      var nama = document.getElementById("namaInput").value.trim();
 
       if (isSubmitting) {
         btn.disabled = true;
@@ -514,13 +1622,6 @@
         return;
       }
 
-      if (!nama) {
-        btn.disabled = true;
-        btn.className = "btn-absen";
-        btn.textContent = "ISI NAMA KARYAWAN DULU";
-        return;
-      }
-
       btn.disabled = false;
       if (!st) {
         btn.className = "btn-absen ready-in";
@@ -538,7 +1639,12 @@
     }
 
     function handleAbsen() {
-      if (!isInsideArea || isSubmitting) return;
+      if (!activeUser || !isInsideArea || isSubmitting) return;
+      if (!config.url || !config.url.trim()) {
+        showToast("URL Google Sheet belum diatur! Silakan isi di menu Admin atau saat aktivasi.", false);
+        return;
+      }
+
       var now = new Date();
       var tanggal = getFormattedDate(now);
       var jamStr = getFormattedTimeShort(now);
@@ -546,15 +1652,13 @@
 
       var payload = {};
       if (!st) {
-        var nama = document.getElementById("namaInput").value.trim();
-        var jabatan = getSelectedJabatan();
         var catatan = document.getElementById("catatanInput").value.trim();
 
         payload = {
           action: "CHECK_IN",
           tanggal: tanggal,
-          nama: nama,
-          jabatan: jabatan,
+          nama: activeUser.name,
+          jabatan: activeUser.role,
           jam: jamStr,
           status: "HADIR",
           catatan: catatan
@@ -564,19 +1668,19 @@
           var newState = {
             status: "CHECKED_IN",
             tanggal: tanggal,
-            nama: nama,
-            jabatan: jabatan,
+            nama: activeUser.name,
+            jabatan: activeUser.role,
             jamIn: jamStr,
             tsIn: now.getTime()
           };
-          safeSet("bj_shift_state", JSON.stringify(newState));
+          safeSet(getShiftKey(), JSON.stringify(newState));
           document.getElementById("catatanInput").value = "";
           renderUIState();
-          showToast("Check-In berhasil pukul " + jamStr + " WIB!", true);
+          showToast("Check-In (" + activeUser.name + ") berhasil pukul " + jamStr + " WIB!", true);
         });
       } else if (st.status === "CHECKED_IN") {
         var diffMs = Math.max(0, now.getTime() - st.tsIn);
-        var totalJam = Math.round((diffMs / 3600000) * 10) / 10; // pembulatan 1 desimal (misal 8, 10, 15)
+        var totalJam = Math.round((diffMs / 3600000) * 10) / 10;
         if (totalJam < 0.1) totalJam = 0;
         var jamLembur = totalJam > 8 ? Math.round((totalJam - 8) * 10) / 10 : 0;
 
@@ -589,8 +1693,8 @@
         payload = {
           action: "CHECK_OUT",
           tanggal: st.tanggal,
-          nama: st.nama,
-          jabatan: st.jabatan,
+          nama: activeUser.name,
+          jabatan: activeUser.role,
           jamCheckIn: st.jamIn,
           jam: jamStr,
           totalJam: totalJam,
@@ -604,9 +1708,10 @@
           st.jamOut = jamStr;
           st.totalJam = totalJam;
           st.jamLembur = jamLembur;
-          safeSet("bj_shift_state", JSON.stringify(st));
+          safeSet(getShiftKey(), JSON.stringify(st));
+          document.getElementById("catatanInput").value = "";
           renderUIState();
-          showToast("Check-Out berhasil pukul " + jamStr + " WIB! Total kerja: " + totalJam + " jam.", true);
+          showToast("Check-Out (" + activeUser.name + ") berhasil pukul " + jamStr + " WIB!", true);
         });
       }
     }
@@ -625,7 +1730,7 @@
         isSubmitting = false;
         onSuccess();
       })
-      .catch(function(err) {
+      .catch(function() {
         isSubmitting = false;
         updateButtonState();
         showToast("Gagal mengirim data ke Google Sheet. Periksa koneksi internet.", false);
@@ -633,8 +1738,8 @@
     }
 
     function resetShift() {
-      safeSet("bj_shift_state", "");
-      document.getElementById("namaInput").value = "";
+      if (!activeUser) return;
+      safeSet(getShiftKey(), "");
       document.getElementById("catatanInput").value = "";
       document.getElementById("toastBox").className = "toast";
       renderUIState();
@@ -644,14 +1749,26 @@
     function openAdmin() {
       var pin = prompt("Masukkan PIN Admin (Default: 1234):");
       if (pin !== "1234") {
-        if (pin !== null) alert("PIN salah!");
+        if (pin !== null) {
+          showToast("PIN Admin salah!", false);
+        }
         return;
       }
       document.getElementById("cfgLat").value = config.lat;
       document.getElementById("cfgLng").value = config.lng;
       document.getElementById("cfgRadius").value = config.radius;
       document.getElementById("cfgUrl").value = config.url;
+      switchAdminTab("lokasi");
+      renderAdminAccounts();
       document.getElementById("adminModal").classList.add("open");
+    }
+
+    function switchAdminTab(tab) {
+      var isLoc = tab === "lokasi";
+      document.getElementById("tabLokasiBtn").className = "tab-btn" + (isLoc ? " active" : "");
+      document.getElementById("tabAkunBtn").className = "tab-btn" + (!isLoc ? " active" : "");
+      document.getElementById("tabLokasiContent").style.display = isLoc ? "block" : "none";
+      document.getElementById("tabAkunContent").style.display = !isLoc ? "block" : "none";
     }
 
     function closeAdmin() {
@@ -660,33 +1777,111 @@
 
     function useCurrentAsOffice() {
       if (userLat === null || userLng === null) {
-        alert("Lokasi GPS kamu belum terdeteksi. Klik tombol 'Izinkan & Cek Lokasi Sekarang' dulu.");
+        requestGPS();
+        showToast("Lokasi GPS belum terbaca. Meminta izin & deteksi GPS terlebih dahulu...", false);
         return;
       }
       document.getElementById("cfgLat").value = userLat;
       document.getElementById("cfgLng").value = userLng;
-      alert("Koordinat GPS saat ini berhasil disalin ke form pabrik! Tekan Simpan.");
+      showToast("Koordinat GPS saat ini disalin ke form pabrik! Klik Simpan Pengaturan.", true);
     }
 
     function saveAdmin() {
-      config.lat = parseFloat(document.getElementById("cfgLat").value) || DEFAULT_LAT;
-      config.lng = parseFloat(document.getElementById("cfgLng").value) || DEFAULT_LNG;
-      config.radius = parseInt(document.getElementById("cfgRadius").value, 10) || DEFAULT_RADIUS;
-      config.url = document.getElementById("cfgUrl").value.trim() || DEFAULT_SCRIPT_URL;
+      var parsedLat = parseFloat(document.getElementById("cfgLat").value);
+      var parsedLng = parseFloat(document.getElementById("cfgLng").value);
+      var parsedRadius = parseInt(document.getElementById("cfgRadius").value, 10);
+      var parsedUrl = document.getElementById("cfgUrl").value.trim();
+
+      config.lat = isNaN(parsedLat) ? DEFAULT_LAT : parsedLat;
+      config.lng = isNaN(parsedLng) ? DEFAULT_LNG : parsedLng;
+      config.radius = isNaN(parsedRadius) || parsedRadius <= 0 ? DEFAULT_RADIUS : parsedRadius;
+      config.url = parsedUrl;
 
       safeSet("bj_lat", config.lat);
       safeSet("bj_lng", config.lng);
       safeSet("bj_radius", config.radius);
       safeSet("bj_url", config.url);
 
+      syncSheetUrlInputs();
       closeAdmin();
       evaluateLocation();
-      showToast("Pengaturan lokasi pabrik disimpan!", true);
+      showToast("Pengaturan lokasi pabrik & URL Google Sheet disimpan!", true);
     }
 
-    // Init
-    renderUIState();
-    requestGPS();
+    function renderAdminAccounts() {
+      var wrap = document.getElementById("adminAccountList");
+      var list = getAccounts();
+      wrap.innerHTML = "";
+
+      if (list.length === 0) {
+        wrap.innerHTML = "<div style='font-size:12px; color:#64748b; padding:10px; text-align:center;'>Belum ada akun yang diaktivasi di perangkat ini.</div>";
+        return;
+      }
+
+      list.forEach(function(acc, i) {
+        var row = document.createElement("div");
+        row.className = "acc-item";
+
+        var avatar = document.createElement("div");
+        avatar.className = "acc-mini-avatar";
+        if (acc.photo) {
+          var img = document.createElement("img");
+          img.src = acc.photo;
+          avatar.appendChild(img);
+        } else {
+          avatar.textContent = getInitials(acc.name);
+        }
+
+        var info = document.createElement("div");
+        info.style.flex = "1";
+        info.innerHTML = "<strong>" + acc.name + "</strong><br><span style='color:#64748b;'>" + acc.role + " &bull; Pass: " + acc.password + "</span>";
+
+        var delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-mini-logout";
+        delBtn.textContent = "Hapus";
+        delBtn.onclick = function() {
+          list.splice(i, 1);
+          saveAccounts(list);
+          if (list.length === 0 && !activeUser) {
+            closeAdmin();
+            showActivationView();
+          }
+        };
+
+        row.appendChild(avatar);
+        row.appendChild(info);
+        row.appendChild(delBtn);
+        wrap.appendChild(row);
+      });
+    }
+
+    // Inisialisasi Alur Halaman Awal:
+    // 1. Jika ada sesi login aktif -> masuk ke Halaman Absensi
+    // 2. Jika belum ada akun terdaftar sama sekali -> tampilkan Halaman Aktivasi
+    // 3. Jika sudah ada akun terdaftar -> tampilkan Halaman Login bersih
+    (function initApp() {
+      syncSheetUrlInputs();
+
+      var savedSessionRaw = safeGet(SESSION_KEY, "");
+      if (savedSessionRaw) {
+        try {
+          var parsedUser = JSON.parse(savedSessionRaw);
+          if (parsedUser && parsedUser.name) {
+            activeUser = parsedUser;
+            enterAttendanceScreen();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      var accounts = getAccounts();
+      if (accounts.length === 0) {
+        showActivationView();
+      } else {
+        showLoginView("");
+      }
+    })();
   </script>
 </body>
 </html>
