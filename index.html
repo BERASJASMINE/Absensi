@@ -1,1637 +1,692 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Absensi - UD BERAS JASMINE TALUN - GARUT</title>
   <style>
     :root {
-      --primary: #14532d;
-      --primary-mid: #166534;
-      --primary-bright: #16a34a;
-      --primary-soft: #dcfce7;
-      --blue: #1d4ed8;
-      --blue-soft: #dbeafe;
-      --amber: #d97706;
-      --amber-soft: #fef3c7;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --bg: #f3f4f6;
+      --green-dark: #14532d;
+      --green-main: #166534;
+      --green-light: #dcfce7;
+      --red-main: #dc2626;
+      --red-light: #fee2e2;
+      --blue-main: #2563eb;
+      --blue-light: #dbeafe;
+      --amber-main: #d97706;
+      --amber-light: #fef3c7;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --radius: 16px;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      padding-bottom: 110px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 14px; display: flex; justify-content: center; }
+    .app { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 12px; padding-bottom: 32px; }
 
     /* Header */
     .header {
-      background: linear-gradient(135deg, #052e16 0%, #14532d 55%, #166534 100%);
-      color: #ffffff;
-      padding: 16px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
-    }
-
-    .header-inner {
-      max-width: 520px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(250, 204, 21, 0.18);
-      border: 1.5px solid rgba(250, 204, 21, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #fde047;
-      letter-spacing: 0.3px;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: #d1fae5;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 2px;
-      font-weight: 600;
-    }
-
-    .btn-admin {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #ffffff;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      min-height: 42px;
-    }
-
-    .btn-admin:active {
-      transform: scale(0.96);
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    /* Container & Card */
-    .container {
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-      border: 1px solid var(--border);
-    }
-
-    /* Clock Card */
-    .clock-card {
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .clock-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #166534, #eab308, #166534);
-    }
-
-    .date-text {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .clock-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 6px;
-      margin: 4px 0 10px;
-    }
-
-    .clock-time {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 38px;
-      font-weight: 800;
-      color: #052e16;
-      letter-spacing: -0.5px;
-    }
-
-    .clock-tz {
-      font-size: 12px;
-      font-weight: 800;
-      color: #b45309;
-      background: #fef3c7;
-      border: 1px solid #fde68a;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    .sheet-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #bbf7d0;
-    }
-
-    .dot-live {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #16a34a;
-      display: inline-block;
-    }
-
-    /* Location Card */
-    .loc-card {
-      border-width: 2px;
-      transition: border-color 0.25s ease;
-    }
-
-    .loc-card.valid { border-color: #22c55e; }
-    .loc-card.invalid { border-color: #ef4444; }
-    .loc-card.pending { border-color: #3b82f6; }
-
-    .loc-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .loc-info {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .loc-icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: var(--blue-soft);
-      color: var(--blue);
-    }
-
-    .loc-card.valid .loc-icon-box { background: #dcfce7; color: #16a34a; }
-    .loc-card.invalid .loc-icon-box { background: #fee2e2; color: #dc2626; }
-
-    .loc-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .loc-desc {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .perm-badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 8px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .perm-badge.granted { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
-    .perm-badge.denied { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
-
-    /* Explicit GPS Trigger Button */
-    .btn-gps-trigger {
-      width: 100%;
-      margin-top: 12px;
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      min-height: 46px;
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
-    }
-
-    .btn-gps-trigger:active {
-      transform: scale(0.98);
-    }
-
-    .btn-gps-trigger.is-granted {
-      background: linear-gradient(135deg, #166534 0%, #14532d 100%);
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      color: #fff; border-radius: 16px; padding: 16px;
+      display: flex; align-items: center; justify-content: space-between;
       box-shadow: 0 4px 12px rgba(20, 83, 45, 0.2);
     }
-
-    /* GPS Guide Box when blocked or timeout */
-    .gps-guide {
-      display: none;
-      margin-top: 10px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 12px;
-      color: #991b1b;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-box {
+      width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand h1 { font-size: 15px; font-weight: 800; letter-spacing: 0.3px; }
+    .brand p { font-size: 11px; color: #bbf7d0; margin-top: 2px; font-weight: 600; }
+    .btn-admin {
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    .gps-guide.show { display: block; }
-    .gps-guide strong { display: block; margin-bottom: 4px; font-size: 12px; }
-    .gps-guide ol { padding-left: 18px; margin-top: 4px; }
-    .gps-guide li { margin-bottom: 2px; }
+    /* Card */
+    .card {
+      background: var(--card); border-radius: 16px; padding: 16px;
+      border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
 
+    /* Clock */
+    .clock-box { text-align: center; }
+    .date-text { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .time-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin-top: 4px; }
+    .time-text { font-size: 34px; font-weight: 800; color: var(--green-dark); font-variant-numeric: tabular-nums; }
+    .wib-badge { background: var(--amber-light); color: var(--amber-main); font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 6px; }
+    .sheet-pill {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+      background: var(--green-light); color: var(--green-dark); font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+    }
+
+    /* GPS Section */
+    .gps-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .gps-status-wrap { display: flex; align-items: center; gap: 10px; }
+    .gps-dot {
+      width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: var(--amber-light); color: var(--amber-main); flex-shrink: 0; font-weight: 800;
+    }
+    .gps-dot.ok { background: var(--green-light); color: var(--green-main); }
+    .gps-dot.err { background: var(--red-light); color: var(--red-main); }
+    .gps-title { font-size: 14px; font-weight: 800; }
+    .gps-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .coords-bar {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11px;
+      margin-top: 10px; padding: 8px 10px; background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 11px; color: var(--muted); display: flex; justify-content: space-between;
+    }
+    .btn-gps {
+      width: 100%; margin-top: 10px; padding: 11px; border: none; border-radius: 10px;
+      background: var(--blue-main); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-gps:active { opacity: 0.9; }
+    .gps-help {
+      display: none; margin-top: 8px; padding: 10px; border-radius: 10px;
+      background: var(--red-light); color: #991b1b; font-size: 12px; line-height: 1.45;
     }
 
-    .coord-chip {
-      font-family: ui-monospace, monospace;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      padding: 4px 8px;
-      border-radius: 6px;
-      color: #374151;
+    /* Form */
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .sec-head h2 { font-size: 15px; font-weight: 800; }
+    .status-chip { font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: #e2e8f0; color: #334155; }
+    .status-chip.in { background: var(--amber-light); color: var(--amber-main); }
+    .status-chip.done { background: var(--green-light); color: var(--green-dark); }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #334155; }
+    .field input, .field select {
+      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 14px; background: #fff; color: var(--text); outline: none;
     }
+    .field input:focus, .field select:focus { border-color: var(--green-main); }
+    .field input:disabled, .field select:disabled { background: #f1f5f9; color: var(--muted); }
 
-    .radius-chip {
-      font-weight: 700;
-      color: #166534;
+    /* Shift Summary Box */
+    .shift-box {
+      display: none; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 12px; font-size: 12px;
     }
-
-    /* Simulation Bar */
-    .sim-box {
-      margin-top: 12px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 10px;
-    }
-
-    .sim-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #92400e;
-    }
-
-    .sim-badge {
-      background: #ffffff;
-      border: 1px solid #fcd34d;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 10px;
-      text-transform: uppercase;
-    }
-
-    .sim-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .btn-sim {
-      padding: 10px 6px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid transparent;
-      cursor: pointer;
-      text-align: center;
-      min-height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-
-    .btn-sim:active { transform: scale(0.96); }
-    .btn-sim-real { background: #ffffff; border-color: #d1d5db; color: #374151; }
-    .btn-sim-in { background: #16a34a; color: #ffffff; }
-    .btn-sim-out { background: #dc2626; color: #ffffff; }
-
-    /* Form Section */
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-title {
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .status-pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #f3f4f6;
-      color: #4b5563;
-    }
-
-    .status-pill.active { background: #dcfce7; color: #166534; }
-    .status-pill.done { background: #dbeafe; color: #1e40af; }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #374151;
-      margin-bottom: 6px;
-    }
-
-    .req { color: #dc2626; }
-
-    .form-input, .form-select {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: 1.5px solid #d1d5db;
-      font-size: 15px;
-      font-weight: 600;
-      color: #111827;
-      background: #ffffff;
-      outline: none;
-      min-height: 48px;
-    }
-
-    .form-input:focus, .form-select:focus {
-      border-color: #166534;
-      box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.15);
-    }
-
-    .form-input:disabled, .form-select:disabled {
-      background: #f3f4f6;
-      color: #6b7280;
-    }
-
-    /* Alert Boxes */
-    .alert-box {
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12px;
-      margin-bottom: 14px;
-      display: none;
-    }
-
-    .alert-box.show { display: block; }
-
-    .alert-session {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-    }
-
-    .alert-danger {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-    }
-
-    .alert-done {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e40af;
-    }
+    .shift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .shift-item span { display: block; color: var(--muted); font-size: 11px; }
+    .shift-item strong { font-size: 13px; color: var(--text); }
 
     /* Main Action Button */
-    .btn-main {
-      width: 100%;
-      min-height: 58px;
-      padding: 16px 20px;
-      border-radius: 16px;
-      border: none;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
-      transition: transform 0.12s ease, background-color 0.2s ease;
+    .btn-absen {
+      width: 100%; padding: 15px; border: none; border-radius: 12px;
+      font-size: 15px; font-weight: 800; letter-spacing: 0.4px; color: #fff;
+      background: #94a3b8; cursor: not-allowed; transition: 0.15s;
+    }
+    .btn-absen.ready-in { background: var(--green-main); cursor: pointer; box-shadow: 0 4px 12px rgba(22, 101, 52, 0.28); }
+    .btn-absen.ready-out { background: var(--red-main); cursor: pointer; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28); }
+    .btn-absen:active:not(:disabled) { transform: scale(0.99); }
+
+    .btn-reset-shift {
+      display: none; width: 100%; margin-top: 8px; padding: 10px; border: 1px solid var(--border);
+      background: #fff; color: var(--muted); border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    .btn-main:active:not(:disabled) {
-      transform: scale(0.97);
-    }
-
-    .btn-main:disabled {
-      background: #9ca3af !important;
-      cursor: not-allowed;
-      box-shadow: none;
-      opacity: 0.8;
-    }
-
-    .btn-checkin {
-      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-    }
-
-    .btn-checkout {
-      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-    }
-
-    .btn-reset-wrap {
-      text-align: center;
-      margin-top: 12px;
-      display: none;
-    }
-
-    .btn-reset-wrap.show { display: block; }
-
-    .btn-link {
-      background: none;
-      border: none;
-      color: #166534;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: underline;
-      padding: 8px 12px;
-      cursor: pointer;
-    }
-
-    /* Logs */
-    .log-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 280px;
-      overflow-y: auto;
-    }
-
-    .log-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: #fafafa;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .log-name {
-      font-size: 13px;
-      font-weight: 800;
-      color: #111827;
-    }
-
-    .log-meta {
-      font-size: 11px;
-      color: #6b7280;
-      margin-top: 2px;
-    }
-
-    .log-right {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .badge-type {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      color: #ffffff;
-    }
-
-    .badge-in { background: #16a34a; }
-    .badge-out { background: #dc2626; }
-
-    .log-time {
-      font-family: ui-monospace, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      color: #1f2937;
-      margin-top: 4px;
-    }
-
-    .log-sync {
-      font-size: 10px;
-      color: #15803d;
-      font-weight: 600;
-    }
-
-    /* Toast */
-    .toast-wrap {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      max-width: 492px;
-      margin: 0 auto;
-      z-index: 100;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    /* Toast / Alert */
     .toast {
-      background: #1f2937;
-      color: #ffffff;
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      border-left: 5px solid #22c55e;
-      animation: slideDown 0.25s ease;
+      display: none; padding: 12px; border-radius: 12px; font-size: 13px; font-weight: 700; text-align: center;
     }
+    .toast.ok { display: block; background: var(--green-light); color: var(--green-dark); border: 1px solid #86efac; }
+    .toast.err { display: block; background: var(--red-light); color: #991b1b; border: 1px solid #fca5a5; }
 
-    .toast.error { border-left-color: #ef4444; }
-    .toast.warn { border-left-color: #f59e0b; }
-
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Modal Admin */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      z-index: 90;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      overflow-y: auto;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      background: #ffffff;
-      border-radius: 18px;
-      width: 100%;
-      max-width: 480px;
-      padding: 20px;
-      max-height: 88vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .modal-title {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .btn-close {
-      background: #f3f4f6;
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .code-box {
-      background: #111827;
-      color: #6ee7b7;
-      padding: 10px;
-      border-radius: 10px;
-      font-family: ui-monospace, monospace;
-      font-size: 11px;
-      overflow-x: auto;
-      white-space: pre;
-      margin-top: 8px;
-    }
-
-    .btn-secondary {
-      background: #f3f4f6;
-      color: #374151;
-      border: 1px solid #d1d5db;
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-primary-sm {
-      background: #166534;
-      color: #ffffff;
-      border: none;
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .footer {
-      text-align: center;
-      padding: 12px 16px;
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .modal-bg.open { display: flex; }
+    .modal { background: #fff; width: 100%; max-width: 420px; border-radius: 16px; padding: 18px; }
+    .modal h3 { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-sec { flex: 1; padding: 11px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; font-weight: 700; cursor: pointer; }
+    .btn-pri { flex: 1; padding: 11px; border-radius: 10px; border: none; background: var(--green-main); color: #fff; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
-
-  <!-- Toast Container -->
-  <div id="toast-container" class="toast-wrap"></div>
-
-  <!-- Header -->
-  <header class="header">
-    <div class="header-inner">
+  <div class="app">
+    <!-- Header -->
+    <div class="header">
       <div class="brand">
-        <div class="brand-logo">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 22 16 8"/>
-            <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>
-            <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>
-            <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>
-            <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/>
-            <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/>
-            <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/>
-            <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/>
+        <div class="logo-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M8 6l4 4 4-4M7 11l5 5 5-5M8 16l4 4 4-4"/>
           </svg>
         </div>
         <div>
-          <div class="brand-title">UD BERAS JASMINE</div>
-          <div class="brand-sub">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            TALUN - GARUT
-          </div>
+          <h1>UD BERAS JASMINE</h1>
+          <p>TALUN - GARUT</p>
         </div>
       </div>
-      <button type="button" class="btn-admin" onclick="openAdminModal()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-        <span>Admin</span>
-      </button>
+      <button class="btn-admin" onclick="openAdmin()">Admin</button>
     </div>
-  </header>
 
-  <main class="container">
-    <!-- Kartu Jam Real-Time -->
-    <section class="card clock-card">
-      <div class="clock-bar"></div>
-      <div id="live-date" class="date-text">MEMUAT TANGGAL...</div>
-      <div class="clock-row">
-        <span id="live-clock" class="clock-time">00:00:00</span>
-        <span class="clock-tz">WIB</span>
+    <!-- Jam Realtime -->
+    <div class="card clock-box">
+      <div class="date-text" id="dateText">MEMUAT TANGGAL...</div>
+      <div class="time-row">
+        <div class="time-text" id="clockText">00:00:00</div>
+        <span class="wib-badge">WIB</span>
       </div>
-      <div class="sheet-pill">
-        <span class="dot-live"></span>
-        <span>Terhubung ke Google Sheets</span>
-      </div>
-    </section>
+      <div class="sheet-pill">● Terhubung ke Sheet ABSENSI</div>
+    </div>
 
-    <!-- Kartu Izin & Validasi Lokasi GPS -->
-    <section id="loc-card" class="card loc-card pending">
-      <div class="loc-header">
-        <div class="loc-info">
-          <div class="loc-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
+    <!-- Lokasi GPS -->
+    <div class="card">
+      <div class="gps-top">
+        <div class="gps-status-wrap">
+          <div class="gps-dot" id="gpsDot">GPS</div>
           <div>
-            <div id="loc-title" class="loc-title">Meminta Izin Lokasi GPS...</div>
-            <div id="loc-desc" class="loc-desc">Silakan ketuk "Izinkan" saat muncul dialog lokasi di layar HP Anda.</div>
+            <div class="gps-title" id="gpsTitle">Mendeteksi Lokasi GPS...</div>
+            <div class="gps-sub" id="gpsSub">Pastikan izin lokasi browser diaktifkan</div>
           </div>
         </div>
-        <span id="perm-badge" class="perm-badge">Izin: Cek...</span>
       </div>
-
-      <!-- Tombol Eksplisit Minta Izin & Deteksi GPS -->
-      <button type="button" id="btn-gps-trigger" class="btn-gps-trigger" onclick="triggerGPSPermission()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
-        <span id="btn-gps-label">📍 Izinkan &amp; Deteksi Lokasi GPS</span>
-      </button>
-
-      <!-- Panduan Jika Izin Lokasi Diblokir / Timeout -->
-      <div id="gps-guide" class="gps-guide">
-        <strong id="gps-guide-title">Izin Lokasi Ditolak atau Diblokir Browser</strong>
-        <span id="gps-guide-msg">Agar bisa absen di lokasi pabrik, aktifkan izin lokasi dengan langkah berikut:</span>
-        <ol>
-          <li>Pastikan fitur <strong>GPS / Lokasi (Location)</strong> di panel atas HP Anda sudah menyala.</li>
-          <li>Ketuk ikon <strong>Gembok / Setelan (&#9881;)</strong> di sebelah alamat web browser, lalu pilih <strong>Izin &rarr; Lokasi &rarr; Izinkan</strong>.</li>
-          <li>Jika dibuka dari pratinjau aplikasi chat, buka halaman ini di <strong>Google Chrome / Safari</strong>, lalu ketuk tombol biru di atas.</li>
-        </ol>
-      </div>
-
       <div class="coords-bar">
-        <span id="user-coords" class="coord-chip">Lat: -, Lng: -</span>
-        <span id="radius-label" class="radius-chip">Radius Maks: 100m</span>
+        <span id="coordText">Lat: -, Lng: -</span>
+        <span id="radiusLabel">Radius Maks: 100m</span>
+      </div>
+      <button class="btn-gps" onclick="requestGPS()">📍 Izinkan & Cek Lokasi Sekarang</button>
+      <div class="gps-help" id="gpsHelp"></div>
+    </div>
+
+    <!-- Form Absensi -->
+    <div class="card">
+      <div class="sec-head">
+        <h2>Absensi Karyawan</h2>
+        <span class="status-chip" id="statusChip">BELUM CHECK-IN</span>
       </div>
 
-      <!-- Mode Simulasi Cepat -->
-      <div class="sim-box">
-        <div class="sim-top">
-          <span>Mode Pengujian Lokasi:</span>
-          <span id="sim-badge" class="sim-badge">GPS ASLI</span>
-        </div>
-        <div class="sim-grid">
-          <button type="button" class="btn-sim btn-sim-real" onclick="setMode('real')">📍 GPS Asli</button>
-          <button type="button" class="btn-sim btn-sim-in" onclick="setMode('inside')">✅ Tes Di Pabrik</button>
-          <button type="button" class="btn-sim btn-sim-out" onclick="setMode('outside')">❌ Tes Di Luar</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Kartu Form Absensi -->
-    <section class="card">
-      <div class="section-head">
-        <div class="section-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.3"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
-          <span>Data Kehadiran Karyawan</span>
-        </div>
-        <span id="shift-pill" class="status-pill">Belum Check In</span>
+      <div class="field">
+        <label>Nama Karyawan *</label>
+        <input type="text" id="namaInput" placeholder="Contoh: UDI / Ujang Syamsu" oninput="updateButtonState()" />
       </div>
 
-      <div class="form-group">
-        <label class="form-label" for="emp-name">Nama Lengkap Karyawan <span class="req">*</span></label>
-        <input type="text" id="emp-name" class="form-input" placeholder="Ketik nama lengkap Anda..." autocomplete="name">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="emp-role">Jabatan / Divisi Kerja</label>
-        <select id="emp-role" class="form-select">
-          <option value="Penggilingan & Produksi">Penggilingan &amp; Produksi</option>
-          <option value="Gudang & Packaging">Gudang &amp; Packaging</option>
-          <option value="Sopir & Pengiriman">Sopir &amp; Pengiriman</option>
-          <option value="Admin & Keuangan">Admin &amp; Keuangan</option>
-          <option value="QC / Sortir Beras">QC / Sortir Beras</option>
-          <option value="Umum">Umum</option>
+      <div class="field">
+        <label>Jabatan / Bagian *</label>
+        <select id="jabatanInput" onchange="toggleCustomJabatan()">
+          <option value="OPERATION">OPERATION</option>
+          <option value="Op">Op (Operator)</option>
+          <option value="CEO">CEO</option>
+          <option value="GUDANG">GUDANG</option>
+          <option value="SOPIR / PENGIRIMAN">SOPIR / PENGIRIMAN</option>
+          <option value="ADMIN">ADMIN</option>
+          <option value="LAINNYA">Lainnya (Ketik Manual)...</option>
         </select>
+        <input type="text" id="jabatanCustom" placeholder="Ketik jabatan / bagian..." style="display:none; margin-top:8px;" />
       </div>
 
-      <!-- Info Sesi Aktif -->
-      <div id="box-active" class="alert-box alert-session">
-        <strong>Status: Sedang Bekerja</strong><br>
-        Jam Check In Anda: <strong id="disp-checkin">--:--:-- WIB</strong>. Klik tombol merah di bawah saat pulang kerja untuk Check Out.
+      <div class="field">
+        <label>Catatan (Opsional)</label>
+        <input type="text" id="catatanInput" placeholder="Otomatis terisi OT jika lembur > 8 jam" />
       </div>
 
-      <!-- Info Selesai Shift -->
-      <div id="box-done" class="alert-box alert-done">
-        <strong>Shift Hari Ini Selesai!</strong><br>
-        Masuk: <strong id="disp-done-in">--:--</strong> | Pulang: <strong id="disp-done-out">--:--</strong> WIB
+      <!-- Info Shift Aktif -->
+      <div class="shift-box" id="shiftBox">
+        <strong style="color:var(--green-dark);">Ringkasan Absensi Hari Ini</strong>
+        <div class="shift-grid">
+          <div class="shift-item"><span>Tanggal</span><strong id="infoTanggal">-</strong></div>
+          <div class="shift-item"><span>Jam Check-In</span><strong id="infoIn">-</strong></div>
+          <div class="shift-item"><span>Jam Check-Out</span><strong id="infoOut">-</strong></div>
+          <div class="shift-item"><span>Total Kerja / Lembur</span><strong id="infoDurasi">-</strong></div>
+        </div>
       </div>
 
-      <!-- Peringatan Di Luar Radius -->
-      <div id="box-outside" class="alert-box alert-danger">
-        <strong>Di Luar Area Perusahaan!</strong><br>
-        Anda berada di luar radius <strong>UD BERAS JASMINE TALUN - GARUT</strong>. Silakan masuk ke area pabrik untuk melakukan Check In atau Check Out.
-      </div>
+      <button class="btn-absen" id="btnAbsen" disabled onclick="handleAbsen()">MENUNGGU LOKASI GPS...</button>
+      <button class="btn-reset-shift" id="btnResetShift" onclick="resetShift()">Mulai Shift Baru</button>
+    </div>
 
-      <!-- Tombol Utama CHECK IN / CHECK OUT -->
-      <button type="button" id="btn-action" class="btn-main btn-checkin" onclick="submitAttendance()" disabled>
-        <span id="btn-action-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </span>
-        <span id="btn-action-text">IZINKAN LOKASI DULU</span>
+    <div class="toast" id="toastBox"></div>
+  </div>
+
+  <!-- Modal Pengaturan Admin -->
+  <div class="modal-bg" id="adminModal">
+    <div class="modal">
+      <h3>Pengaturan Lokasi Pabrik</h3>
+      <div class="field">
+        <label>Latitude Pabrik (Talun - Garut)</label>
+        <input type="number" step="any" id="cfgLat" />
+      </div>
+      <div class="field">
+        <label>Longitude Pabrik (Talun - Garut)</label>
+        <input type="number" step="any" id="cfgLng" />
+      </div>
+      <button class="btn-gps" style="margin-top:0; margin-bottom:12px;" onclick="useCurrentAsOffice()">
+        📌 Pakai Titik GPS Saya Sekarang sebagai Pabrik
       </button>
-
-      <div id="reset-wrap" class="btn-reset-wrap">
-        <button type="button" class="btn-link" onclick="resetCurrentShift()">+ Mulai Shift Baru / Ganti Karyawan</button>
+      <div class="field">
+        <label>Radius Maksimal (Meter)</label>
+        <input type="number" id="cfgRadius" />
       </div>
-    </section>
-
-    <!-- Kartu Riwayat Absensi -->
-    <section class="card">
-      <div class="section-head">
-        <div class="section-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span>Riwayat Absensi Hari Ini</span>
-        </div>
-        <button type="button" onclick="clearLogs()" style="background:none;border:none;font-size:11px;color:#9ca3af;font-weight:700;cursor:pointer;">Hapus</button>
+      <div class="field">
+        <label>URL Google Apps Script</label>
+        <input type="text" id="cfgUrl" />
       </div>
-      <div id="log-list" class="log-list">
-        <p style="text-align:center;font-size:12px;color:#9ca3af;padding:14px 0;">Belum ada data absensi hari ini.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <strong>UD BERAS JASMINE TALUN - GARUT</strong><br>
-    Presensi Karyawan Real-Time &bull; Terintegrasi Google Sheets
-  </footer>
-
-  <!-- Modal Admin -->
-  <div id="admin-modal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div class="modal-title">Pengaturan Admin Pabrik</div>
-        <button type="button" class="btn-close" onclick="closeAdminModal()">&times;</button>
-      </div>
-
-      <!-- Step PIN -->
-      <div id="admin-pin-step">
-        <p style="font-size:12px;color:#4b5563;margin-bottom:10px;">Masukkan PIN Admin untuk mengunci titik koordinat pabrik atau mengubah URL Google Sheets (PIN Default: <strong>1234</strong>).</p>
-        <div class="form-group">
-          <input type="password" id="admin-pin-input" class="form-input" placeholder="Masukkan PIN (1234)" inputmode="numeric">
-        </div>
-        <button type="button" class="btn-primary-sm" style="width:100%;" onclick="verifyAdminPin()">Buka Pengaturan</button>
-      </div>
-
-      <!-- Step Form Pengaturan -->
-      <div id="admin-form-step" style="display:none;">
-        <div style="margin-bottom:10px;">
-          <strong style="font-size:13px;display:block;margin-bottom:6px;">1. Titik Lokasi Pabrik (Talun - Garut)</strong>
-          <button type="button" class="btn-gps-trigger" style="margin-top:0;min-height:42px;font-size:12px;" onclick="setOfficeToCurrentGPS()">
-            📍 Gunakan Koordinat Ini sebagai Titik Pabrik
-          </button>
-        </div>
-        <div class="grid-2 form-group">
-          <div>
-            <label class="form-label">Latitude Pusat</label>
-            <input type="number" step="any" id="cfg-lat" class="form-input" style="font-size:13px;padding:10px;">
-          </div>
-          <div>
-            <label class="form-label">Longitude Pusat</label>
-            <input type="number" step="any" id="cfg-lng" class="form-input" style="font-size:13px;padding:10px;">
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Radius Maksimal Absen (Meter)</label>
-          <input type="number" id="cfg-radius" class="form-input" style="font-size:13px;padding:10px;">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">2. URL Google Apps Script Web App</label>
-          <input type="url" id="cfg-url" class="form-input" style="font-size:12px;padding:10px;">
-        </div>
-
-        <div class="form-group" style="background:#f9fafb;padding:10px;border-radius:10px;border:1px solid #e5e7eb;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:11px;color:#374151;">Kode Google Apps Script (doPost):</strong>
-            <button type="button" class="btn-secondary" style="padding:4px 8px;font-size:11px;" onclick="copyGASCode()">Salin Kode</button>
-          </div>
-          <div id="gas-snippet" class="code-box">function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var d = JSON.parse(e.postData.contents);
-  sheet.appendRow([
-    d.tanggal, d.waktu, d.nama, d.jabatan,
-    d.status, d.jarak, d.koordinat, d.lokasi
-  ]);
-  return ContentService.createTextOutput(JSON.stringify({result: "success"}))
-    .setMimeType(ContentService.MimeType.JSON);
-}</div>
-        </div>
-
-        <div class="grid-2" style="margin-top:14px;">
-          <button type="button" class="btn-secondary" onclick="closeAdminModal()">Tutup</button>
-          <button type="button" class="btn-primary-sm" onclick="saveAdminSettings()">Simpan Pengaturan</button>
-        </div>
+      <div class="modal-actions">
+        <button class="btn-sec" onclick="closeAdmin()">Batal</button>
+        <button class="btn-pri" onclick="saveAdmin()">Simpan</button>
       </div>
     </div>
   </div>
 
   <script>
-    // ==========================================
-    // 1. SAFE STORAGE WRAPPER
-    // ==========================================
-    window._memStore = {};
+    // URL Google Apps Script Anda
+    var DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDbWk8dN6IUbtLUDsY5pl5bdm_JWz7ExJHIvy6SODv4enPVISVttAVNBw7L2kIq57svg/exec";
+    // Koordinat default area Talun, Garut (silakan kunci titik pasnya via tombol Admin saat di pabrik)
+    var DEFAULT_LAT = -7.2165;
+    var DEFAULT_LNG = 107.9015;
+    var DEFAULT_RADIUS = 100;
 
-    function safeGet(key, fallback) {
-      try {
-        var raw = window.localStorage.getItem(key);
-        if (raw !== null) return JSON.parse(raw);
-      } catch (e) {}
-      if (Object.prototype.hasOwnProperty.call(window._memStore, key)) {
-        return window._memStore[key];
-      }
-      return fallback;
+    var memStore = {};
+    function safeGet(k, def) {
+      try { var v = localStorage.getItem(k); return v !== null ? v : def; }
+      catch (e) { return memStore[k] !== undefined ? memStore[k] : def; }
+    }
+    function safeSet(k, v) {
+      try { localStorage.setItem(k, v); } catch (e) { memStore[k] = v; }
     }
 
-    function safeSet(key, val) {
-      window._memStore[key] = val;
-      try {
-        window.localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) {}
-    }
+    var config = {
+      lat: parseFloat(safeGet("bj_lat", DEFAULT_LAT)),
+      lng: parseFloat(safeGet("bj_lng", DEFAULT_LNG)),
+      radius: parseInt(safeGet("bj_radius", DEFAULT_RADIUS), 10),
+      url: safeGet("bj_url", DEFAULT_SCRIPT_URL)
+    };
 
-    // ==========================================
-    // 2. KONFIGURASI DEFAULT & STATE
-    // ==========================================
-    var DEFAULT_GS_URL = "https://script.google.com/macros/s/AKfycbzDbWk8dN6IUbtLUDsY5pl5bdm_JWz7ExJHIvy6SODv4enPVISVttAVNBw7L2kIq57svg/exec";
-
-    var config = safeGet("jasmine_cfg_v3", {
-      officeLat: -7.202450,
-      officeLng: 107.887850,
-      maxRadius: 100,
-      gsUrl: DEFAULT_GS_URL
-    });
-
-    if (!config.gsUrl) config.gsUrl = DEFAULT_GS_URL;
-
-    function getTodayDateStr() {
-      var d = new Date();
-      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    }
-
-    var session = safeGet("jasmine_session_v3", {
-      dateStr: getTodayDateStr(),
-      status: "IDLE", // IDLE | CHECKED_IN | COMPLETED
-      name: "",
-      role: "Penggilingan & Produksi",
-      checkInTime: "",
-      checkOutTime: ""
-    });
-
-    if (session.dateStr !== getTodayDateStr()) {
-      session = {
-        dateStr: getTodayDateStr(),
-        status: "IDLE",
-        name: session.name || "",
-        role: session.role || "Penggilingan & Produksi",
-        checkInTime: "",
-        checkOutTime: ""
-      };
-      safeSet("jasmine_session_v3", session);
-    }
-
-    var logs = safeGet("jasmine_logs_v3", []);
-
-    // State GPS & Izin
-    var gpsMode = "real"; // real | inside | outside
-    var currentCoords = null;
+    var userLat = null;
+    var userLng = null;
+    var isInsideArea = false;
     var currentDistance = null;
-    var isInsideRadius = false;
-    var watchId = null;
+    var isSubmitting = false;
 
-    // ==========================================
-    // 3. JAM REAL-TIME
-    // ==========================================
-    var HARI_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-    var BULAN_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    // Format Tanggal DD/MM/YYYY sesuai sheet (contoh: 01/01/2027)
+    function getFormattedDate(d) {
+      var dd = String(d.getDate()).padStart(2, "0");
+      var mm = String(d.getMonth() + 1).padStart(2, "0");
+      var yyyy = d.getFullYear();
+      return dd + "/" + mm + "/" + yyyy;
+    }
+
+    // Format Jam HH:MM sesuai sheet (contoh: 8:00 atau 18:00)
+    function getFormattedTimeShort(d) {
+      var h = d.getHours();
+      var m = String(d.getMinutes()).padStart(2, "0");
+      return h + ":" + m;
+    }
 
     function updateClock() {
       var now = new Date();
-      var hari = HARI_ID[now.getDay()];
-      var tgl = now.getDate();
-      var bln = BULAN_ID[now.getMonth()];
-      var thn = now.getFullYear();
-
+      var hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"][now.getDay()];
+      document.getElementById("dateText").textContent = hari + ", " + getFormattedDate(now);
       var hh = String(now.getHours()).padStart(2, "0");
       var mm = String(now.getMinutes()).padStart(2, "0");
       var ss = String(now.getSeconds()).padStart(2, "0");
-
-      document.getElementById("live-date").textContent = hari + ", " + tgl + " " + bln + " " + thn;
-      document.getElementById("live-clock").textContent = hh + ":" + mm + ":" + ss;
+      document.getElementById("clockText").textContent = hh + ":" + mm + ":" + ss;
     }
-
-    updateClock();
     setInterval(updateClock, 1000);
+    updateClock();
 
-    // ==========================================
-    // 4. TOAST NOTIFICATION
-    // ==========================================
-    function showToast(msg, type) {
-      var container = document.getElementById("toast-container");
-      var el = document.createElement("div");
-      el.className = "toast" + (type ? " " + type : "");
-      el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(function() {
-        if (el.parentNode) el.parentNode.removeChild(el);
-      }, 3800);
-    }
-
-    // ==========================================
-    // 5. PERMISSIONS API & GEOLOCATION
-    // ==========================================
-    function updatePermissionUI(state) {
-      var badge = document.getElementById("perm-badge");
-      var btnGps = document.getElementById("btn-gps-trigger");
-      var btnLabel = document.getElementById("btn-gps-label");
-      var guide = document.getElementById("gps-guide");
-
-      badge.classList.remove("granted", "denied");
-      btnGps.classList.remove("is-granted");
-
-      if (state === "granted") {
-        badge.textContent = "Izin: Diizinkan";
-        badge.classList.add("granted");
-        btnGps.classList.add("is-granted");
-        btnLabel.textContent = "🔄 Perbarui Titik GPS Sekarang";
-        guide.classList.remove("show");
-      } else if (state === "denied") {
-        badge.textContent = "Izin: Diblokir";
-        badge.classList.add("denied");
-        btnLabel.textContent = "📍 Coba Minta Izin Lokasi Lagi";
-        guide.classList.add("show");
-      } else {
-        badge.textContent = "Izin: Perlu Konfirmasi";
-        btnLabel.textContent = "📍 Izinkan & Deteksi Lokasi GPS";
-      }
-    }
-
-    function monitorPermissionState() {
-      try {
-        if (navigator.permissions && navigator.permissions.query) {
-          navigator.permissions.query({ name: "geolocation" }).then(function(result) {
-            updatePermissionUI(result.state);
-            result.onchange = function() {
-              updatePermissionUI(result.state);
-              if (result.state === "granted" && gpsMode === "real") {
-                triggerGPSPermission();
-              }
-            };
-          }).catch(function() {});
-        }
-      } catch (e) {}
-    }
-
-    function calcDistanceMeters(lat1, lon1, lat2, lon2) {
+    // Hitung jarak Haversine (meter)
+    function calcDistance(lat1, lon1, lat2, lon2) {
       var R = 6371000;
-      var toRad = function(deg) { return deg * Math.PI / 180; };
-      var dLat = toRad(lat2 - lat1);
-      var dLon = toRad(lon2 - lon1);
+      var dLat = (lat2 - lat1) * Math.PI / 180;
+      var dLon = (lon2 - lon1) * Math.PI / 180;
       var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-              Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
               Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      return Math.round(R * c);
+      return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
 
-    function evaluateLocation(lat, lng) {
-      currentCoords = { lat: lat, lng: lng };
-      currentDistance = calcDistanceMeters(lat, lng, Number(config.officeLat), Number(config.officeLng));
-      isInsideRadius = currentDistance <= Number(config.maxRadius);
+    function requestGPS() {
+      var dot = document.getElementById("gpsDot");
+      var title = document.getElementById("gpsTitle");
+      var sub = document.getElementById("gpsSub");
+      var help = document.getElementById("gpsHelp");
 
-      var locCard = document.getElementById("loc-card");
-      var locTitle = document.getElementById("loc-title");
-      var locDesc = document.getElementById("loc-desc");
-      var coordsEl = document.getElementById("user-coords");
-      var radiusEl = document.getElementById("radius-label");
-      var boxOutside = document.getElementById("box-outside");
+      help.style.display = "none";
+      dot.className = "gps-dot";
+      title.textContent = "Meminta Izin & Sinyal GPS...";
+      sub.textContent = "Tekan 'Izinkan / Allow' jika muncul pop-up";
 
-      coordsEl.textContent = "Lat: " + lat.toFixed(6) + ", Lng: " + lng.toFixed(6);
-      radiusEl.textContent = "Radius Maks: " + config.maxRadius + "m";
-
-      locCard.classList.remove("valid", "invalid", "pending");
-      if (isInsideRadius) {
-        locCard.classList.add("valid");
-        locTitle.textContent = "Dalam Area Pabrik (Valid)";
-        locDesc.textContent = "Jarak Anda ke titik pusat: " + currentDistance + " meter";
-        boxOutside.classList.remove("show");
-      } else {
-        locCard.classList.add("invalid");
-        locTitle.textContent = "Di Luar Area Pabrik";
-        locDesc.textContent = "Jarak Anda: " + currentDistance + "m (Maks: " + config.maxRadius + "m)";
-        boxOutside.classList.add("show");
-      }
-
-      refreshUIState();
-    }
-
-    function setMode(mode) {
-      gpsMode = mode;
-      var badge = document.getElementById("sim-badge");
-      var guide = document.getElementById("gps-guide");
-
-      if (watchId !== null && navigator.geolocation) {
-        navigator.geolocation.clearWatch(watchId);
-        watchId = null;
-      }
-
-      if (mode === "inside") {
-        badge.textContent = "SIMULASI: DI PABRIK";
-        guide.classList.remove("show");
-        evaluateLocation(Number(config.officeLat), Number(config.officeLng));
-        showToast("Simulasi aktif: Posisi di dalam pabrik Talun - Garut.", "success");
-      } else if (mode === "outside") {
-        badge.textContent = "SIMULASI: DI LUAR";
-        guide.classList.remove("show");
-        evaluateLocation(Number(config.officeLat) + 0.022, Number(config.officeLng) + 0.022);
-        showToast("Simulasi aktif: Posisi di luar area perusahaan.", "warn");
-      } else {
-        badge.textContent = "GPS ASLI";
-        triggerGPSPermission();
-      }
-    }
-
-    function triggerGPSPermission() {
-      gpsMode = "real";
-      document.getElementById("sim-badge").textContent = "GPS ASLI";
-
-      if (!("geolocation" in navigator)) {
-        updatePermissionUI("denied");
-        document.getElementById("loc-title").textContent = "Browser Tidak Mendukung GPS";
-        document.getElementById("loc-desc").textContent = "Gunakan Google Chrome atau tombol Tes Di Pabrik.";
-        document.getElementById("gps-guide").classList.add("show");
+      if (!navigator.geolocation) {
+        dot.className = "gps-dot err";
+        title.textContent = "Browser Tidak Mendukung GPS";
+        sub.textContent = "Gunakan Chrome atau Safari terbaru";
         return;
       }
 
-      var locCard = document.getElementById("loc-card");
-      locCard.classList.remove("valid", "invalid");
-      locCard.classList.add("pending");
-      document.getElementById("loc-title").textContent = "Meminta Izin & Sinyal GPS...";
-      document.getElementById("loc-desc").textContent = "Ketuk 'Izinkan' pada pop-up izin lokasi browser Anda.";
-
-      var onSuccess = function(pos) {
-        if (gpsMode !== "real") return;
-        updatePermissionUI("granted");
-        evaluateLocation(pos.coords.latitude, pos.coords.longitude);
-      };
-
-      var onError = function(err) {
-        if (gpsMode !== "real") return;
-        var guide = document.getElementById("gps-guide");
-        var guideTitle = document.getElementById("gps-guide-title");
-        var guideMsg = document.getElementById("gps-guide-msg");
-
-        locCard.classList.remove("valid", "pending");
-        locCard.classList.add("invalid");
-
-        if (err.code === 1) {
-          // PERMISSION_DENIED
-          updatePermissionUI("denied");
-          document.getElementById("loc-title").textContent = "Izin Lokasi Ditolak (PERMISSION_DENIED)";
-          document.getElementById("loc-desc").textContent = "Anda menolak izin lokasi atau browser memblokir akses GPS.";
-          guideTitle.textContent = "Cara Membuka Izin Lokasi yang Diblokir:";
-          guideMsg.textContent = "Browser memblokir permintaan lokasi. Ikuti langkah berikut:";
-          guide.classList.add("show");
-          showToast("Izin lokasi ditolak! Aktifkan izin lokasi di pengaturan browser.", "error");
-        } else if (err.code === 2) {
-          // POSITION_UNAVAILABLE
-          document.getElementById("loc-title").textContent = "Sinyal GPS Tidak Tersedia";
-          document.getElementById("loc-desc").textContent = "Pastikan GPS/Lokasi HP aktif atau berpindah ke area terbuka.";
-          guideTitle.textContent = "Sinyal Lokasi Lemah / GPS HP Mati:";
-          guideMsg.textContent = "Perangkat tidak dapat menemukan koordinat Anda:";
-          guide.classList.add("show");
-          showToast("Sinyal GPS tidak terdeteksi. Nyalakan Lokasi di HP Anda.", "warn");
-        } else {
-          // TIMEOUT
-          document.getElementById("loc-title").textContent = "Waktu Deteksi GPS Habis (Timeout)";
-          document.getElementById("loc-desc").textContent = "Ketuk tombol biru di bawah untuk mencoba ulang.";
-          guideTitle.textContent = "Koneksi GPS Lambat:";
-          guideMsg.textContent = "Pastikan GPS HP menyala dengan akurasi tinggi, lalu ketuk tombol biru di atas.";
-          guide.classList.add("show");
-          showToast("Timeout mendeteksi lokasi. Silakan ketuk tombol GPS lagi.", "warn");
-        }
-        refreshUIState();
-      };
-
-      // Panggil getCurrentPosition untuk memicu dialog izin lokasi eksplisit
-      navigator.geolocation.getCurrentPosition(onSuccess, onError, {
-        enableHighAccuracy: true,
-        timeout: 15000,
-        maximumAge: 0
-      });
-
-      // Pantau pergerakan real-time setelah diizinkan
-      if (watchId === null) {
-        watchId = navigator.geolocation.watchPosition(onSuccess, function() {}, {
-          enableHighAccuracy: true,
-          maximumAge: 5000
-        });
-      }
-    }
-
-    // ==========================================
-    // 6. KONTROL UI FORM & TOMBOL CHECK IN / OUT
-    // ==========================================
-    var ICON_IN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>';
-    var ICON_OUT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
-    var ICON_LOCK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
-
-    function refreshUIState() {
-      var nameInput = document.getElementById("emp-name");
-      var roleSelect = document.getElementById("emp-role");
-      var shiftPill = document.getElementById("shift-pill");
-      var boxActive = document.getElementById("box-active");
-      var boxDone = document.getElementById("box-done");
-      var resetWrap = document.getElementById("reset-wrap");
-      var btn = document.getElementById("btn-action");
-      var btnIcon = document.getElementById("btn-action-icon");
-      var btnText = document.getElementById("btn-action-text");
-
-      if (session.name && !nameInput.value) nameInput.value = session.name;
-      if (session.role) roleSelect.value = session.role;
-
-      boxActive.classList.remove("show");
-      boxDone.classList.remove("show");
-      resetWrap.classList.remove("show");
-      shiftPill.classList.remove("active", "done");
-
-      if (session.status === "IDLE") {
-        nameInput.disabled = false;
-        roleSelect.disabled = false;
-        shiftPill.textContent = "Belum Check In";
-        btn.className = "btn-main btn-checkin";
-
-        if (!currentCoords) {
-          btn.disabled = true;
-          btnIcon.innerHTML = ICON_LOCK;
-          btnText.textContent = "IZINKAN LOKASI GPS DULU";
-        } else if (!isInsideRadius) {
-          btn.disabled = true;
-          btnIcon.innerHTML = ICON_LOCK;
-          btnText.textContent = "DI LUAR AREA PABRIK";
-        } else {
-          btn.disabled = false;
-          btnIcon.innerHTML = ICON_IN;
-          btnText.textContent = "CHECK IN SEKARANG";
-        }
-
-      } else if (session.status === "CHECKED_IN") {
-        nameInput.disabled = true;
-        roleSelect.disabled = true;
-        shiftPill.textContent = "Sudah Check In";
-        shiftPill.classList.add("active");
-        boxActive.classList.add("show");
-        document.getElementById("disp-checkin").textContent = session.checkInTime + " WIB";
-
-        btn.className = "btn-main btn-checkout";
-
-        if (!currentCoords) {
-          btn.disabled = true;
-          btnIcon.innerHTML = ICON_LOCK;
-          btnText.textContent = "IZINKAN LOKASI GPS DULU";
-        } else if (!isInsideRadius) {
-          btn.disabled = true;
-          btnIcon.innerHTML = ICON_LOCK;
-          btnText.textContent = "DI LUAR AREA (TIDAK BISA CHECK OUT)";
-        } else {
-          btn.disabled = false;
-          btnIcon.innerHTML = ICON_OUT;
-          btnText.textContent = "CHECK OUT SEKARANG";
-        }
-
-      } else if (session.status === "COMPLETED") {
-        nameInput.disabled = true;
-        roleSelect.disabled = true;
-        shiftPill.textContent = "Selesai Shift";
-        shiftPill.classList.add("done");
-        boxDone.classList.add("show");
-        document.getElementById("disp-done-in").textContent = session.checkInTime;
-        document.getElementById("disp-done-out").textContent = session.checkOutTime;
-        resetWrap.classList.add("show");
-
-        btn.className = "btn-main btn-checkin";
-        btn.disabled = true;
-        btnIcon.innerHTML = ICON_IN;
-        btnText.textContent = "ABSENSI HARI INI SELESAI";
-      }
-    }
-
-    // ==========================================
-    // 7. AKSI CHECK IN / CHECK OUT & GOOGLE SHEET
-    // ==========================================
-    function submitAttendance() {
-      var nameInput = document.getElementById("emp-name");
-      var roleSelect = document.getElementById("emp-role");
-      var nama = nameInput.value.trim();
-      var jabatan = roleSelect.value;
-
-      if (!nama) {
-        showToast("Nama Lengkap Karyawan wajib diisi!", "error");
-        nameInput.focus();
-        return;
-      }
-
-      if (!currentCoords || !isInsideRadius) {
-        showToast("Anda berada di luar radius UD BERAS JASMINE TALUN - GARUT!", "error");
-        return;
-      }
-
-      var now = new Date();
-      var tanggal = String(now.getDate()).padStart(2, "0") + "/" +
-                    String(now.getMonth() + 1).padStart(2, "0") + "/" +
-                    now.getFullYear();
-      var waktu = String(now.getHours()).padStart(2, "0") + ":" +
-                  String(now.getMinutes()).padStart(2, "0") + ":" +
-                  String(now.getSeconds()).padStart(2, "0");
-
-      var actionType = (session.status === "IDLE") ? "CHECK IN" : "CHECK OUT";
-
-      var payload = {
-        tanggal: tanggal,
-        waktu: waktu,
-        nama: nama,
-        jabatan: jabatan,
-        divisi: jabatan,
-        status: actionType,
-        jarak: currentDistance + " meter",
-        koordinat: currentCoords.lat.toFixed(6) + ", " + currentCoords.lng.toFixed(6),
-        lokasi: "UD BERAS JASMINE TALUN - GARUT"
-      };
-
-      if (actionType === "CHECK IN") {
-        session = {
-          dateStr: getTodayDateStr(),
-          status: "CHECKED_IN",
-          name: nama,
-          role: jabatan,
-          checkInTime: waktu,
-          checkOutTime: ""
-        };
-        showToast("✅ CHECK IN berhasil pukul " + waktu + " WIB! Mengirim ke Google Sheets...");
-      } else {
-        session.status = "COMPLETED";
-        session.checkOutTime = waktu;
-        showToast("✅ CHECK OUT berhasil pukul " + waktu + " WIB! Mengirim ke Google Sheets...");
-      }
-
-      safeSet("jasmine_session_v3", session);
-
-      logs.unshift({
-        id: Date.now(),
-        tanggal: tanggal,
-        waktu: waktu,
-        nama: nama,
-        jabatan: jabatan,
-        status: actionType,
-        jarak: currentDistance + "m"
-      });
-      safeSet("jasmine_logs_v3", logs);
-
-      refreshUIState();
-      renderLogs();
-
-      var targetUrl = config.gsUrl || DEFAULT_GS_URL;
-      if (targetUrl && targetUrl.indexOf("http") === 0) {
-        try {
-          fetch(targetUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          }).catch(function() {});
-        } catch (err) {}
-      }
-    }
-
-    function resetCurrentShift() {
-      session = {
-        dateStr: getTodayDateStr(),
-        status: "IDLE",
-        name: session.name,
-        role: session.role,
-        checkInTime: "",
-        checkOutTime: ""
-      };
-      safeSet("jasmine_session_v3", session);
-      refreshUIState();
-      showToast("Siap untuk Check In sesi baru.");
-    }
-
-    function renderLogs() {
-      var listEl = document.getElementById("log-list");
-      if (!logs || logs.length === 0) {
-        listEl.innerHTML = '<p style="text-align:center;font-size:12px;color:#9ca3af;padding:14px 0;">Belum ada data absensi hari ini.</p>';
-        return;
-      }
-
-      var html = "";
-      for (var i = 0; i < logs.length; i++) {
-        var item = logs[i];
-        var isIn = item.status === "CHECK IN";
-        html += '<div class="log-item">' +
-          '<div>' +
-            '<div class="log-name">' + escapeHtml(item.nama) + '</div>' +
-            '<div class="log-meta">' + escapeHtml(item.jabatan) + ' &bull; Jarak ' + escapeHtml(item.jarak) + '</div>' +
-          '</div>' +
-          '<div class="log-right">' +
-            '<span class="badge-type ' + (isIn ? 'badge-in' : 'badge-out') + '">' + item.status + '</span>' +
-            '<div class="log-time">' + item.waktu + ' WIB</div>' +
-            '<div class="log-sync">&#10003; Terkirim ke Sheet</div>' +
-          '</div>' +
-        '</div>';
-      }
-      listEl.innerHTML = html;
-    }
-
-    function clearLogs() {
-      logs = [];
-      safeSet("jasmine_logs_v3", logs);
-      renderLogs();
-      showToast("Riwayat lokal dibersihkan.", "warn");
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    // ==========================================
-    // 8. MODAL PENGATURAN ADMIN
-    // ==========================================
-    function openAdminModal() {
-      document.getElementById("admin-pin-input").value = "";
-      document.getElementById("admin-pin-step").style.display = "block";
-      document.getElementById("admin-form-step").style.display = "none";
-      document.getElementById("admin-modal").classList.add("open");
-    }
-
-    function closeAdminModal() {
-      document.getElementById("admin-modal").classList.remove("open");
-    }
-
-    function verifyAdminPin() {
-      var pin = document.getElementById("admin-pin-input").value.trim();
-      if (pin === "1234") {
-        document.getElementById("admin-pin-step").style.display = "none";
-        document.getElementById("admin-form-step").style.display = "block";
-        document.getElementById("cfg-lat").value = config.officeLat;
-        document.getElementById("cfg-lng").value = config.officeLng;
-        document.getElementById("cfg-radius").value = config.maxRadius;
-        document.getElementById("cfg-url").value = config.gsUrl;
-      } else {
-        showToast("PIN Admin salah! Gunakan PIN default: 1234", "error");
-      }
-    }
-
-    function setOfficeToCurrentGPS() {
-      if (!("geolocation" in navigator)) {
-        showToast("Perangkat tidak mendukung GPS.", "error");
-        return;
-      }
-      showToast("Meminta GPS HP untuk mengunci titik pabrik...");
       navigator.geolocation.getCurrentPosition(
         function(pos) {
-          document.getElementById("cfg-lat").value = pos.coords.latitude.toFixed(6);
-          document.getElementById("cfg-lng").value = pos.coords.longitude.toFixed(6);
-          updatePermissionUI("granted");
-          showToast("Koordinat pabrik berhasil diambil! Klik Simpan Pengaturan.");
+          userLat = pos.coords.latitude;
+          userLng = pos.coords.longitude;
+          evaluateLocation();
         },
         function(err) {
+          isInsideArea = false;
+          dot.className = "gps-dot err";
           if (err.code === 1) {
-            showToast("Izin lokasi ditolak! Aktifkan izin lokasi di HP terlebih dahulu.", "error");
+            title.textContent = "Izin Lokasi Ditolak";
+            sub.textContent = "Akses GPS diblokir oleh browser HP";
+            help.innerHTML = "<strong>Cara membuka izin lokasi:</strong><br>1. Klik ikon gembok / pengaturan di samping alamat website (URL) atas.<br>2. Pilih <b>Izin / Permissions -> Lokasi -> Izinkan</b>, lalu muat ulang halaman.";
+            help.style.display = "block";
+          } else if (err.code === 2) {
+            title.textContent = "Sinyal GPS Tidak Tersedia";
+            sub.textContent = "Pastikan GPS / Layanan Lokasi HP menyala";
           } else {
-            showToast("Gagal membaca GPS HP. Pastikan GPS HP menyala.", "error");
+            title.textContent = "Waktu Pencarian GPS Habis";
+            sub.textContent = "Klik tombol biru di bawah untuk mencoba lagi";
           }
+          updateButtonState();
         },
         { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
       );
     }
 
-    function saveAdminSettings() {
-      var newLat = parseFloat(document.getElementById("cfg-lat").value);
-      var newLng = parseFloat(document.getElementById("cfg-lng").value);
-      var newRad = parseInt(document.getElementById("cfg-radius").value, 10);
-      var newUrl = document.getElementById("cfg-url").value.trim();
+    function evaluateLocation() {
+      document.getElementById("radiusLabel").textContent = "Radius Maks: " + config.radius + "m";
+      if (userLat === null || userLng === null) return;
 
-      if (isNaN(newLat) || isNaN(newLng) || isNaN(newRad) || newRad < 5) {
-        showToast("Pastikan koordinat dan radius valid.", "error");
+      currentDistance = Math.round(calcDistance(userLat, userLng, config.lat, config.lng));
+      document.getElementById("coordText").textContent = "Lat: " + userLat.toFixed(5) + ", Lng: " + userLng.toFixed(5);
+
+      var dot = document.getElementById("gpsDot");
+      var title = document.getElementById("gpsTitle");
+      var sub = document.getElementById("gpsSub");
+
+      if (currentDistance <= config.radius) {
+        isInsideArea = true;
+        dot.className = "gps-dot ok";
+        dot.textContent = "✓";
+        title.textContent = "Di Dalam Area Pabrik (" + currentDistance + "m)";
+        sub.textContent = "UD Beras Jasmine Talun - Garut";
+      } else {
+        isInsideArea = false;
+        dot.className = "gps-dot err";
+        dot.textContent = "✕";
+        title.textContent = "Di Luar Area Perusahaan (" + currentDistance + "m)";
+        sub.textContent = "Absen hanya bisa dilakukan di dalam radius " + config.radius + "m";
+      }
+      updateButtonState();
+    }
+
+    function getShiftState() {
+      var raw = safeGet("bj_shift_state", "");
+      if (!raw) return null;
+      try {
+        var st = JSON.parse(raw);
+        var today = getFormattedDate(new Date());
+        if (st.tanggal !== today) {
+          safeSet("bj_shift_state", "");
+          return null;
+        }
+        return st;
+      } catch (e) { return null; }
+    }
+
+    function toggleCustomJabatan() {
+      var sel = document.getElementById("jabatanInput").value;
+      document.getElementById("jabatanCustom").style.display = sel === "LAINNYA" ? "block" : "none";
+    }
+
+    function getSelectedJabatan() {
+      var sel = document.getElementById("jabatanInput").value;
+      if (sel === "LAINNYA") {
+        return document.getElementById("jabatanCustom").value.trim() || "KARYAWAN";
+      }
+      return sel;
+    }
+
+    function renderUIState() {
+      var st = getShiftState();
+      var chip = document.getElementById("statusChip");
+      var namaEl = document.getElementById("namaInput");
+      var jabEl = document.getElementById("jabatanInput");
+      var customEl = document.getElementById("jabatanCustom");
+      var shiftBox = document.getElementById("shiftBox");
+      var resetBtn = document.getElementById("btnResetShift");
+
+      if (!st) {
+        chip.className = "status-chip";
+        chip.textContent = "BELUM CHECK-IN";
+        namaEl.disabled = false;
+        jabEl.disabled = false;
+        customEl.disabled = false;
+        shiftBox.style.display = "none";
+        resetBtn.style.display = "none";
+      } else if (st.status === "CHECKED_IN") {
+        chip.className = "status-chip in";
+        chip.textContent = "SUDAH CHECK-IN (" + st.jamIn + ")";
+        namaEl.value = st.nama;
+        namaEl.disabled = true;
+        jabEl.disabled = true;
+        customEl.disabled = true;
+        shiftBox.style.display = "block";
+        document.getElementById("infoTanggal").textContent = st.tanggal;
+        document.getElementById("infoIn").textContent = st.jamIn;
+        document.getElementById("infoOut").textContent = "Belum Check-Out";
+        document.getElementById("infoDurasi").textContent = "Sedang Bekerja";
+        resetBtn.style.display = "none";
+      } else if (st.status === "CHECKED_OUT") {
+        chip.className = "status-chip done";
+        chip.textContent = "SELESAI SHIFT";
+        namaEl.value = st.nama;
+        namaEl.disabled = true;
+        jabEl.disabled = true;
+        customEl.disabled = true;
+        shiftBox.style.display = "block";
+        document.getElementById("infoTanggal").textContent = st.tanggal;
+        document.getElementById("infoIn").textContent = st.jamIn;
+        document.getElementById("infoOut").textContent = st.jamOut;
+        document.getElementById("infoDurasi").textContent = st.totalJam + " Jam (OT: " + st.jamLembur + " Jam)";
+        resetBtn.style.display = "block";
+      }
+      updateButtonState();
+    }
+
+    function updateButtonState() {
+      var btn = document.getElementById("btnAbsen");
+      var st = getShiftState();
+      var nama = document.getElementById("namaInput").value.trim();
+
+      if (isSubmitting) {
+        btn.disabled = true;
+        btn.className = "btn-absen";
+        btn.textContent = "MENGIRIM KE GOOGLE SHEET...";
         return;
       }
 
-      config.officeLat = newLat;
-      config.officeLng = newLng;
-      config.maxRadius = newRad;
-      config.gsUrl = newUrl || DEFAULT_GS_URL;
-      safeSet("jasmine_cfg_v3", config);
+      if (!isInsideArea) {
+        btn.disabled = true;
+        btn.className = "btn-absen";
+        btn.textContent = currentDistance === null ? "MENUNGGU LOKASI GPS..." : "DI LUAR AREA PERUSAHAAN";
+        return;
+      }
 
-      document.getElementById("radius-label").textContent = "Radius Maks: " + config.maxRadius + "m";
-      closeAdminModal();
-      showToast("Pengaturan pabrik & Google Sheets disimpan!");
+      if (st && st.status === "CHECKED_OUT") {
+        btn.disabled = true;
+        btn.className = "btn-absen";
+        btn.textContent = "ABSENSI HARI INI SELESAI";
+        return;
+      }
 
-      if (gpsMode === "inside") {
-        setMode("inside");
-      } else if (currentCoords) {
-        evaluateLocation(currentCoords.lat, currentCoords.lng);
+      if (!nama) {
+        btn.disabled = true;
+        btn.className = "btn-absen";
+        btn.textContent = "ISI NAMA KARYAWAN DULU";
+        return;
+      }
+
+      btn.disabled = false;
+      if (!st) {
+        btn.className = "btn-absen ready-in";
+        btn.textContent = "CHECK IN SEKARANG";
+      } else {
+        btn.className = "btn-absen ready-out";
+        btn.textContent = "CHECK OUT SEKARANG";
       }
     }
 
-    function copyGASCode() {
-      var codeText = document.getElementById("gas-snippet").textContent;
-      var ta = document.createElement("textarea");
-      ta.value = codeText;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast("Kode Google Apps Script berhasil disalin!");
-      } catch (e) {
-        showToast("Gagal menyalin otomatis, silakan blok manual.", "warn");
-      }
-      document.body.removeChild(ta);
+    function showToast(msg, isOk) {
+      var box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.className = "toast " + (isOk ? "ok" : "err");
     }
 
-    // ==========================================
-    // 9. INISIALISASI SAAT HALAMAN DIMUAT
-    // ==========================================
-    document.getElementById("radius-label").textContent = "Radius Maks: " + config.maxRadius + "m";
-    renderLogs();
-    refreshUIState();
-    monitorPermissionState();
-    triggerGPSPermission();
+    function handleAbsen() {
+      if (!isInsideArea || isSubmitting) return;
+      var now = new Date();
+      var tanggal = getFormattedDate(now);
+      var jamStr = getFormattedTimeShort(now);
+      var st = getShiftState();
+
+      var payload = {};
+      if (!st) {
+        var nama = document.getElementById("namaInput").value.trim();
+        var jabatan = getSelectedJabatan();
+        var catatan = document.getElementById("catatanInput").value.trim();
+
+        payload = {
+          action: "CHECK_IN",
+          tanggal: tanggal,
+          nama: nama,
+          jabatan: jabatan,
+          jam: jamStr,
+          status: "HADIR",
+          catatan: catatan
+        };
+
+        sendToSheet(payload, function() {
+          var newState = {
+            status: "CHECKED_IN",
+            tanggal: tanggal,
+            nama: nama,
+            jabatan: jabatan,
+            jamIn: jamStr,
+            tsIn: now.getTime()
+          };
+          safeSet("bj_shift_state", JSON.stringify(newState));
+          document.getElementById("catatanInput").value = "";
+          renderUIState();
+          showToast("Check-In berhasil pukul " + jamStr + " WIB!", true);
+        });
+      } else if (st.status === "CHECKED_IN") {
+        var diffMs = Math.max(0, now.getTime() - st.tsIn);
+        var totalJam = Math.round((diffMs / 3600000) * 10) / 10; // pembulatan 1 desimal (misal 8, 10, 15)
+        if (totalJam < 0.1) totalJam = 0;
+        var jamLembur = totalJam > 8 ? Math.round((totalJam - 8) * 10) / 10 : 0;
+
+        var userNote = document.getElementById("catatanInput").value.trim();
+        var finalNote = userNote;
+        if (!finalNote && jamLembur > 0) {
+          finalNote = "OT " + jamLembur + " JAM";
+        }
+
+        payload = {
+          action: "CHECK_OUT",
+          tanggal: st.tanggal,
+          nama: st.nama,
+          jabatan: st.jabatan,
+          jamCheckIn: st.jamIn,
+          jam: jamStr,
+          totalJam: totalJam,
+          jamLembur: jamLembur,
+          status: "HADIR",
+          catatan: finalNote
+        };
+
+        sendToSheet(payload, function() {
+          st.status = "CHECKED_OUT";
+          st.jamOut = jamStr;
+          st.totalJam = totalJam;
+          st.jamLembur = jamLembur;
+          safeSet("bj_shift_state", JSON.stringify(st));
+          renderUIState();
+          showToast("Check-Out berhasil pukul " + jamStr + " WIB! Total kerja: " + totalJam + " jam.", true);
+        });
+      }
+    }
+
+    function sendToSheet(payload, onSuccess) {
+      isSubmitting = true;
+      updateButtonState();
+
+      fetch(config.url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+      .then(function() {
+        isSubmitting = false;
+        onSuccess();
+      })
+      .catch(function(err) {
+        isSubmitting = false;
+        updateButtonState();
+        showToast("Gagal mengirim data ke Google Sheet. Periksa koneksi internet.", false);
+      });
+    }
+
+    function resetShift() {
+      safeSet("bj_shift_state", "");
+      document.getElementById("namaInput").value = "";
+      document.getElementById("catatanInput").value = "";
+      document.getElementById("toastBox").className = "toast";
+      renderUIState();
+    }
+
+    // Admin Modal
+    function openAdmin() {
+      var pin = prompt("Masukkan PIN Admin (Default: 1234):");
+      if (pin !== "1234") {
+        if (pin !== null) alert("PIN salah!");
+        return;
+      }
+      document.getElementById("cfgLat").value = config.lat;
+      document.getElementById("cfgLng").value = config.lng;
+      document.getElementById("cfgRadius").value = config.radius;
+      document.getElementById("cfgUrl").value = config.url;
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    function closeAdmin() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function useCurrentAsOffice() {
+      if (userLat === null || userLng === null) {
+        alert("Lokasi GPS kamu belum terdeteksi. Klik tombol 'Izinkan & Cek Lokasi Sekarang' dulu.");
+        return;
+      }
+      document.getElementById("cfgLat").value = userLat;
+      document.getElementById("cfgLng").value = userLng;
+      alert("Koordinat GPS saat ini berhasil disalin ke form pabrik! Tekan Simpan.");
+    }
+
+    function saveAdmin() {
+      config.lat = parseFloat(document.getElementById("cfgLat").value) || DEFAULT_LAT;
+      config.lng = parseFloat(document.getElementById("cfgLng").value) || DEFAULT_LNG;
+      config.radius = parseInt(document.getElementById("cfgRadius").value, 10) || DEFAULT_RADIUS;
+      config.url = document.getElementById("cfgUrl").value.trim() || DEFAULT_SCRIPT_URL;
+
+      safeSet("bj_lat", config.lat);
+      safeSet("bj_lng", config.lng);
+      safeSet("bj_radius", config.radius);
+      safeSet("bj_url", config.url);
+
+      closeAdmin();
+      evaluateLocation();
+      showToast("Pengaturan lokasi pabrik disimpan!", true);
+    }
+
+    // Init
+    renderUIState();
+    requestGPS();
   </script>
 </body>
 </html>
