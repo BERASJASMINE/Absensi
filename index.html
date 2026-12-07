@@ -51,7 +51,7 @@
     }
 
     .header-inner {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -116,7 +116,7 @@
     }
 
     .container {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
       padding: 16px;
       display: flex;
@@ -604,12 +604,18 @@
       font-weight: 600;
     }
 
-    /* Tabel History Absensi Karyawan di HP */
-    .rekap-filters {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    /* Tabel History Absensi 1 Baris per Hari */
+    .rekap-top-bar {
+      display: flex;
       gap: 10px;
+      align-items: flex-end;
       margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rekap-top-bar > div {
+      flex: 1;
+      min-width: 150px;
     }
 
     .rekap-actions {
@@ -662,7 +668,7 @@
 
     table.rekap-table th,
     table.rekap-table td {
-      padding: 8px 9px;
+      padding: 8px 8px;
       border-bottom: 1px solid #e5e7eb;
       text-align: left;
       white-space: nowrap;
@@ -963,24 +969,24 @@
       </div>
     </section>
 
-    <!-- TABEL HISTORY ABSENSI KARYAWAN DI HP (1 PERIODE / BULAN) -->
+    <!-- TABEL HISTORY ABSENSI (1 BARIS PER HARI) -->
     <section class="card" id="rekap-bulanan-section">
       <div class="section-head">
         <div class="section-title">
           <span>📋 History Absensi Saya (1 Periode / Bulan)</span>
         </div>
-        <span id="history-emp-badge" class="status-pill active">Karyawan Aktif</span>
+        <span id="history-emp-badge" class="status-pill active">Milik Saya</span>
       </div>
 
-      <div class="rekap-filters">
+      <div class="rekap-top-bar">
         <div>
           <label class="form-label" for="rekap-periode">Periode / Bulan</label>
           <input type="month" id="rekap-periode" class="form-input" onchange="renderRekapBulanan()">
         </div>
-        <div>
-          <label class="form-label" for="rekap-karyawan">Tampilkan Data</label>
+        <!-- Khusus mode Admin setelah login PIN baru tampil -->
+        <div id="admin-filter-wrap" style="display:none;">
+          <label class="form-label" for="rekap-karyawan">Filter Karyawan (Admin)</label>
           <select id="rekap-karyawan" class="form-select" onchange="renderRekapBulanan()">
-            <option value="__CURRENT__">Karyawan Aktif di HP Ini</option>
             <option value="ALL">Semua Karyawan</option>
           </select>
         </div>
@@ -989,6 +995,7 @@
       <div class="rekap-actions">
         <button type="button" class="btn-primary-sm" onclick="pullAbsensiDariSheet()">🔄 Sinkron dari Sheet</button>
         <button type="button" class="btn-secondary" onclick="resetFilterRekap()">Bulan Ini</button>
+        <button type="button" id="btn-keluar-admin-rekap" class="btn-secondary" style="display:none;" onclick="keluarModeAdmin()">Keluar Mode Admin</button>
       </div>
 
       <div class="rekap-stats-row">
@@ -1001,10 +1008,10 @@
         <table class="rekap-table">
           <thead>
             <tr>
+              <th>Nama</th>
               <th>Tanggal</th>
-              <th>Status</th>
-              <th>Masuk</th>
-              <th>Pulang</th>
+              <th>Check In</th>
+              <th>Check Out</th>
               <th>Jam / Lembur</th>
               <th>Catatan</th>
             </tr>
@@ -1033,11 +1040,11 @@
       </div>
 
       <div id="admin-pin-step">
-        <p style="font-size:12px;color:#4b5563;margin-bottom:10px;">Masukkan PIN Admin untuk mengunci titik koordinat pabrik atau mengubah URL Google Sheets (PIN Default: <strong>1234</strong>).</p>
+        <p style="font-size:12px;color:#4b5563;margin-bottom:10px;">Masukkan PIN Admin untuk membuka pengaturan &amp; melihat rekap semua karyawan (PIN Default: <strong>1234</strong>).</p>
         <div class="form-group">
           <input type="password" id="admin-pin-input" class="form-input" placeholder="Masukkan PIN (1234)" inputmode="numeric">
         </div>
-        <button type="button" class="btn-primary-sm" style="width:100%;" onclick="verifyAdminPin()">Buka Pengaturan</button>
+        <button type="button" class="btn-primary-sm" style="width:100%;" onclick="verifyAdminPin()">Buka Pengaturan &amp; Rekap Admin</button>
       </div>
 
       <div id="admin-form-step" style="display:none;">
@@ -1146,6 +1153,7 @@
 
     var logs = safeGet("jasmine_logs_v3", []);
     var monthlyAttendance = safeGet("jasmine_absensi_bulanan_v1", []);
+    var isAdminUnlocked = false;
 
     var gpsMode = "real";
     var currentCoords = null;
@@ -1659,12 +1667,39 @@
     }
 
     // ==========================================
-    // 8. TABEL HISTORY ABSENSI PER KARYAWAN (HP)
+    // 8. TABEL HISTORY 1 BARIS PER HARI (MILIK SENDIRI / ADMIN)
     // ==========================================
+    function updateAdminRekapUI() {
+      var filterWrap = document.getElementById("admin-filter-wrap");
+      var btnKeluar = document.getElementById("btn-keluar-admin-rekap");
+      var badge = document.getElementById("history-emp-badge");
+
+      if (isAdminUnlocked) {
+        if (filterWrap) filterWrap.style.display = "block";
+        if (btnKeluar) btnKeluar.style.display = "inline-block";
+        if (badge) badge.textContent = "Mode Admin";
+        populateRekapKaryawanDropdown();
+      } else {
+        if (filterWrap) filterWrap.style.display = "none";
+        if (btnKeluar) btnKeluar.style.display = "none";
+        var namaSaya = getNamaKaryawanAktifHP();
+        if (badge) badge.textContent = namaSaya || "Milik Saya";
+      }
+    }
+
+    function keluarModeAdmin() {
+      isAdminUnlocked = false;
+      var karSelect = document.getElementById("rekap-karyawan");
+      if (karSelect) karSelect.value = "ALL";
+      updateAdminRekapUI();
+      renderRekapBulanan();
+      showToast("Kembali ke mode karyawan (data milik sendiri).");
+    }
+
     function populateRekapKaryawanDropdown() {
       var sel = document.getElementById("rekap-karyawan");
       if (!sel) return;
-      var currentVal = sel.value || "__CURRENT__";
+      var currentVal = sel.value || "ALL";
       var namesMap = {};
       monthlyAttendance.forEach(function(item) {
         var n = (item.nama || "").trim();
@@ -1674,22 +1709,19 @@
         return a.localeCompare(b, "id");
       });
 
-      var html = '<option value="__CURRENT__">Karyawan Aktif di HP Ini</option>' +
-                 '<option value="ALL">Semua Karyawan</option>';
+      var html = '<option value="ALL">Semua Karyawan (' + names.length + ')</option>';
       names.forEach(function(n) {
         html += '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>';
       });
       sel.innerHTML = html;
-
-      var validOptions = ["__CURRENT__", "ALL"].concat(names);
-      sel.value = validOptions.indexOf(currentVal) !== -1 ? currentVal : "__CURRENT__";
+      sel.value = (currentVal === "ALL" || namesMap[currentVal]) ? currentVal : "ALL";
     }
 
     function resetFilterRekap() {
       var periodeInput = document.getElementById("rekap-periode");
       var karSelect = document.getElementById("rekap-karyawan");
       if (periodeInput) periodeInput.value = getCurrentMonthStr();
-      if (karSelect) karSelect.value = "__CURRENT__";
+      if (karSelect) karSelect.value = "ALL";
       renderRekapBulanan();
     }
 
@@ -1701,49 +1733,119 @@
       return "";
     }
 
+    function gabungkanPerHari(rows) {
+      var map = {};
+      rows.forEach(function(r) {
+        var nama = (r.nama || "-").trim();
+        var tgl = String(r.tanggal || "");
+        var key = nama.toLowerCase() + "__" + tgl;
+
+        if (!map[key]) {
+          map[key] = {
+            nama: nama,
+            tanggal: tgl,
+            tanggalIndo: r.tanggalIndo || tgl || "-",
+            checkIn: "-",
+            checkOut: "-",
+            totalJam: 0,
+            jamLembur: 0,
+            catatanList: []
+          };
+        }
+
+        var rowObj = map[key];
+        if (r.jamMasuk && r.jamMasuk !== "-") {
+          if (rowObj.checkIn === "-" || r.jamMasuk < rowObj.checkIn) {
+            rowObj.checkIn = r.jamMasuk;
+          }
+        }
+        if (r.status === "CHECK IN" && r.jamMasuk) {
+          if (rowObj.checkIn === "-" || r.jamMasuk < rowObj.checkIn) {
+            rowObj.checkIn = r.jamMasuk;
+          }
+        }
+
+        if (r.jamPulang && r.jamPulang !== "-") {
+          if (rowObj.checkOut === "-" || r.jamPulang > rowObj.checkOut) {
+            rowObj.checkOut = r.jamPulang;
+          }
+        }
+        if (r.status === "CHECK OUT" && r.jamPulang) {
+          if (rowObj.checkOut === "-" || r.jamPulang > rowObj.checkOut) {
+            rowObj.checkOut = r.jamPulang;
+          }
+        }
+
+        if (Number(r.totalJam) > rowObj.totalJam) {
+          rowObj.totalJam = Number(r.totalJam) || 0;
+        }
+        if (Number(r.jamLembur) > rowObj.jamLembur) {
+          rowObj.jamLembur = Number(r.jamLembur) || 0;
+        }
+
+        if (r.catatan && rowObj.catatanList.indexOf(r.catatan) === -1) {
+          rowObj.catatanList.push(r.catatan);
+        }
+      });
+
+      var out = Object.keys(map).map(function(k) {
+        var item = map[k];
+        if (item.totalJam === 0 && item.checkIn !== "-" && item.checkOut !== "-") {
+          var mIn = parseJamKeMenit(item.checkIn);
+          var mOut = parseJamKeMenit(item.checkOut);
+          if (mIn !== null && mOut !== null) {
+            var diff = mOut >= mIn ? (mOut - mIn) : (mOut + 1440 - mIn);
+            item.totalJam = Math.round((diff / 60) * 100) / 100;
+            item.jamLembur = item.totalJam > 8 ? Math.round((item.totalJam - 8) * 100) / 100 : 0;
+          }
+        }
+        item.catatan = item.catatanList.join(" | ") || "-";
+        return item;
+      });
+
+      out.sort(function(a, b) {
+        return String(b.tanggal || "").localeCompare(String(a.tanggal || "")) ||
+               String(a.nama || "").localeCompare(String(b.nama || ""), "id");
+      });
+
+      return out;
+    }
+
     function renderRekapBulanan() {
+      updateAdminRekapUI();
+
       var tbody = document.getElementById("history-absen-tbody");
-      var badge = document.getElementById("history-emp-badge");
       if (!tbody) return;
 
       var periodeInput = document.getElementById("rekap-periode");
-      var karSelect = document.getElementById("rekap-karyawan");
-
       if (periodeInput && !periodeInput.value) {
         periodeInput.value = getCurrentMonthStr();
       }
-
       var periodeVal = periodeInput ? periodeInput.value : getCurrentMonthStr();
-      var modeKar = karSelect ? karSelect.value : "__CURRENT__";
-      var namaAktif = getNamaKaryawanAktifHP().toLowerCase();
-
-      var targetNama = "";
-      if (modeKar === "__CURRENT__") {
-        targetNama = namaAktif;
-        if (badge) badge.textContent = getNamaKaryawanAktifHP() || "Isi Nama di Atas";
-      } else if (modeKar === "ALL") {
-        if (badge) badge.textContent = "Semua Karyawan";
-      } else {
-        targetNama = modeKar.toLowerCase();
-        if (badge) badge.textContent = modeKar;
-      }
 
       var filtered = monthlyAttendance.filter(function(item) {
         var tgl = String(item.tanggal || "");
         var cocokPeriode = !periodeVal || tgl.indexOf(periodeVal) === 0;
         if (!cocokPeriode) return false;
 
-        if (modeKar === "ALL") return true;
-        if (!targetNama) return true;
-        return String(item.nama || "").trim().toLowerCase() === targetNama;
+        if (isAdminUnlocked) {
+          var karSelect = document.getElementById("rekap-karyawan");
+          var modeKar = karSelect ? karSelect.value : "ALL";
+          if (modeKar === "ALL") return true;
+          return String(item.nama || "").trim().toLowerCase() === modeKar.toLowerCase();
+        }
+
+        // Mode karyawan biasa: hanya tampilkan data milik sendiri di HP ini
+        var namaSaya = getNamaKaryawanAktifHP().toLowerCase();
+        if (!namaSaya) return false;
+        return String(item.nama || "").trim().toLowerCase() === namaSaya;
       });
 
-      var hariUnik = {};
+      var barisHarian = gabungkanPerHari(filtered);
+
       var sumJam = 0;
       var sumLembur = 0;
-
-      filtered.forEach(function(r) {
-        if (r.tanggal) hariUnik[r.tanggal] = true;
+      barisHarian.forEach(function(r) {
         sumJam += Number(r.totalJam) || 0;
         sumLembur += Number(r.jamLembur) || 0;
       });
@@ -1751,24 +1853,19 @@
       var elHari = document.getElementById("hist-total-hari");
       var elJam = document.getElementById("hist-total-jam");
       var elLembur = document.getElementById("hist-total-lembur");
-      if (elHari) elHari.textContent = Object.keys(hariUnik).length + " Hari";
+      if (elHari) elHari.textContent = barisHarian.length + " Hari";
       if (elJam) elJam.textContent = (Math.round(sumJam * 100) / 100) + " Jam";
       if (elLembur) elLembur.textContent = (Math.round(sumLembur * 100) / 100) + " Jam";
 
-      if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#9ca3af;padding:14px;">Belum ada history absensi pada periode ' + escapeHtml(periodeVal || "-") + '.</td></tr>';
+      if (!barisHarian.length) {
+        var pesanKosong = (!isAdminUnlocked && !getNamaKaryawanAktifHP())
+          ? "Ketik Nama Lengkap Karyawan di atas untuk melihat history absen Anda."
+          : "Belum ada history absensi pada periode " + escapeHtml(periodeVal || "-") + ".";
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#9ca3af;padding:14px;">' + pesanKosong + '</td></tr>';
         return;
       }
 
-      var sorted = filtered.slice().sort(function(a, b) {
-        return String(b.tanggal || "").localeCompare(String(a.tanggal || "")) ||
-               String(b.id || "").localeCompare(String(a.id || ""));
-      });
-
-      tbody.innerHTML = sorted.map(function(r) {
-        var tglTampil = r.tanggalIndo || r.tanggal || "-";
-        var msk = r.jamMasuk || "-";
-        var plg = r.jamPulang || "-";
+      tbody.innerHTML = barisHarian.map(function(r) {
         var jamVal = Number(r.totalJam) || 0;
         var lemburVal = Number(r.jamLembur) || 0;
         var durasiTampil = jamVal > 0
@@ -1776,12 +1873,12 @@
           : "-";
 
         return '<tr>' +
-          '<td>' + escapeHtml(tglTampil) + '</td>' +
-          '<td><strong>' + escapeHtml(r.status || "-") + '</strong></td>' +
-          '<td>' + escapeHtml(msk) + '</td>' +
-          '<td>' + escapeHtml(plg) + '</td>' +
+          '<td><strong>' + escapeHtml(r.nama) + '</strong></td>' +
+          '<td>' + escapeHtml(r.tanggalIndo) + '</td>' +
+          '<td>' + escapeHtml(r.checkIn) + '</td>' +
+          '<td>' + escapeHtml(r.checkOut) + '</td>' +
           '<td>' + escapeHtml(durasiTampil) + '</td>' +
-          '<td>' + escapeHtml(r.catatan || "-") + '</td>' +
+          '<td>' + escapeHtml(r.catatan) + '</td>' +
         '</tr>';
       }).join("");
     }
@@ -1856,12 +1953,16 @@
     function verifyAdminPin() {
       var pin = document.getElementById("admin-pin-input").value.trim();
       if (pin === "1234") {
+        isAdminUnlocked = true;
         document.getElementById("admin-pin-step").style.display = "none";
         document.getElementById("admin-form-step").style.display = "block";
         document.getElementById("cfg-lat").value = config.officeLat;
         document.getElementById("cfg-lng").value = config.officeLng;
         document.getElementById("cfg-radius").value = config.maxRadius;
         document.getElementById("cfg-url").value = config.gsUrl;
+        populateRekapKaryawanDropdown();
+        renderRekapBulanan();
+        showToast("Mode Admin aktif: Anda bisa melihat semua karyawan.");
       } else {
         showToast("PIN Admin salah! Gunakan PIN default: 1234", "error");
       }
@@ -1928,7 +2029,6 @@
       periodeEl.value = getCurrentMonthStr();
     }
     renderLogs();
-    populateRekapKaryawanDropdown();
     renderRekapBulanan();
     refreshUIState();
     monitorPermissionState();
