@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Absensi - UD BERAS JASMINE TALUN - GARUT</title>
+  <title>Absensi & Kasbon - UD BERAS JASMINE TALUN - GARUT</title>
   <style>
     :root {
       --primary: #14532d;
@@ -56,7 +56,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -95,22 +95,28 @@
       font-weight: 600;
     }
 
-    .btn-admin {
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-admin, .btn-logout-sm {
       background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #ffffff;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 12px;
       font-size: 12px;
       font-weight: 700;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       cursor: pointer;
-      min-height: 42px;
+      min-height: 40px;
     }
 
-    .btn-admin:active {
+    .btn-admin:active, .btn-logout-sm:active {
       transform: scale(0.96);
       background: rgba(255, 255, 255, 0.24);
     }
@@ -130,6 +136,104 @@
       padding: 18px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
       border: 1px solid var(--border);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      background: #f3f4f6;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 6px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #4b5563;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: #14532d;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(20, 83, 45, 0.2);
+    }
+
+    .photo-picker-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-preview {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #16a34a;
+      background: #e5e7eb;
+      flex-shrink: 0;
+    }
+
+    .avatar-small {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #16a34a;
+      background: #e5e7eb;
+      flex-shrink: 0;
+    }
+
+    .avatar-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #16a34a;
+      background: #e5e7eb;
+      vertical-align: middle;
+    }
+
+    .user-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .user-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-banner-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #052e16;
+    }
+
+    .user-banner-sub {
+      font-size: 11px;
+      color: #166534;
+      font-weight: 600;
     }
 
     .clock-card {
@@ -285,9 +389,7 @@
       box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
     }
 
-    .btn-gps-trigger:active {
-      transform: scale(0.98);
-    }
+    .btn-gps-trigger:active { transform: scale(0.98); }
 
     .btn-gps-trigger.is-granted {
       background: linear-gradient(135deg, #166534 0%, #14532d 100%);
@@ -419,9 +521,10 @@
 
     .status-pill.active { background: #dcfce7; color: #166534; }
     .status-pill.done { background: #dbeafe; color: #1e40af; }
+    .status-pill.warn { background: #fef3c7; color: #92400e; }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .form-label {
@@ -429,14 +532,14 @@
       font-size: 12px;
       font-weight: 700;
       color: #374151;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .req { color: #dc2626; }
 
     .form-input, .form-select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 12px;
       border: 1.5px solid #d1d5db;
       font-size: 14px;
@@ -444,17 +547,12 @@
       color: #111827;
       background: #ffffff;
       outline: none;
-      min-height: 46px;
+      min-height: 44px;
     }
 
     .form-input:focus, .form-select:focus {
       border-color: #166534;
       box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.15);
-    }
-
-    .form-input:disabled, .form-select:disabled {
-      background: #f3f4f6;
-      color: #6b7280;
     }
 
     .alert-box {
@@ -466,34 +564,19 @@
     }
 
     .alert-box.show { display: block; }
-
-    .alert-session {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-    }
-
-    .alert-danger {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-    }
-
-    .alert-done {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e40af;
-    }
+    .alert-session { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .alert-done { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
 
     .btn-main {
       width: 100%;
-      min-height: 58px;
-      padding: 16px 20px;
-      border-radius: 16px;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: 14px;
       border: none;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -504,9 +587,7 @@
       transition: transform 0.12s ease, background-color 0.2s ease;
     }
 
-    .btn-main:active:not(:disabled) {
-      transform: scale(0.97);
-    }
+    .btn-main:active:not(:disabled) { transform: scale(0.97); }
 
     .btn-main:disabled {
       background: #9ca3af !important;
@@ -515,17 +596,13 @@
       opacity: 0.8;
     }
 
-    .btn-checkin {
-      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-    }
-
-    .btn-checkout {
-      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-    }
+    .btn-checkin { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
+    .btn-checkout { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+    .btn-kasbon { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
 
     .btn-reset-wrap {
       text-align: center;
-      margin-top: 12px;
+      margin-top: 10px;
       display: none;
     }
 
@@ -538,7 +615,7 @@
       font-size: 13px;
       font-weight: 700;
       text-decoration: underline;
-      padding: 8px 12px;
+      padding: 6px 10px;
       cursor: pointer;
     }
 
@@ -553,7 +630,7 @@
     .log-item {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px 12px;
       background: #fafafa;
       display: flex;
       align-items: center;
@@ -561,22 +638,9 @@
       gap: 10px;
     }
 
-    .log-name {
-      font-size: 13px;
-      font-weight: 800;
-      color: #111827;
-    }
-
-    .log-meta {
-      font-size: 11px;
-      color: #6b7280;
-      margin-top: 2px;
-    }
-
-    .log-right {
-      text-align: right;
-      flex-shrink: 0;
-    }
+    .log-name { font-size: 13px; font-weight: 800; color: #111827; }
+    .log-meta { font-size: 11px; color: #6b7280; margin-top: 2px; }
+    .log-right { text-align: right; flex-shrink: 0; }
 
     .badge-type {
       display: inline-block;
@@ -589,22 +653,14 @@
 
     .badge-in { background: #16a34a; }
     .badge-out { background: #dc2626; }
+    .badge-pending { background: #d97706; }
+    .badge-cair { background: #1d4ed8; }
+    .badge-lunas { background: #16a34a; }
+    .badge-tolak { background: #dc2626; }
 
-    .log-time {
-      font-family: ui-monospace, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      color: #1f2937;
-      margin-top: 4px;
-    }
+    .log-time { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; color: #1f2937; margin-top: 4px; }
+    .log-sync { font-size: 10px; color: #15803d; font-weight: 600; }
 
-    .log-sync {
-      font-size: 10px;
-      color: #15803d;
-      font-weight: 600;
-    }
-
-    /* Tabel History Absensi 1 Baris per Hari */
     .rekap-top-bar {
       display: flex;
       gap: 10px;
@@ -613,10 +669,7 @@
       flex-wrap: wrap;
     }
 
-    .rekap-top-bar > div {
-      flex: 1;
-      min-width: 150px;
-    }
+    .rekap-top-bar > div { flex: 1; min-width: 150px; }
 
     .rekap-actions {
       display: flex;
@@ -640,18 +693,8 @@
       text-align: center;
     }
 
-    .rekap-stat-box span {
-      display: block;
-      font-size: 10px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .rekap-stat-box strong {
-      font-size: 13px;
-      color: var(--primary);
-      font-weight: 800;
-    }
+    .rekap-stat-box span { display: block; font-size: 10px; color: var(--muted); font-weight: 700; }
+    .rekap-stat-box strong { font-size: 13px; color: var(--primary); font-weight: 800; }
 
     .table-wrap {
       overflow-x: auto;
@@ -680,12 +723,67 @@
       font-weight: 800;
     }
 
-    table.rekap-table tr:nth-child(even) td {
+    table.rekap-table tr:nth-child(even) td { background: #f8fafc; }
+    table.rekap-table tr:last-child td { border-bottom: none; }
+
+    .admin-emp-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
       background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
-    table.rekap-table tr:last-child td {
-      border-bottom: none;
+    .admin-emp-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .admin-emp-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini-ok {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini-del {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .toast-wrap {
@@ -740,7 +838,7 @@
       background: #ffffff;
       border-radius: 18px;
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       padding: 20px;
       max-height: 88vh;
       overflow-y: auto;
@@ -756,10 +854,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .modal-title {
-      font-size: 16px;
-      font-weight: 800;
-    }
+    .modal-title { font-size: 16px; font-weight: 800; }
 
     .btn-close {
       background: #f3f4f6;
@@ -832,206 +927,398 @@
           </div>
         </div>
       </div>
-      <button type="button" class="btn-admin" onclick="openAdminModal()">
-        <span>Admin</span>
-      </button>
+      <div class="header-actions">
+        <button type="button" id="btn-header-logout" class="btn-logout-sm" style="display:none;" onclick="logoutUser()">Keluar</button>
+        <button type="button" class="btn-admin" onclick="openAdminModal()">
+          <span>Admin</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Jam Real-Time -->
-    <section class="card clock-card">
-      <div class="clock-bar"></div>
-      <div id="live-date" class="date-text">MEMUAT TANGGAL...</div>
-      <div class="clock-row">
-        <span id="live-clock" class="clock-time">00:00:00</span>
-        <span class="clock-tz">WIB</span>
+    <!-- ==================================================== -->
+    <!-- TAMPILAN AWAL: LOGIN / REGISTRASI / MODE ADMIN       -->
+    <!-- ==================================================== -->
+    <section id="auth-screen" class="card">
+      <div class="section-head">
+        <div class="section-title">
+          <span>🔐 Masuk / Registrasi Karyawan</span>
+        </div>
+        <span class="status-pill active">UD Beras Jasmine</span>
       </div>
-      <div class="sheet-pill">
-        <span class="dot-live"></span>
-        <span>Terhubung ke Google Sheets (ABSENSI)</span>
-      </div>
-    </section>
 
-    <!-- Lokasi GPS -->
-    <section id="loc-card" class="card loc-card pending">
-      <div class="loc-header">
-        <div class="loc-info">
-          <div class="loc-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Login Akun</button>
+        <button type="button" id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">Registrasi</button>
+        <button type="button" id="tab-admin" class="auth-tab" onclick="switchAuthTab('admin')">Mode Admin</button>
+      </div>
+
+      <!-- TAB 1: LOGIN KARYAWAN -->
+      <div id="panel-login">
+        <div class="form-group">
+          <label class="form-label" for="login-name">Nama Karyawan Terdaftar <span class="req">*</span></label>
+          <input type="text" id="login-name" class="form-input" list="registered-names-list" placeholder="Ketik nama Anda yang sudah diregistrasi..." autocomplete="username">
+          <datalist id="registered-names-list"></datalist>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-pass">Password Anda <span class="req">*</span></label>
+          <input type="password" id="login-pass" class="form-input" placeholder="Masukkan password Anda..." autocomplete="current-password">
+        </div>
+
+        <button type="button" class="btn-main btn-checkin" onclick="handleLogin()">
+          <span>MASUK KE HALAMAN ABSENSI</span>
+        </button>
+        <p style="font-size:11px;color:#6b7280;text-align:center;margin-top:10px;">
+          Belum punya akun? Klik tab <strong>Registrasi</strong> di atas untuk buat password &amp; upload foto Anda.
+        </p>
+      </div>
+
+      <!-- TAB 2: REGISTRASI KARYAWAN BARU -->
+      <div id="panel-register" style="display:none;">
+        <div class="photo-picker-box">
+          <img id="reg-photo-preview" class="avatar-preview" src="" alt="Foto Profil">
+          <div style="flex:1;">
+            <div style="font-size:12px;font-weight:800;color:#111827;margin-bottom:4px;">Foto Profil Karyawan <span class="req">*</span></div>
+            <input type="file" id="reg-photo-input" accept="image/*" capture="user" onchange="handlePhotoSelected(event)" style="font-size:11px;width:100%;">
+            <div style="font-size:10px;color:#6b7280;margin-top:3px;">Foto ini akan tampil di halaman HP Anda saat login.</div>
           </div>
-          <div>
-            <div id="loc-title" class="loc-title">Meminta Izin Lokasi GPS...</div>
-            <div id="loc-desc" class="loc-desc">Silakan ketuk "Izinkan" saat muncul dialog lokasi di layar HP Anda.</div>
-          </div>
         </div>
-        <span id="perm-badge" class="perm-badge">Izin: Cek...</span>
-      </div>
 
-      <button type="button" id="btn-gps-trigger" class="btn-gps-trigger" onclick="triggerGPSPermission()">
-        <span id="btn-gps-label">📍 Izinkan &amp; Deteksi Lokasi GPS</span>
-      </button>
-
-      <div id="gps-guide" class="gps-guide">
-        <strong id="gps-guide-title">Izin Lokasi Ditolak atau Diblokir Browser</strong>
-        <span id="gps-guide-msg">Agar bisa absen di lokasi pabrik, aktifkan izin lokasi dengan langkah berikut:</span>
-        <ol>
-          <li>Pastikan fitur <strong>GPS / Lokasi (Location)</strong> di panel atas HP Anda sudah menyala.</li>
-          <li>Ketuk ikon <strong>Gembok / Setelan</strong> di sebelah alamat web browser, lalu pilih <strong>Izin &rarr; Lokasi &rarr; Izinkan</strong>.</li>
-          <li>Jika dibuka dari pratinjau aplikasi chat, buka halaman ini di <strong>Google Chrome / Safari</strong>.</li>
-        </ol>
-      </div>
-
-      <div class="coords-bar">
-        <span id="user-coords" class="coord-chip">Lat: -, Lng: -</span>
-        <span id="radius-label" class="radius-chip">Radius Maks: 100m</span>
-      </div>
-
-      <div class="sim-box">
-        <div class="sim-top">
-          <span>Mode Pengujian Lokasi:</span>
-          <span id="sim-badge" class="sim-badge">GPS ASLI</span>
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Nama Lengkap <span class="req">*</span></label>
+          <input type="text" id="reg-name" class="form-input" placeholder="Contoh: Ujang Syamsul">
         </div>
-        <div class="sim-grid">
-          <button type="button" class="btn-sim btn-sim-real" onclick="setMode('real')">📍 GPS Asli</button>
-          <button type="button" class="btn-sim btn-sim-in" onclick="setMode('inside')">✅ Tes Di Pabrik</button>
-          <button type="button" class="btn-sim btn-sim-out" onclick="setMode('outside')">❌ Tes Di Luar</button>
-        </div>
-      </div>
-    </section>
 
-    <!-- Form Absensi -->
-    <section class="card">
-      <div class="section-head">
-        <div class="section-title">
-          <span>Data Kehadiran Karyawan</span>
-        </div>
-        <span id="shift-pill" class="status-pill">Belum Check In</span>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="emp-name">Nama Lengkap Karyawan <span class="req">*</span></label>
-        <input type="text" id="emp-name" class="form-input" placeholder="Ketik nama lengkap Anda..." autocomplete="name" oninput="renderRekapBulanan()">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="emp-role">Jabatan / Divisi Kerja</label>
-        <select id="emp-role" class="form-select">
-          <option value="Penggilingan & Produksi">Penggilingan &amp; Produksi</option>
-          <option value="Gudang & Packaging">Gudang &amp; Packaging</option>
-          <option value="Sopir & Pengiriman">Sopir &amp; Pengiriman</option>
-          <option value="Admin & Keuangan">Admin &amp; Keuangan</option>
-          <option value="QC / Sortir Beras">QC / Sortir Beras</option>
-          <option value="Umum">Umum</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="emp-note">Catatan (Opsional)</label>
-        <input type="text" id="emp-note" class="form-input" placeholder="Contoh: Shift pagi / lembur bongkar gabah...">
-      </div>
-
-      <div id="box-active" class="alert-box alert-session">
-        <strong>Status: Sedang Bekerja</strong><br>
-        Jam Check In Anda: <strong id="disp-checkin">--:--:-- WIB</strong>. Klik tombol merah di bawah saat pulang kerja untuk Check Out.
-      </div>
-
-      <div id="box-done" class="alert-box alert-done">
-        <strong>Shift Hari Ini Selesai!</strong><br>
-        Masuk: <strong id="disp-done-in">--:--</strong> | Pulang: <strong id="disp-done-out">--:--</strong> WIB
-      </div>
-
-      <div id="box-outside" class="alert-box alert-danger">
-        <strong>Di Luar Area Perusahaan!</strong><br>
-        Anda berada di luar radius <strong>UD BERAS JASMINE TALUN - GARUT</strong>. Silakan masuk ke area pabrik untuk melakukan Check In atau Check Out.
-      </div>
-
-      <button type="button" id="btn-action" class="btn-main btn-checkin" onclick="submitAttendance()" disabled>
-        <span id="btn-action-icon"></span>
-        <span id="btn-action-text">IZINKAN LOKASI DULU</span>
-      </button>
-
-      <div id="reset-wrap" class="btn-reset-wrap">
-        <button type="button" class="btn-link" onclick="resetCurrentShift()">+ Mulai Shift Baru / Ganti Karyawan</button>
-      </div>
-    </section>
-
-    <!-- Riwayat Absensi Hari Ini -->
-    <section class="card">
-      <div class="section-head">
-        <div class="section-title">
-          <span>Riwayat Absensi Hari Ini</span>
-        </div>
-        <button type="button" onclick="clearLogs()" style="background:none;border:none;font-size:11px;color:#9ca3af;font-weight:700;cursor:pointer;">Hapus</button>
-      </div>
-      <div id="log-list" class="log-list">
-        <p style="text-align:center;font-size:12px;color:#9ca3af;padding:14px 0;">Belum ada data absensi hari ini.</p>
-      </div>
-    </section>
-
-    <!-- TABEL HISTORY ABSENSI (1 BARIS PER HARI) -->
-    <section class="card" id="rekap-bulanan-section">
-      <div class="section-head">
-        <div class="section-title">
-          <span>📋 History Absensi Saya (1 Periode / Bulan)</span>
-        </div>
-        <span id="history-emp-badge" class="status-pill active">Milik Saya</span>
-      </div>
-
-      <div class="rekap-top-bar">
-        <div>
-          <label class="form-label" for="rekap-periode">Periode / Bulan</label>
-          <input type="month" id="rekap-periode" class="form-input" onchange="renderRekapBulanan()">
-        </div>
-        <!-- Khusus mode Admin setelah login PIN baru tampil -->
-        <div id="admin-filter-wrap" style="display:none;">
-          <label class="form-label" for="rekap-karyawan">Filter Karyawan (Admin)</label>
-          <select id="rekap-karyawan" class="form-select" onchange="renderRekapBulanan()">
-            <option value="ALL">Semua Karyawan</option>
+        <div class="form-group">
+          <label class="form-label" for="reg-role">Jabatan / Bagian</label>
+          <select id="reg-role" class="form-select">
+            <option value="Penggilingan & Produksi">Penggilingan &amp; Produksi</option>
+            <option value="Gudang & Packaging">Gudang &amp; Packaging</option>
+            <option value="Sopir & Pengiriman">Sopir &amp; Pengiriman</option>
+            <option value="Admin & Keuangan">Admin &amp; Keuangan</option>
+            <option value="QC / Sortir Beras">QC / Sortir Beras</option>
+            <option value="Umum">Umum</option>
           </select>
         </div>
+
+        <div class="grid-2 form-group">
+          <div>
+            <label class="form-label" for="reg-pass">Buat Password <span class="req">*</span></label>
+            <input type="password" id="reg-pass" class="form-input" placeholder="Min. 4 karakter">
+          </div>
+          <div>
+            <label class="form-label" for="reg-pass2">Ulangi Password <span class="req">*</span></label>
+            <input type="password" id="reg-pass2" class="form-input" placeholder="Ketik ulang...">
+          </div>
+        </div>
+
+        <button type="button" class="btn-main btn-checkin" onclick="handleRegister()">
+          <span>DAFTAR &amp; MASUK ABSENSI</span>
+        </button>
       </div>
 
-      <div class="rekap-actions">
-        <button type="button" class="btn-primary-sm" onclick="pullAbsensiDariSheet()">🔄 Sinkron dari Sheet</button>
-        <button type="button" class="btn-secondary" onclick="resetFilterRekap()">Bulan Ini</button>
-        <button type="button" id="btn-keluar-admin-rekap" class="btn-secondary" style="display:none;" onclick="keluarModeAdmin()">Keluar Mode Admin</button>
-      </div>
-
-      <div class="rekap-stats-row">
-        <div class="rekap-stat-box"><span>Total Hari</span><strong id="hist-total-hari">0 Hari</strong></div>
-        <div class="rekap-stat-box"><span>Total Jam</span><strong id="hist-total-jam">0 Jam</strong></div>
-        <div class="rekap-stat-box"><span>Total Lembur</span><strong id="hist-total-lembur">0 Jam</strong></div>
-      </div>
-
-      <div class="table-wrap">
-        <table class="rekap-table">
-          <thead>
-            <tr>
-              <th>Nama</th>
-              <th>Tanggal</th>
-              <th>Check In</th>
-              <th>Check Out</th>
-              <th>Jam / Lembur</th>
-              <th>Catatan</th>
-            </tr>
-          </thead>
-          <tbody id="history-absen-tbody">
-            <tr>
-              <td colspan="6" style="text-align:center;color:#9ca3af;padding:14px;">Belum ada history absensi pada periode ini.</td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- TAB 3: LOGIN MODE ADMIN -->
+      <div id="panel-admin" style="display:none;">
+        <p style="font-size:12px;color:#4b5563;margin-bottom:10px;">
+          Mode Admin bisa melihat semua karyawan, foto profil, history absen, mencairkan &amp; melunasi kasbon, atur limit kasbon beda-beda per orang, serta atur lokasi pabrik.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="auth-admin-pin">PIN Admin (Default: 1234)</label>
+          <input type="password" id="auth-admin-pin" class="form-input" placeholder="Masukkan PIN Admin..." inputmode="numeric">
+        </div>
+        <button type="button" class="btn-main" style="background:linear-gradient(135deg,#1d4ed8 0%,#1e40af 100%);" onclick="handleAdminAuthLogin()">
+          <span>MASUK MODE ADMIN</span>
+        </button>
       </div>
     </section>
+
+    <!-- ==================================================== -->
+    <!-- HALAMAN UTAMA SETELAH LOGIN KARYAWAN / ADMIN         -->
+    <!-- ==================================================== -->
+    <div id="main-app-screen" style="display:none;flex-direction:column;gap:14px;">
+
+      <!-- Jam Real-Time & Profil User Aktif -->
+      <section class="card clock-card">
+        <div class="clock-bar"></div>
+
+        <div class="user-banner">
+          <div class="user-banner-left" style="text-align:left;">
+            <img id="active-user-photo" class="avatar-small" src="" alt="Foto Karyawan">
+            <div>
+              <div id="active-user-name" class="user-banner-name">-</div>
+              <div id="active-user-role" class="user-banner-sub">-</div>
+            </div>
+          </div>
+          <button type="button" class="btn-secondary" onclick="logoutUser()">Ganti Akun</button>
+        </div>
+
+        <div id="live-date" class="date-text">MEMUAT TANGGAL...</div>
+        <div class="clock-row">
+          <span id="live-clock" class="clock-time">00:00:00</span>
+          <span class="clock-tz">WIB</span>
+        </div>
+        <div class="sheet-pill">
+          <span class="dot-live"></span>
+          <span>Terhubung ke Google Sheets (ABSENSI &amp; KASBON)</span>
+        </div>
+      </section>
+
+      <!-- Lokasi GPS -->
+      <section id="loc-card" class="card loc-card pending">
+        <div class="loc-header">
+          <div class="loc-info">
+            <div class="loc-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div id="loc-title" class="loc-title">Meminta Izin Lokasi GPS...</div>
+              <div id="loc-desc" class="loc-desc">Silakan ketuk "Izinkan" saat muncul dialog lokasi di layar HP Anda.</div>
+            </div>
+          </div>
+          <span id="perm-badge" class="perm-badge">Izin: Cek...</span>
+        </div>
+
+        <button type="button" id="btn-gps-trigger" class="btn-gps-trigger" onclick="triggerGPSPermission()">
+          <span id="btn-gps-label">📍 Izinkan &amp; Deteksi Lokasi GPS</span>
+        </button>
+
+        <div id="gps-guide" class="gps-guide">
+          <strong id="gps-guide-title">Izin Lokasi Ditolak atau Diblokir Browser</strong>
+          <span id="gps-guide-msg">Agar bisa absen di lokasi pabrik, aktifkan izin lokasi dengan langkah berikut:</span>
+          <ol>
+            <li>Pastikan fitur <strong>GPS / Lokasi (Location)</strong> di panel atas HP Anda sudah menyala.</li>
+            <li>Ketuk ikon <strong>Gembok / Setelan</strong> di sebelah alamat web browser, lalu pilih <strong>Izin &rarr; Lokasi &rarr; Izinkan</strong>.</li>
+            <li>Jika dibuka dari pratinjau aplikasi chat, buka halaman ini di <strong>Google Chrome / Safari</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="coords-bar">
+          <span id="user-coords" class="coord-chip">Lat: -, Lng: -</span>
+          <span id="radius-label" class="radius-chip">Radius Maks: 100m</span>
+        </div>
+
+        <div class="sim-box">
+          <div class="sim-top">
+            <span>Mode Pengujian Lokasi:</span>
+            <span id="sim-badge" class="sim-badge">GPS ASLI</span>
+          </div>
+          <div class="sim-grid">
+            <button type="button" class="btn-sim btn-sim-real" onclick="setMode('real')">📍 GPS Asli</button>
+            <button type="button" class="btn-sim btn-sim-in" onclick="setMode('inside')">✅ Tes Di Pabrik</button>
+            <button type="button" class="btn-sim btn-sim-out" onclick="setMode('outside')">❌ Tes Di Luar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Absensi -->
+      <section class="card" id="absen-form-card">
+        <div class="section-head">
+          <div class="section-title">
+            <span>Data Kehadiran</span>
+          </div>
+          <span id="shift-pill" class="status-pill">Belum Check In</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="emp-note">Catatan (Opsional)</label>
+          <input type="text" id="emp-note" class="form-input" placeholder="Contoh: Shift pagi / lembur bongkar gabah...">
+        </div>
+
+        <div id="box-active" class="alert-box alert-session">
+          <strong>Status: Sedang Bekerja</strong><br>
+          Jam Check In Anda: <strong id="disp-checkin">--:--:-- WIB</strong>. Klik tombol merah di bawah saat pulang kerja untuk Check Out.
+        </div>
+
+        <div id="box-done" class="alert-box alert-done">
+          <strong>Shift Hari Ini Selesai!</strong><br>
+          Masuk: <strong id="disp-done-in">--:--</strong> | Pulang: <strong id="disp-done-out">--:--</strong> WIB
+        </div>
+
+        <div id="box-outside" class="alert-box alert-danger">
+          <strong>Di Luar Area Perusahaan!</strong><br>
+          Anda berada di luar radius <strong>UD BERAS JASMINE TALUN - GARUT</strong>. Silakan masuk ke area pabrik untuk melakukan Check In atau Check Out.
+        </div>
+
+        <button type="button" id="btn-action" class="btn-main btn-checkin" onclick="submitAttendance()" disabled>
+          <span id="btn-action-icon"></span>
+          <span id="btn-action-text">IZINKAN LOKASI DULU</span>
+        </button>
+
+        <div id="reset-wrap" class="btn-reset-wrap">
+          <button type="button" class="btn-link" onclick="resetCurrentShift()">+ Mulai Shift Baru</button>
+        </div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- FITUR KASBON / NARIK GAJIH DULUAN PER PERIODE        -->
+      <!-- ==================================================== -->
+      <section class="card" id="kasbon-section">
+        <div class="section-head">
+          <div class="section-title">
+            <span>💸 Kasbon / Tarik Gaji Duluan</span>
+          </div>
+          <span id="kasbon-periode-badge" class="status-pill warn">Periode Ini</span>
+        </div>
+
+        <!-- Ringkasan Limit & Potong Gaji Periode -->
+        <div class="rekap-stats-row" id="kasbon-user-stats">
+          <div class="rekap-stat-box"><span>Limit Akun</span><strong id="kb-limit-val">Rp 1.000.000</strong></div>
+          <div class="rekap-stat-box"><span>Sisa Limit</span><strong id="kb-sisa-val">Rp 1.000.000</strong></div>
+          <div class="rekap-stat-box"><span>Potong Gaji (Cair)</span><strong id="kb-cair-val" style="color:#b45309;">Rp 0</strong></div>
+        </div>
+
+        <!-- Form Ajukan Kasbon (Khusus Karyawan) -->
+        <div id="kasbon-request-form">
+          <div class="grid-2 form-group">
+            <div>
+              <label class="form-label" for="kb-nominal">Nominal Kasbon (Rp) <span class="req">*</span></label>
+              <input type="number" id="kb-nominal" class="form-input" placeholder="Contoh: 200000" min="1000" step="1000">
+            </div>
+            <div>
+              <label class="form-label" for="kb-metode">Metode Terima</label>
+              <select id="kb-metode" class="form-select">
+                <option value="Cash">Cash / Tunai</option>
+                <option value="Transfer">Transfer Bank / WA</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="kb-ket">Keperluan / Catatan</label>
+            <input type="text" id="kb-ket" class="form-input" placeholder="Contoh: Kebutuhan keluarga / tarik gaji awal...">
+          </div>
+
+          <button type="button" class="btn-main btn-kasbon" onclick="submitKasbonRequest()">
+            <span>AJUKAN KASBON (MENUNGGU ACC CAIR)</span>
+          </button>
+          <p style="font-size:11px;color:#6b7280;margin-top:8px;">
+            * Sisa limit baru berkurang &amp; masuk potongan gaji periode ini setelah Admin mencairkan (<strong>CAIR</strong>).
+          </p>
+        </div>
+
+        <!-- Panel Persetujuan & Cairkan Kasbon (Khusus Admin) -->
+        <div id="kasbon-admin-panel" style="display:none;margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:8px;">
+            Persetujuan &amp; Pencairan Kasbon (Periode Dipilih)
+          </div>
+          <div id="kasbon-admin-approval-list"></div>
+        </div>
+
+        <!-- Riwayat Kasbon -->
+        <div style="margin-top:14px;">
+          <div style="font-size:12px;font-weight:800;color:#374151;margin-bottom:6px;">Riwayat Kasbon Periode Ini</div>
+          <div class="table-wrap">
+            <table class="rekap-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Nama</th>
+                  <th>Nominal</th>
+                  <th>Metode</th>
+                  <th>Status</th>
+                  <th>Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="kasbon-history-tbody">
+                <tr>
+                  <td colspan="6" style="text-align:center;color:#9ca3af;padding:12px;">Belum ada data kasbon pada periode ini.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL KELOLA KARYAWAN & LIMIT KASBON KHUSUS ADMIN -->
+      <section class="card" id="admin-manage-section" style="display:none;">
+        <div class="section-head">
+          <div class="section-title">
+            <span>👥 Kelola Akun, Foto &amp; Limit Kasbon (Admin)</span>
+          </div>
+          <span id="admin-emp-count" class="status-pill active">0 Akun</span>
+        </div>
+        <div id="admin-emp-list"></div>
+      </section>
+
+      <!-- Riwayat Absensi Hari Ini -->
+      <section class="card">
+        <div class="section-head">
+          <div class="section-title">
+            <span>Riwayat Absensi Hari Ini</span>
+          </div>
+          <button type="button" onclick="clearLogs()" style="background:none;border:none;font-size:11px;color:#9ca3af;font-weight:700;cursor:pointer;">Hapus</button>
+        </div>
+        <div id="log-list" class="log-list">
+          <p style="text-align:center;font-size:12px;color:#9ca3af;padding:14px 0;">Belum ada data absensi hari ini.</p>
+        </div>
+      </section>
+
+      <!-- TABEL HISTORY ABSENSI (1 BARIS PER HARI) -->
+      <section class="card" id="rekap-bulanan-section">
+        <div class="section-head">
+          <div class="section-title">
+            <span>📋 History Absensi (1 Periode / Bulan)</span>
+          </div>
+          <span id="history-emp-badge" class="status-pill active">Milik Saya</span>
+        </div>
+
+        <div class="rekap-top-bar">
+          <div>
+            <label class="form-label" for="rekap-periode">Periode / Bulan</label>
+            <input type="month" id="rekap-periode" class="form-input" onchange="handlePeriodeChange()">
+          </div>
+          <div id="admin-filter-wrap" style="display:none;">
+            <label class="form-label" for="rekap-karyawan">Filter Karyawan (Admin)</label>
+            <select id="rekap-karyawan" class="form-select" onchange="renderRekapBulanan()">
+              <option value="ALL">Semua Karyawan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="rekap-actions">
+          <button type="button" class="btn-primary-sm" onclick="pullDataDariSheet()">🔄 Sinkron dari Sheet</button>
+          <button type="button" class="btn-secondary" onclick="resetFilterRekap()">Bulan Ini</button>
+        </div>
+
+        <div class="rekap-stats-row">
+          <div class="rekap-stat-box"><span>Total Hari</span><strong id="hist-total-hari">0 Hari</strong></div>
+          <div class="rekap-stat-box"><span>Total Jam</span><strong id="hist-total-jam">0 Jam</strong></div>
+          <div class="rekap-stat-box"><span>Total Lembur</span><strong id="hist-total-lembur">0 Jam</strong></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="rekap-table">
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Nama</th>
+                <th>Tanggal</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Jam / Lembur</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody id="history-absen-tbody">
+              <tr>
+                <td colspan="7" style="text-align:center;color:#9ca3af;padding:14px;">Belum ada history absensi pada periode ini.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
   </main>
 
   <footer class="footer">
     <strong>UD BERAS JASMINE TALUN - GARUT</strong><br>
-    Presensi Karyawan Real-Time &bull; Terintegrasi Google Sheets
+    Presensi &amp; Kasbon Karyawan Real-Time &bull; Terintegrasi Google Sheets
   </footer>
 
-  <!-- Modal Admin -->
+  <!-- Modal Pengaturan Lokasi & GS Admin -->
   <div id="admin-modal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header">
@@ -1040,11 +1327,11 @@
       </div>
 
       <div id="admin-pin-step">
-        <p style="font-size:12px;color:#4b5563;margin-bottom:10px;">Masukkan PIN Admin untuk membuka pengaturan &amp; melihat rekap semua karyawan (PIN Default: <strong>1234</strong>).</p>
+        <p style="font-size:12px;color:#4b5563;margin-bottom:10px;">Masukkan PIN Admin untuk membuka pengaturan &amp; mode admin (PIN Default: <strong>1234</strong>).</p>
         <div class="form-group">
           <input type="password" id="admin-pin-input" class="form-input" placeholder="Masukkan PIN (1234)" inputmode="numeric">
         </div>
-        <button type="button" class="btn-primary-sm" style="width:100%;" onclick="verifyAdminPin()">Buka Pengaturan &amp; Rekap Admin</button>
+        <button type="button" class="btn-primary-sm" style="width:100%;" onclick="verifyAdminPin()">Buka Pengaturan Admin</button>
       </div>
 
       <div id="admin-form-step" style="display:none;">
@@ -1084,7 +1371,7 @@
 
   <script>
     // ==========================================
-    // 1. SAFE STORAGE WRAPPER
+    // 1. SAFE STORAGE WRAPPER & FORMATTER
     // ==========================================
     window._memStore = {};
 
@@ -1106,10 +1393,25 @@
       } catch (e) {}
     }
 
+    function formatRupiah(num) {
+      var n = Number(num) || 0;
+      return "Rp " + Math.round(n).toLocaleString("id-ID");
+    }
+
+    function getDefaultAvatar(name) {
+      var initial = (name && name.trim()) ? name.trim().charAt(0).toUpperCase() : "K";
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">' +
+        '<rect width="80" height="80" rx="40" fill="#14532d"/>' +
+        '<text x="40" y="48" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#fde047" text-anchor="middle">' + initial + '</text>' +
+        '</svg>';
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
     // ==========================================
     // 2. KONFIGURASI DEFAULT & STATE
     // ==========================================
     var DEFAULT_GS_URL = "https://script.google.com/macros/s/AKfycbzDbWk8dN6IUbtLUDsY5pl5bdm_JWz7ExJHIvy6SODv4enPVISVttAVNBw7L2kIq57svg/exec";
+    var DEFAULT_KASBON_LIMIT = 1000000;
 
     var config = safeGet("jasmine_cfg_v3", {
       officeLat: -7.202450,
@@ -1117,7 +1419,6 @@
       maxRadius: 100,
       gsUrl: DEFAULT_GS_URL
     });
-
     if (!config.gsUrl) config.gsUrl = DEFAULT_GS_URL;
 
     function getTodayDateStr() {
@@ -1129,6 +1430,13 @@
       var d = new Date();
       return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
     }
+
+    // [{ id, nama, jabatan, password, photo, kasbonLimit }]
+    var usersList = safeGet("jasmine_users_v1", []);
+    var authUser = safeGet("jasmine_auth_v1", null);
+
+    // [{ id, periode, tanggal, tanggalIndo, nama, jabatan, nominal, metode, status, keterangan }]
+    var kasbonList = safeGet("jasmine_kasbon_v1", []);
 
     var session = safeGet("jasmine_session_v3", {
       dateStr: getTodayDateStr(),
@@ -1143,8 +1451,8 @@
       session = {
         dateStr: getTodayDateStr(),
         status: "IDLE",
-        name: session.name || "",
-        role: session.role || "Penggilingan & Produksi",
+        name: "",
+        role: "Penggilingan & Produksi",
         checkInTime: "",
         checkOutTime: ""
       };
@@ -1153,7 +1461,7 @@
 
     var logs = safeGet("jasmine_logs_v3", []);
     var monthlyAttendance = safeGet("jasmine_absensi_bulanan_v1", []);
-    var isAdminUnlocked = false;
+    var tempRegPhotoDataUrl = "";
 
     var gpsMode = "real";
     var currentCoords = null;
@@ -1162,7 +1470,7 @@
     var watchId = null;
 
     // ==========================================
-    // 3. JAM REAL-TIME
+    // 3. JAM REAL-TIME & TOAST
     // ==========================================
     var HARI_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
     var BULAN_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
@@ -1178,16 +1486,15 @@
       var mm = String(now.getMinutes()).padStart(2, "0");
       var ss = String(now.getSeconds()).padStart(2, "0");
 
-      document.getElementById("live-date").textContent = hari + ", " + tgl + " " + bln + " " + thn;
-      document.getElementById("live-clock").textContent = hh + ":" + mm + ":" + ss;
+      var elDate = document.getElementById("live-date");
+      var elClock = document.getElementById("live-clock");
+      if (elDate) elDate.textContent = hari + ", " + tgl + " " + bln + " " + thn;
+      if (elClock) elClock.textContent = hh + ":" + mm + ":" + ss;
     }
 
     updateClock();
     setInterval(updateClock, 1000);
 
-    // ==========================================
-    // 4. TOAST NOTIFICATION
-    // ==========================================
     function showToast(msg, type) {
       var container = document.getElementById("toast-container");
       var el = document.createElement("div");
@@ -1199,14 +1506,643 @@
       }, 3800);
     }
 
+    function postToGS(payload) {
+      var targetUrl = config.gsUrl || DEFAULT_GS_URL;
+      if (!targetUrl || targetUrl.indexOf("http") !== 0) return;
+      try {
+        fetch(targetUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).catch(function() {});
+      } catch (e) {}
+    }
+
     // ==========================================
-    // 5. PERMISSIONS API & GEOLOCATION
+    // 4. LOGIN, REGISTRASI & MODE ADMIN
+    // ==========================================
+    function switchAuthTab(tab) {
+      document.getElementById("tab-login").classList.toggle("active", tab === "login");
+      document.getElementById("tab-register").classList.toggle("active", tab === "register");
+      document.getElementById("tab-admin").classList.toggle("active", tab === "admin");
+
+      document.getElementById("panel-login").style.display = tab === "login" ? "block" : "none";
+      document.getElementById("panel-register").style.display = tab === "register" ? "block" : "none";
+      document.getElementById("panel-admin").style.display = tab === "admin" ? "block" : "none";
+
+      if (tab === "register" && !tempRegPhotoDataUrl) {
+        var n = document.getElementById("reg-name").value;
+        document.getElementById("reg-photo-preview").src = getDefaultAvatar(n);
+      }
+    }
+
+    function populateRegisteredNamesDatalist() {
+      var dl = document.getElementById("registered-names-list");
+      if (!dl) return;
+      dl.innerHTML = usersList.map(function(u) {
+        return '<option value="' + escapeHtml(u.nama) + '">';
+      }).join("");
+    }
+
+    function handlePhotoSelected(evt) {
+      var file = evt && evt.target && evt.target.files ? evt.target.files[0] : null;
+      if (!file) return;
+
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+          var maxSize = 240;
+          var w = img.width;
+          var h = img.height;
+          if (w > h && w > maxSize) {
+            h = Math.round((h * maxSize) / w);
+            w = maxSize;
+          } else if (h > maxSize) {
+            w = Math.round((w * maxSize) / h);
+            h = maxSize;
+          }
+          var canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          tempRegPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.75);
+          document.getElementById("reg-photo-preview").src = tempRegPhotoDataUrl;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleRegister() {
+      var nama = document.getElementById("reg-name").value.trim();
+      var jabatan = document.getElementById("reg-role").value;
+      var pass = document.getElementById("reg-pass").value;
+      var pass2 = document.getElementById("reg-pass2").value;
+
+      if (!nama) {
+        showToast("Nama Lengkap wajib diisi!", "error");
+        return;
+      }
+      if (!pass || pass.length < 4) {
+        showToast("Password minimal 4 karakter!", "error");
+        return;
+      }
+      if (pass !== pass2) {
+        showToast("Ulangi password tidak sama!", "error");
+        return;
+      }
+
+      var exists = usersList.some(function(u) {
+        return String(u.nama || "").trim().toLowerCase() === nama.toLowerCase();
+      });
+      if (exists) {
+        showToast("Nama sudah terdaftar! Silakan login di tab Login Akun.", "warn");
+        switchAuthTab("login");
+        document.getElementById("login-name").value = nama;
+        return;
+      }
+
+      var fotoFinal = tempRegPhotoDataUrl || getDefaultAvatar(nama);
+      var newUser = {
+        id: "EMP-" + Date.now(),
+        nama: nama,
+        jabatan: jabatan,
+        password: pass,
+        photo: fotoFinal,
+        kasbonLimit: DEFAULT_KASBON_LIMIT
+      };
+
+      usersList.push(newUser);
+      safeSet("jasmine_users_v1", usersList);
+      populateRegisteredNamesDatalist();
+      syncKaryawanKeSheet();
+
+      tempRegPhotoDataUrl = "";
+      document.getElementById("reg-name").value = "";
+      document.getElementById("reg-pass").value = "";
+      document.getElementById("reg-pass2").value = "";
+      document.getElementById("reg-photo-input").value = "";
+
+      setActiveUserSession({
+        loggedIn: true,
+        isAdmin: false,
+        userId: newUser.id,
+        nama: newUser.nama,
+        jabatan: newUser.jabatan,
+        photo: newUser.photo
+      });
+
+      showToast("✅ Registrasi berhasil! Limit kasbon awal Rp 1.000.000.");
+    }
+
+    function handleLogin() {
+      var namaInp = document.getElementById("login-name").value.trim();
+      var passInp = document.getElementById("login-pass").value;
+
+      if (!namaInp || !passInp) {
+        showToast("Masukkan Nama dan Password Anda!", "error");
+        return;
+      }
+
+      var found = null;
+      for (var i = 0; i < usersList.length; i++) {
+        if (String(usersList[i].nama || "").trim().toLowerCase() === namaInp.toLowerCase()) {
+          found = usersList[i];
+          break;
+        }
+      }
+
+      if (!found) {
+        showToast("Akun tidak ditemukan. Silakan Registrasi terlebih dahulu!", "error");
+        return;
+      }
+
+      if (String(found.password) !== String(passInp)) {
+        showToast("Password salah!", "error");
+        return;
+      }
+
+      if (found.kasbonLimit === undefined || found.kasbonLimit === null) {
+        found.kasbonLimit = DEFAULT_KASBON_LIMIT;
+        safeSet("jasmine_users_v1", usersList);
+      }
+
+      document.getElementById("login-pass").value = "";
+      setActiveUserSession({
+        loggedIn: true,
+        isAdmin: false,
+        userId: found.id,
+        nama: found.nama,
+        jabatan: found.jabatan,
+        photo: found.photo || getDefaultAvatar(found.nama)
+      });
+
+      showToast("✅ Login berhasil! Halo, " + found.nama);
+    }
+
+    function handleAdminAuthLogin() {
+      var pin = document.getElementById("auth-admin-pin").value.trim();
+      if (pin !== "1234") {
+        showToast("PIN Admin salah! Default: 1234", "error");
+        return;
+      }
+      document.getElementById("auth-admin-pin").value = "";
+      setActiveUserSession({
+        loggedIn: true,
+        isAdmin: true,
+        userId: "ADMIN",
+        nama: "Admin UD Beras Jasmine",
+        jabatan: "Administrator Pabrik",
+        photo: getDefaultAvatar("Admin")
+      });
+      showToast("✅ Masuk sebagai Admin: bisa kelola absen, kasbon & limit karyawan.");
+    }
+
+    function setActiveUserSession(u) {
+      authUser = u;
+      safeSet("jasmine_auth_v1", authUser);
+
+      if (!u.isAdmin) {
+        if (session.name && session.name.toLowerCase() !== u.nama.toLowerCase()) {
+          session = {
+            dateStr: getTodayDateStr(),
+            status: "IDLE",
+            name: u.nama,
+            role: u.jabatan,
+            checkInTime: "",
+            checkOutTime: ""
+          };
+        } else {
+          session.name = u.nama;
+          session.role = u.jabatan;
+        }
+        safeSet("jasmine_session_v3", session);
+      }
+
+      applyScreenVisibility();
+      refreshUIState();
+      renderLogs();
+      renderRekapBulanan();
+      renderKasbonSection();
+      renderAdminEmployeeList();
+      triggerGPSPermission();
+    }
+
+    function logoutUser() {
+      authUser = null;
+      safeSet("jasmine_auth_v1", null);
+      applyScreenVisibility();
+      populateRegisteredNamesDatalist();
+      switchAuthTab("login");
+      showToast("Anda telah keluar.");
+    }
+
+    function applyScreenVisibility() {
+      var authScreen = document.getElementById("auth-screen");
+      var mainScreen = document.getElementById("main-app-screen");
+      var btnLogout = document.getElementById("btn-header-logout");
+      var absenCard = document.getElementById("absen-form-card");
+      var adminManageSec = document.getElementById("admin-manage-section");
+      var adminFilterWrap = document.getElementById("admin-filter-wrap");
+      var histBadge = document.getElementById("history-emp-badge");
+      var kbReqForm = document.getElementById("kasbon-request-form");
+      var kbAdminPanel = document.getElementById("kasbon-admin-panel");
+
+      if (!authUser || !authUser.loggedIn) {
+        authScreen.style.display = "block";
+        mainScreen.style.display = "none";
+        btnLogout.style.display = "none";
+        return;
+      }
+
+      authScreen.style.display = "none";
+      mainScreen.style.display = "flex";
+      btnLogout.style.display = "inline-flex";
+
+      document.getElementById("active-user-name").textContent = authUser.nama;
+      document.getElementById("active-user-role").textContent = authUser.isAdmin
+        ? "Mode Admin • Akses Semua Data"
+        : authUser.jabatan;
+      document.getElementById("active-user-photo").src = authUser.photo || getDefaultAvatar(authUser.nama);
+
+      if (authUser.isAdmin) {
+        absenCard.style.display = "none";
+        adminManageSec.style.display = "block";
+        adminFilterWrap.style.display = "block";
+        histBadge.textContent = "Semua Karyawan (Admin)";
+        kbReqForm.style.display = "none";
+        kbAdminPanel.style.display = "block";
+        populateRekapKaryawanDropdown();
+      } else {
+        absenCard.style.display = "block";
+        adminManageSec.style.display = "none";
+        adminFilterWrap.style.display = "none";
+        histBadge.textContent = authUser.nama;
+        kbReqForm.style.display = "block";
+        kbAdminPanel.style.display = "none";
+      }
+    }
+
+    function syncKaryawanKeSheet() {
+      var items = usersList.map(function(u) {
+        return {
+          id: u.id,
+          nama: u.nama,
+          jabatan: u.jabatan,
+          gaji: Number(u.kasbonLimit) || DEFAULT_KASBON_LIMIT,
+          status: "AKTIF",
+          catatan: "Pass:" + u.password + " | LimitKasbon:" + (Number(u.kasbonLimit) || DEFAULT_KASBON_LIMIT)
+        };
+      });
+      postToGS({ type: "karyawan", items: items });
+    }
+
+    // ==========================================
+    // 5. FITUR KASBON & LIMIT PER PERIODE
+    // ==========================================
+    function getKasbonLimitUser(nama) {
+      var target = String(nama || "").trim().toLowerCase();
+      for (var i = 0; i < usersList.length; i++) {
+        if (String(usersList[i].nama || "").trim().toLowerCase() === target) {
+          var lim = Number(usersList[i].kasbonLimit);
+          return isNaN(lim) ? DEFAULT_KASBON_LIMIT : lim;
+        }
+      }
+      return DEFAULT_KASBON_LIMIT;
+    }
+
+    // Hanya kasbon berstatus CAIR pada periode tersebut yang mengurangi limit & jadi potong gaji
+    function hitungKasbonCairPeriode(nama, periode) {
+      var targetNama = String(nama || "").trim().toLowerCase();
+      var totalCair = 0;
+      kasbonList.forEach(function(item) {
+        var cocokNama = !targetNama || String(item.nama || "").trim().toLowerCase() === targetNama;
+        var cocokPeriode = !periode || String(item.periode || "") === periode;
+        var st = String(item.status || "").toUpperCase();
+        if (cocokNama && cocokPeriode && st === "CAIR") {
+          totalCair += Number(item.nominal) || 0;
+        }
+      });
+      return totalCair;
+    }
+
+    function getActivePeriodeKasbon() {
+      var pEl = document.getElementById("rekap-periode");
+      return (pEl && pEl.value) ? pEl.value : getCurrentMonthStr();
+    }
+
+    function handlePeriodeChange() {
+      renderRekapBulanan();
+      renderKasbonSection();
+    }
+
+    function submitKasbonRequest() {
+      if (!authUser || !authUser.loggedIn || authUser.isAdmin) {
+        showToast("Login sebagai akun karyawan untuk mengajukan kasbon.", "error");
+        return;
+      }
+
+      var nominal = Number(document.getElementById("kb-nominal").value);
+      var metode = document.getElementById("kb-metode").value;
+      var ket = document.getElementById("kb-ket").value.trim();
+
+      if (!nominal || nominal <= 0) {
+        showToast("Nominal kasbon harus lebih dari 0!", "error");
+        return;
+      }
+
+      var periode = getActivePeriodeKasbon();
+      var limitAkun = getKasbonLimitUser(authUser.nama);
+      var sudahCair = hitungKasbonCairPeriode(authUser.nama, periode);
+      var sisaLimit = Math.max(0, limitAkun - sudahCair);
+
+      if (nominal > sisaLimit) {
+        showToast("Nominal melebihi sisa limit kasbon (" + formatRupiah(sisaLimit) + ")!", "error");
+        return;
+      }
+
+      var now = new Date();
+      var tglIso = getTodayDateStr();
+      var tglIndo = String(now.getDate()).padStart(2, "0") + "/" +
+                        String(now.getMonth() + 1).padStart(2, "0") + "/" +
+                        now.getFullYear();
+
+      var newKasbon = {
+        id: "KB-" + Date.now(),
+        periode: periode,
+        tanggal: tglIso,
+        tanggalIndo: tglIndo,
+        nama: authUser.nama,
+        jabatan: authUser.jabatan,
+        nominal: nominal,
+        limit: limitAkun,
+        sisaLimit: sisaLimit,
+        metode: metode,
+        status: "MENUNGGU ACC",
+        keterangan: ket || "Pengajuan kasbon / tarik gaji"
+      };
+
+      kasbonList.unshift(newKasbon);
+      safeSet("jasmine_kasbon_v1", kasbonList);
+
+      document.getElementById("kb-nominal").value = "";
+      document.getElementById("kb-ket").value = "";
+
+      renderKasbonSection();
+      showToast("✅ Kasbon diajukan (MENUNGGU ACC). Sisa limit baru terpotong saat CAIR.");
+
+      postToGS({
+        type: "kasbon",
+        data: newKasbon
+      });
+    }
+
+    function updateStatusKasbon(kasbonId, newStatus) {
+      if (!authUser || !authUser.isAdmin) {
+        showToast("Hanya Admin yang bisa mengubah status kasbon!", "error");
+        return;
+      }
+
+      var found = null;
+      for (var i = 0; i < kasbonList.length; i++) {
+        if (String(kasbonList[i].id) === String(kasbonId)) {
+          found = kasbonList[i];
+          break;
+        }
+      }
+      if (!found) return;
+
+      var limitAkun = getKasbonLimitUser(found.nama);
+      var cairSekarang = hitungKasbonCairPeriode(found.nama, found.periode);
+      var sisaSekarang = Math.max(0, limitAkun - cairSekarang);
+
+      if (newStatus === "CAIR" && String(found.status).toUpperCase() !== "CAIR") {
+        if (Number(found.nominal) > sisaSekarang) {
+          showToast("Gagal cair: nominal melebihi sisa limit " + found.nama + " (" + formatRupiah(sisaSekarang) + ")!", "error");
+          return;
+        }
+      }
+
+      found.status = newStatus;
+      var cairBaru = hitungKasbonCairPeriode(found.nama, found.periode);
+      var sisaBaru = Math.max(0, limitAkun - cairBaru);
+      found.limit = limitAkun;
+      found.sisaLimit = sisaBaru;
+
+      safeSet("jasmine_kasbon_v1", kasbonList);
+      renderKasbonSection();
+
+      if (newStatus === "CAIR") {
+        showToast("✅ Kasbon " + found.nama + " DICAIRKAN! Limit berkurang & masuk potong gaji periode " + found.periode + ".");
+      } else if (newStatus === "LUNAS") {
+        showToast("✅ Kasbon " + found.nama + " ditandai LUNAS. Limit kasbon kembali penuh.");
+      } else {
+        showToast("Status kasbon diubah menjadi " + newStatus + ".", "warn");
+      }
+
+      postToGS({
+        type: "kasbon",
+        data: found
+      });
+    }
+
+    function renderKasbonSection() {
+      var tbody = document.getElementById("kasbon-history-tbody");
+      var badge = document.getElementById("kasbon-periode-badge");
+      if (!tbody || !authUser || !authUser.loggedIn) return;
+
+      var periode = getActivePeriodeKasbon();
+      if (badge) badge.textContent = "Periode " + periode;
+
+      var limitEl = document.getElementById("kb-limit-val");
+      var sisaEl = document.getElementById("kb-sisa-val");
+      var cairEl = document.getElementById("kb-cair-val");
+
+      if (authUser.isAdmin) {
+        var totalLimitAll = 0;
+        var totalCairAll = hitungKasbonCairPeriode("", periode);
+        usersList.forEach(function(u) {
+          totalLimitAll += Number(u.kasbonLimit) || DEFAULT_KASBON_LIMIT;
+        });
+        if (limitEl) limitEl.textContent = formatRupiah(totalLimitAll);
+        if (sisaEl) sisaEl.textContent = formatRupiah(Math.max(0, totalLimitAll - totalCairAll));
+        if (cairEl) cairEl.textContent = formatRupiah(totalCairAll);
+      } else {
+        var limAkun = getKasbonLimitUser(authUser.nama);
+        var cairAkun = hitungKasbonCairPeriode(authUser.nama, periode);
+        var sisaAkun = Math.max(0, limAkun - cairAkun);
+        if (limitEl) limitEl.textContent = formatRupiah(limAkun);
+        if (sisaEl) sisaEl.textContent = formatRupiah(sisaAkun);
+        if (cairEl) cairEl.textContent = formatRupiah(cairAkun);
+      }
+
+      // Daftar approval khusus Admin
+      var appListEl = document.getElementById("kasbon-admin-approval-list");
+      if (authUser.isAdmin && appListEl) {
+        var periodeRows = kasbonList.filter(function(k) {
+          return !periode || String(k.periode || "") === periode;
+        });
+        if (!periodeRows.length) {
+          appListEl.innerHTML = '<p style="font-size:12px;color:#9ca3af;">Belum ada pengajuan kasbon pada periode ini.</p>';
+        } else {
+          appListEl.innerHTML = periodeRows.map(function(k) {
+            var st = String(k.status || "MENUNGGU ACC").toUpperCase();
+            return '<div class="admin-emp-card">' +
+              '<div>' +
+                '<div style="font-size:13px;font-weight:800;color:#111827;">' + escapeHtml(k.nama) + ' &bull; ' + formatRupiah(k.nominal) + '</div>' +
+                '<div style="font-size:11px;color:#6b7280;">' + escapeHtml(k.tanggalIndo || k.tanggal) + ' &bull; ' + escapeHtml(k.metode) + ' &bull; Status: <strong>' + escapeHtml(st) + '</strong></div>' +
+              '</div>' +
+              '<div class="admin-emp-actions">' +
+                '<button type="button" class="btn-mini-ok" onclick="updateStatusKasbon(\'' + escapeHtml(k.id) + '\', \'CAIR\')">Cairkan</button>' +
+                '<button type="button" class="btn-mini-warn" onclick="updateStatusKasbon(\'' + escapeHtml(k.id) + '\', \'LUNAS\')">Lunas</button>' +
+                '<button type="button" class="btn-mini-del" onclick="updateStatusKasbon(\'' + escapeHtml(k.id) + '\', \'DITOLAK\')">Tolak</button>' +
+              '</div>' +
+            '</div>';
+          }).join("");
+        }
+      }
+
+      // Tabel riwayat kasbon
+      var visibleRows = kasbonList.filter(function(k) {
+        var cocokPeriode = !periode || String(k.periode || "") === periode;
+        if (!cocokPeriode) return false;
+        if (authUser.isAdmin) return true;
+        return String(k.nama || "").trim().toLowerCase() === String(authUser.nama || "").trim().toLowerCase();
+      });
+
+      if (!visibleRows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#9ca3af;padding:12px;">Belum ada data kasbon pada periode ' + escapeHtml(periode) + '.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = visibleRows.map(function(k) {
+        var st = String(k.status || "MENUNGGU ACC").toUpperCase();
+        var badgeCls = "badge-pending";
+        if (st === "CAIR") badgeCls = "badge-cair";
+        else if (st === "LUNAS") badgeCls = "badge-lunas";
+        else if (st === "DITOLAK") badgeCls = "badge-tolak";
+
+        return '<tr>' +
+          '<td>' + escapeHtml(k.tanggalIndo || k.tanggal) + '</td>' +
+          '<td><strong>' + escapeHtml(k.nama) + '</strong></td>' +
+          '<td><strong>' + formatRupiah(k.nominal) + '</strong></td>' +
+          '<td>' + escapeHtml(k.metode || "Cash") + '</td>' +
+          '<td><span class="badge-type ' + badgeCls + '">' + escapeHtml(st) + '</span></td>' +
+          '<td>' + escapeHtml(k.keterangan || "-") + '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    // ==========================================
+    // 6. KELOLA KARYAWAN & LIMIT OLEH ADMIN
+    // ==========================================
+    function renderAdminEmployeeList() {
+      var listEl = document.getElementById("admin-emp-list");
+      var countEl = document.getElementById("admin-emp-count");
+      if (!listEl) return;
+
+      if (countEl) countEl.textContent = usersList.length + " Akun";
+
+      if (!usersList.length) {
+        listEl.innerHTML = '<p style="font-size:12px;color:#9ca3af;text-align:center;padding:10px 0;">Belum ada karyawan yang registrasi.</p>';
+        return;
+      }
+
+      var periode = getActivePeriodeKasbon();
+      listEl.innerHTML = usersList.map(function(u, idx) {
+        var pic = u.photo || getDefaultAvatar(u.nama);
+        var lim = Number(u.kasbonLimit);
+        if (isNaN(lim)) lim = DEFAULT_KASBON_LIMIT;
+        var cair = hitungKasbonCairPeriode(u.nama, periode);
+        var sisa = Math.max(0, lim - cair);
+
+        return '<div class="admin-emp-card">' +
+          '<div class="admin-emp-info">' +
+            '<img class="avatar-mini" src="' + pic + '" alt="' + escapeHtml(u.nama) + '">' +
+            '<div>' +
+              '<div style="font-size:13px;font-weight:800;color:#111827;">' + escapeHtml(u.nama) + '</div>' +
+              '<div style="font-size:11px;color:#6b7280;">' + escapeHtml(u.jabatan) + ' &bull; Pass: <strong>' + escapeHtml(u.password) + '</strong></div>' +
+              '<div style="font-size:11px;color:#166534;font-weight:700;">Limit: ' + formatRupiah(lim) + ' &bull; Sisa: ' + formatRupiah(sisa) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="admin-emp-actions">' +
+            '<button type="button" class="btn-mini-ok" onclick="adminSetKasbonLimit(' + idx + ')">Atur Limit</button>' +
+            '<button type="button" class="btn-mini-warn" onclick="adminResetPassword(' + idx + ')">Ganti Pass</button>' +
+            '<button type="button" class="btn-mini-del" onclick="adminDeleteUser(' + idx + ')">Hapus</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function adminSetKasbonLimit(idx) {
+      var u = usersList[idx];
+      if (!u) return;
+      var currentLim = Number(u.kasbonLimit);
+      if (isNaN(currentLim)) currentLim = DEFAULT_KASBON_LIMIT;
+
+      var inputVal = prompt("Atur Limit Kasbon (Rp) untuk " + u.nama + ":", String(currentLim));
+      if (inputVal === null) return;
+      var angka = Number(String(inputVal).replace(/[^0-9]/g, ""));
+      if (isNaN(angka) || angka < 0) {
+        showToast("Nominal limit tidak valid!", "error");
+        return;
+      }
+
+      usersList[idx].kasbonLimit = angka;
+      safeSet("jasmine_users_v1", usersList);
+      syncKaryawanKeSheet();
+      renderAdminEmployeeList();
+      renderKasbonSection();
+      showToast("✅ Limit kasbon " + u.nama + " diubah menjadi " + formatRupiah(angka) + ".");
+
+      postToGS({
+        type: "kasbon_limit",
+        data: { nama: u.nama, limit: angka }
+      });
+    }
+
+    function adminResetPassword(idx) {
+      var u = usersList[idx];
+      if (!u) return;
+      var newPass = prompt("Masukkan password baru untuk " + u.nama + ":", u.password);
+      if (newPass === null) return;
+      newPass = newPass.trim();
+      if (newPass.length < 4) {
+        showToast("Password minimal 4 karakter!", "error");
+        return;
+      }
+      usersList[idx].password = newPass;
+      safeSet("jasmine_users_v1", usersList);
+      syncKaryawanKeSheet();
+      renderAdminEmployeeList();
+      showToast("✅ Password " + u.nama + " diperbarui.");
+    }
+
+    function adminDeleteUser(idx) {
+      var u = usersList[idx];
+      if (!u) return;
+      if (!confirm("Hapus akun karyawan " + u.nama + "?")) return;
+      usersList.splice(idx, 1);
+      safeSet("jasmine_users_v1", usersList);
+      populateRegisteredNamesDatalist();
+      populateRekapKaryawanDropdown();
+      syncKaryawanKeSheet();
+      renderAdminEmployeeList();
+      showToast("Akun " + u.nama + " dihapus.", "warn");
+    }
+
+    // ==========================================
+    // 7. PERMISSIONS API & GEOLOCATION
     // ==========================================
     function updatePermissionUI(state) {
       var badge = document.getElementById("perm-badge");
       var btnGps = document.getElementById("btn-gps-trigger");
       var btnLabel = document.getElementById("btn-gps-label");
       var guide = document.getElementById("gps-guide");
+      if (!badge || !btnGps) return;
 
       badge.classList.remove("granted", "denied");
       btnGps.classList.remove("is-granted");
@@ -1268,20 +2204,22 @@
       var radiusEl = document.getElementById("radius-label");
       var boxOutside = document.getElementById("box-outside");
 
-      coordsEl.textContent = "Lat: " + lat.toFixed(6) + ", Lng: " + lng.toFixed(6);
-      radiusEl.textContent = "Radius Maks: " + config.maxRadius + "m";
+      if (coordsEl) coordsEl.textContent = "Lat: " + lat.toFixed(6) + ", Lng: " + lng.toFixed(6);
+      if (radiusEl) radiusEl.textContent = "Radius Maks: " + config.maxRadius + "m";
 
-      locCard.classList.remove("valid", "invalid", "pending");
-      if (isInsideRadius) {
-        locCard.classList.add("valid");
-        locTitle.textContent = "Dalam Area Pabrik (Valid)";
-        locDesc.textContent = "Jarak Anda ke titik pusat: " + currentDistance + " meter";
-        boxOutside.classList.remove("show");
-      } else {
-        locCard.classList.add("invalid");
-        locTitle.textContent = "Di Luar Area Pabrik";
-        locDesc.textContent = "Jarak Anda: " + currentDistance + "m (Maks: " + config.maxRadius + "m)";
-        boxOutside.classList.add("show");
+      if (locCard) {
+        locCard.classList.remove("valid", "invalid", "pending");
+        if (isInsideRadius) {
+          locCard.classList.add("valid");
+          locTitle.textContent = "Dalam Area Pabrik (Valid)";
+          locDesc.textContent = "Jarak Anda ke titik pusat: " + currentDistance + " meter";
+          if (boxOutside) boxOutside.classList.remove("show");
+        } else {
+          locCard.classList.add("invalid");
+          locTitle.textContent = "Di Luar Area Pabrik";
+          locDesc.textContent = "Jarak Anda: " + currentDistance + "m (Maks: " + config.maxRadius + "m)";
+          if (boxOutside) boxOutside.classList.add("show");
+        }
       }
 
       refreshUIState();
@@ -1298,38 +2236,30 @@
       }
 
       if (mode === "inside") {
-        badge.textContent = "SIMULASI: DI PABRIK";
-        guide.classList.remove("show");
+        if (badge) badge.textContent = "SIMULASI: DI PABRIK";
+        if (guide) guide.classList.remove("show");
         evaluateLocation(Number(config.officeLat), Number(config.officeLng));
         showToast("Simulasi aktif: Posisi di dalam pabrik Talun - Garut.", "success");
       } else if (mode === "outside") {
-        badge.textContent = "SIMULASI: DI LUAR";
-        guide.classList.remove("show");
+        if (badge) badge.textContent = "SIMULASI: DI LUAR";
+        if (guide) guide.classList.remove("show");
         evaluateLocation(Number(config.officeLat) + 0.022, Number(config.officeLng) + 0.022);
         showToast("Simulasi aktif: Posisi di luar area perusahaan.", "warn");
       } else {
-        badge.textContent = "GPS ASLI";
+        if (badge) badge.textContent = "GPS ASLI";
         triggerGPSPermission();
       }
     }
 
     function triggerGPSPermission() {
       gpsMode = "real";
-      document.getElementById("sim-badge").textContent = "GPS ASLI";
+      var badge = document.getElementById("sim-badge");
+      if (badge) badge.textContent = "GPS ASLI";
 
       if (!("geolocation" in navigator)) {
         updatePermissionUI("denied");
-        document.getElementById("loc-title").textContent = "Browser Tidak Mendukung GPS";
-        document.getElementById("loc-desc").textContent = "Gunakan Google Chrome atau tombol Tes Di Pabrik.";
-        document.getElementById("gps-guide").classList.add("show");
         return;
       }
-
-      var locCard = document.getElementById("loc-card");
-      locCard.classList.remove("valid", "invalid");
-      locCard.classList.add("pending");
-      document.getElementById("loc-title").textContent = "Meminta Izin & Sinyal GPS...";
-      document.getElementById("loc-desc").textContent = "Ketuk 'Izinkan' pada pop-up izin lokasi browser Anda.";
 
       var onSuccess = function(pos) {
         if (gpsMode !== "real") return;
@@ -1339,35 +2269,15 @@
 
       var onError = function(err) {
         if (gpsMode !== "real") return;
+        var locCard = document.getElementById("loc-card");
         var guide = document.getElementById("gps-guide");
-        var guideTitle = document.getElementById("gps-guide-title");
-        var guideMsg = document.getElementById("gps-guide-msg");
-
-        locCard.classList.remove("valid", "pending");
-        locCard.classList.add("invalid");
-
-        if (err.code === 1) {
+        if (locCard) {
+          locCard.classList.remove("valid", "pending");
+          locCard.classList.add("invalid");
+        }
+        if (err && err.code === 1) {
           updatePermissionUI("denied");
-          document.getElementById("loc-title").textContent = "Izin Lokasi Ditolak (PERMISSION_DENIED)";
-          document.getElementById("loc-desc").textContent = "Anda menolak izin lokasi atau browser memblokir akses GPS.";
-          guideTitle.textContent = "Cara Membuka Izin Lokasi yang Diblokir:";
-          guideMsg.textContent = "Browser memblokir permintaan lokasi. Ikuti langkah berikut:";
-          guide.classList.add("show");
-          showToast("Izin lokasi ditolak! Aktifkan izin lokasi di pengaturan browser.", "error");
-        } else if (err.code === 2) {
-          document.getElementById("loc-title").textContent = "Sinyal GPS Tidak Tersedia";
-          document.getElementById("loc-desc").textContent = "Pastikan GPS/Lokasi HP aktif atau berpindah ke area terbuka.";
-          guideTitle.textContent = "Sinyal Lokasi Lemah / GPS HP Mati:";
-          guideMsg.textContent = "Perangkat tidak dapat menemukan koordinat Anda:";
-          guide.classList.add("show");
-          showToast("Sinyal GPS tidak terdeteksi. Nyalakan Lokasi di HP Anda.", "warn");
-        } else {
-          document.getElementById("loc-title").textContent = "Waktu Deteksi GPS Habis (Timeout)";
-          document.getElementById("loc-desc").textContent = "Ketuk tombol biru di bawah untuk mencoba ulang.";
-          guideTitle.textContent = "Koneksi GPS Lambat:";
-          guideMsg.textContent = "Pastikan GPS HP menyala dengan akurasi tinggi, lalu ketuk tombol biru di atas.";
-          guide.classList.add("show");
-          showToast("Timeout mendeteksi lokasi. Silakan ketuk tombol GPS lagi.", "warn");
+          if (guide) guide.classList.add("show");
         }
         refreshUIState();
       };
@@ -1387,15 +2297,13 @@
     }
 
     // ==========================================
-    // 6. KONTROL UI FORM & TOMBOL CHECK IN / OUT
+    // 8. KONTROL TOMBOL CHECK IN / CHECK OUT
     // ==========================================
     var ICON_IN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>';
     var ICON_OUT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
     var ICON_LOCK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
     function refreshUIState() {
-      var nameInput = document.getElementById("emp-name");
-      var roleSelect = document.getElementById("emp-role");
       var shiftPill = document.getElementById("shift-pill");
       var boxActive = document.getElementById("box-active");
       var boxDone = document.getElementById("box-done");
@@ -1403,9 +2311,7 @@
       var btn = document.getElementById("btn-action");
       var btnIcon = document.getElementById("btn-action-icon");
       var btnText = document.getElementById("btn-action-text");
-
-      if (session.name && !nameInput.value) nameInput.value = session.name;
-      if (session.role) roleSelect.value = session.role;
+      if (!btn || !shiftPill) return;
 
       boxActive.classList.remove("show");
       boxDone.classList.remove("show");
@@ -1413,8 +2319,6 @@
       shiftPill.classList.remove("active", "done");
 
       if (session.status === "IDLE") {
-        nameInput.disabled = false;
-        roleSelect.disabled = false;
         shiftPill.textContent = "Belum Check In";
         btn.className = "btn-main btn-checkin";
 
@@ -1433,8 +2337,6 @@
         }
 
       } else if (session.status === "CHECKED_IN") {
-        nameInput.disabled = true;
-        roleSelect.disabled = true;
         shiftPill.textContent = "Sudah Check In";
         shiftPill.classList.add("active");
         boxActive.classList.add("show");
@@ -1457,8 +2359,6 @@
         }
 
       } else if (session.status === "COMPLETED") {
-        nameInput.disabled = true;
-        roleSelect.disabled = true;
         shiftPill.textContent = "Selesai Shift";
         shiftPill.classList.add("done");
         boxDone.classList.add("show");
@@ -1474,7 +2374,7 @@
     }
 
     // ==========================================
-    // 7. AKSI CHECK IN / CHECK OUT, HISTORY & GS
+    // 9. AKSI CHECK IN / CHECK OUT, HISTORY & GS
     // ==========================================
     function parseJamKeMenit(jamStr) {
       if (!jamStr) return null;
@@ -1495,19 +2395,16 @@
     }
 
     function submitAttendance() {
-      var nameInput = document.getElementById("emp-name");
-      var roleSelect = document.getElementById("emp-role");
-      var noteInput = document.getElementById("emp-note");
-
-      var nama = nameInput.value.trim();
-      var jabatan = roleSelect.value;
-      var catatanUser = (noteInput ? noteInput.value.trim() : "");
-
-      if (!nama) {
-        showToast("Nama Lengkap Karyawan wajib diisi!", "error");
-        nameInput.focus();
+      if (!authUser || !authUser.loggedIn) {
+        showToast("Silakan login terlebih dahulu!", "error");
         return;
       }
+
+      var noteInput = document.getElementById("emp-note");
+      var nama = authUser.nama;
+      var jabatan = authUser.jabatan;
+      var fotoUser = authUser.photo || getDefaultAvatar(nama);
+      var catatanUser = (noteInput ? noteInput.value.trim() : "");
 
       if (!currentCoords || !isInsideRadius) {
         showToast("Anda berada di luar radius UD BERAS JASMINE TALUN - GARUT!", "error");
@@ -1539,7 +2436,7 @@
           checkInTime: waktu,
           checkOutTime: ""
         };
-        showToast("✅ CHECK IN berhasil pukul " + waktu + " WIB! Mengirim ke Google Sheets...");
+        showToast("✅ CHECK IN berhasil pukul " + waktu + " WIB!");
       } else {
         jamMasuk = session.checkInTime || "";
         jamPulang = waktu;
@@ -1552,7 +2449,7 @@
         }
         session.status = "COMPLETED";
         session.checkOutTime = waktu;
-        showToast("✅ CHECK OUT berhasil pukul " + waktu + " WIB! Mengirim ke Google Sheets...");
+        showToast("✅ CHECK OUT berhasil pukul " + waktu + " WIB!");
       }
 
       safeSet("jasmine_session_v3", session);
@@ -1569,6 +2466,7 @@
         waktu: waktu,
         nama: nama,
         jabatan: jabatan,
+        photo: fotoUser,
         status: actionType,
         jarak: currentDistance + "m"
       });
@@ -1580,6 +2478,7 @@
         tanggalIndo: tanggalIndo,
         nama: nama,
         jabatan: jabatan,
+        photo: fotoUser,
         jamMasuk: jamMasuk,
         jamPulang: jamPulang,
         totalJam: totalJam,
@@ -1591,7 +2490,7 @@
       refreshUIState();
       renderLogs();
 
-      var payload = {
+      postToGS({
         type: "absensi",
         data: {
           tanggal: tanggalIso,
@@ -1604,27 +2503,15 @@
           status: actionType,
           catatan: catatanGabungan
         }
-      };
-
-      var targetUrl = config.gsUrl || DEFAULT_GS_URL;
-      if (targetUrl && targetUrl.indexOf("http") === 0) {
-        try {
-          fetch(targetUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          }).catch(function() {});
-        } catch (err) {}
-      }
+      });
     }
 
     function resetCurrentShift() {
       session = {
         dateStr: getTodayDateStr(),
         status: "IDLE",
-        name: session.name,
-        role: session.role,
+        name: authUser ? authUser.nama : "",
+        role: authUser ? authUser.jabatan : "Penggilingan & Produksi",
         checkInTime: "",
         checkOutTime: ""
       };
@@ -1635,19 +2522,32 @@
 
     function renderLogs() {
       var listEl = document.getElementById("log-list");
-      if (!logs || logs.length === 0) {
+      if (!listEl) return;
+
+      var visibleLogs = logs;
+      if (authUser && !authUser.isAdmin) {
+        visibleLogs = logs.filter(function(item) {
+          return String(item.nama || "").trim().toLowerCase() === String(authUser.nama || "").trim().toLowerCase();
+        });
+      }
+
+      if (!visibleLogs || visibleLogs.length === 0) {
         listEl.innerHTML = '<p style="text-align:center;font-size:12px;color:#9ca3af;padding:14px 0;">Belum ada data absensi hari ini.</p>';
         return;
       }
 
       var html = "";
-      for (var i = 0; i < logs.length; i++) {
-        var item = logs[i];
+      for (var i = 0; i < visibleLogs.length; i++) {
+        var item = visibleLogs[i];
         var isIn = item.status === "CHECK IN";
+        var pic = item.photo || findUserPhotoByName(item.nama);
         html += '<div class="log-item">' +
-          '<div>' +
-            '<div class="log-name">' + escapeHtml(item.nama) + '</div>' +
-            '<div class="log-meta">' + escapeHtml(item.jabatan) + ' &bull; Jarak ' + escapeHtml(item.jarak) + '</div>' +
+          '<div style="display:flex;align-items:center;gap:10px;">' +
+            '<img class="avatar-mini" src="' + pic + '" alt="' + escapeHtml(item.nama) + '">' +
+            '<div>' +
+              '<div class="log-name">' + escapeHtml(item.nama) + '</div>' +
+              '<div class="log-meta">' + escapeHtml(item.jabatan) + ' &bull; Jarak ' + escapeHtml(item.jarak) + '</div>' +
+            '</div>' +
           '</div>' +
           '<div class="log-right">' +
             '<span class="badge-type ' + (isIn ? 'badge-in' : 'badge-out') + '">' + item.status + '</span>' +
@@ -1667,33 +2567,16 @@
     }
 
     // ==========================================
-    // 8. TABEL HISTORY 1 BARIS PER HARI (MILIK SENDIRI / ADMIN)
+    // 10. TABEL HISTORY 1 BARIS PER HARI & SINKRON
     // ==========================================
-    function updateAdminRekapUI() {
-      var filterWrap = document.getElementById("admin-filter-wrap");
-      var btnKeluar = document.getElementById("btn-keluar-admin-rekap");
-      var badge = document.getElementById("history-emp-badge");
-
-      if (isAdminUnlocked) {
-        if (filterWrap) filterWrap.style.display = "block";
-        if (btnKeluar) btnKeluar.style.display = "inline-block";
-        if (badge) badge.textContent = "Mode Admin";
-        populateRekapKaryawanDropdown();
-      } else {
-        if (filterWrap) filterWrap.style.display = "none";
-        if (btnKeluar) btnKeluar.style.display = "none";
-        var namaSaya = getNamaKaryawanAktifHP();
-        if (badge) badge.textContent = namaSaya || "Milik Saya";
+    function findUserPhotoByName(nama) {
+      var target = String(nama || "").trim().toLowerCase();
+      for (var i = 0; i < usersList.length; i++) {
+        if (String(usersList[i].nama || "").trim().toLowerCase() === target && usersList[i].photo) {
+          return usersList[i].photo;
+        }
       }
-    }
-
-    function keluarModeAdmin() {
-      isAdminUnlocked = false;
-      var karSelect = document.getElementById("rekap-karyawan");
-      if (karSelect) karSelect.value = "ALL";
-      updateAdminRekapUI();
-      renderRekapBulanan();
-      showToast("Kembali ke mode karyawan (data milik sendiri).");
+      return getDefaultAvatar(nama);
     }
 
     function populateRekapKaryawanDropdown() {
@@ -1723,14 +2606,7 @@
       if (periodeInput) periodeInput.value = getCurrentMonthStr();
       if (karSelect) karSelect.value = "ALL";
       renderRekapBulanan();
-    }
-
-    function getNamaKaryawanAktifHP() {
-      var inp = document.getElementById("emp-name");
-      var dariInput = inp ? inp.value.trim() : "";
-      if (dariInput) return dariInput;
-      if (session && session.name) return String(session.name).trim();
-      return "";
+      renderKasbonSection();
     }
 
     function gabungkanPerHari(rows) {
@@ -1743,6 +2619,7 @@
         if (!map[key]) {
           map[key] = {
             nama: nama,
+            photo: r.photo || findUserPhotoByName(nama),
             tanggal: tgl,
             tanggalIndo: r.tanggalIndo || tgl || "-",
             checkIn: "-",
@@ -1812,10 +2689,8 @@
     }
 
     function renderRekapBulanan() {
-      updateAdminRekapUI();
-
       var tbody = document.getElementById("history-absen-tbody");
-      if (!tbody) return;
+      if (!tbody || !authUser || !authUser.loggedIn) return;
 
       var periodeInput = document.getElementById("rekap-periode");
       if (periodeInput && !periodeInput.value) {
@@ -1828,17 +2703,14 @@
         var cocokPeriode = !periodeVal || tgl.indexOf(periodeVal) === 0;
         if (!cocokPeriode) return false;
 
-        if (isAdminUnlocked) {
+        if (authUser.isAdmin) {
           var karSelect = document.getElementById("rekap-karyawan");
           var modeKar = karSelect ? karSelect.value : "ALL";
           if (modeKar === "ALL") return true;
           return String(item.nama || "").trim().toLowerCase() === modeKar.toLowerCase();
         }
 
-        // Mode karyawan biasa: hanya tampilkan data milik sendiri di HP ini
-        var namaSaya = getNamaKaryawanAktifHP().toLowerCase();
-        if (!namaSaya) return false;
-        return String(item.nama || "").trim().toLowerCase() === namaSaya;
+        return String(item.nama || "").trim().toLowerCase() === String(authUser.nama || "").trim().toLowerCase();
       });
 
       var barisHarian = gabungkanPerHari(filtered);
@@ -1858,10 +2730,7 @@
       if (elLembur) elLembur.textContent = (Math.round(sumLembur * 100) / 100) + " Jam";
 
       if (!barisHarian.length) {
-        var pesanKosong = (!isAdminUnlocked && !getNamaKaryawanAktifHP())
-          ? "Ketik Nama Lengkap Karyawan di atas untuk melihat history absen Anda."
-          : "Belum ada history absensi pada periode " + escapeHtml(periodeVal || "-") + ".";
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#9ca3af;padding:14px;">' + pesanKosong + '</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#9ca3af;padding:14px;">Belum ada history absensi pada periode ' + escapeHtml(periodeVal || "-") + '.</td></tr>';
         return;
       }
 
@@ -1873,6 +2742,7 @@
           : "-";
 
         return '<tr>' +
+          '<td><img class="avatar-mini" src="' + (r.photo || findUserPhotoByName(r.nama)) + '" alt="' + escapeHtml(r.nama) + '"></td>' +
           '<td><strong>' + escapeHtml(r.nama) + '</strong></td>' +
           '<td>' + escapeHtml(r.tanggalIndo) + '</td>' +
           '<td>' + escapeHtml(r.checkIn) + '</td>' +
@@ -1883,7 +2753,7 @@
       }).join("");
     }
 
-    async function pullAbsensiDariSheet() {
+    async function pullDataDariSheet() {
       var targetUrl = config.gsUrl || DEFAULT_GS_URL;
       if (!targetUrl) {
         showToast("URL Google Sheets belum diatur.", "warn");
@@ -1891,38 +2761,75 @@
       }
 
       try {
-        showToast("Mengambil history absensi dari Google Sheets...");
+        showToast("Mengambil data absensi & kasbon dari Google Sheets...");
         var res = await fetch(targetUrl, { method: "GET" });
         var data = await res.json();
-        if (!data || !data.ok || !Array.isArray(data.absensi)) {
-          showToast("Gagal memuat data absensi dari Sheet.", "warn");
+        if (!data || !data.ok) {
+          showToast("Gagal memuat data dari Sheet.", "warn");
           return;
         }
 
-        var mapped = data.absensi.map(function(row, idx) {
-          var iso = row.tanggal || "";
-          var parts = iso.split("-");
-          var indo = parts.length === 3 ? (parts[2] + "/" + parts[1] + "/" + parts[0]) : iso;
-          return {
-            id: "GS-" + (row.id || idx),
-            tanggal: iso,
-            tanggalIndo: indo,
-            nama: row.nama || "",
-            jabatan: row.jabatan || "",
-            jamMasuk: row.jamMasuk || "",
-            jamPulang: row.jamPulang || "",
-            totalJam: Number(row.totalJam) || 0,
-            jamLembur: Number(row.jamLembur) || 0,
-            status: row.status || "HADIR",
-            catatan: row.catatan || ""
-          };
-        });
+        if (Array.isArray(data.absensi)) {
+          monthlyAttendance = data.absensi.map(function(row, idx) {
+            var iso = row.tanggal || "";
+            var parts = iso.split("-");
+            var indo = parts.length === 3 ? (parts[2] + "/" + parts[1] + "/" + parts[0]) : iso;
+            return {
+              id: "GS-" + (row.id || idx),
+              tanggal: iso,
+              tanggalIndo: indo,
+              nama: row.nama || "",
+              jabatan: row.jabatan || "",
+              photo: findUserPhotoByName(row.nama || ""),
+              jamMasuk: row.jamMasuk || "",
+              jamPulang: row.jamPulang || "",
+              totalJam: Number(row.totalJam) || 0,
+              jamLembur: Number(row.jamLembur) || 0,
+              status: row.status || "HADIR",
+              catatan: row.catatan || ""
+            };
+          });
+          safeSet("jasmine_absensi_bulanan_v1", monthlyAttendance);
+        }
 
-        monthlyAttendance = mapped;
-        safeSet("jasmine_absensi_bulanan_v1", monthlyAttendance);
+        if (data.kasbonLimits && typeof data.kasbonLimits === "object") {
+          usersList.forEach(function(u) {
+            var k = String(u.nama || "").trim().toLowerCase();
+            if (data.kasbonLimits[k] !== undefined && !isNaN(Number(data.kasbonLimits[k]))) {
+              u.kasbonLimit = Number(data.kasbonLimits[k]);
+            }
+          });
+          safeSet("jasmine_users_v1", usersList);
+        }
+
+        if (Array.isArray(data.kasbon)) {
+          kasbonList = data.kasbon.map(function(kb, idx) {
+            var iso = kb.tanggal || "";
+            var parts = iso.split("-");
+            var indo = parts.length === 3 ? (parts[2] + "/" + parts[1] + "/" + parts[0]) : iso;
+            return {
+              id: kb.id || ("GS-KB-" + idx),
+              periode: kb.periode || (iso ? iso.slice(0, 7) : getCurrentMonthStr()),
+              tanggal: iso,
+              tanggalIndo: indo,
+              nama: kb.nama || "",
+              jabatan: kb.jabatan || "",
+              nominal: Number(kb.nominal) || 0,
+              limit: Number(kb.limit) || DEFAULT_KASBON_LIMIT,
+              sisaLimit: Number(kb.sisaLimit) || DEFAULT_KASBON_LIMIT,
+              metode: kb.metode || "Cash",
+              status: String(kb.status || "MENUNGGU ACC").toUpperCase(),
+              keterangan: kb.keterangan || ""
+            };
+          });
+          safeSet("jasmine_kasbon_v1", kasbonList);
+        }
+
         populateRekapKaryawanDropdown();
         renderRekapBulanan();
-        showToast("✅ History absensi berhasil disinkronkan dari Google Sheets!");
+        renderKasbonSection();
+        renderAdminEmployeeList();
+        showToast("✅ Data absensi & kasbon berhasil disinkronkan dari Google Sheets!");
       } catch (err) {
         showToast("Tidak bisa menarik data dari Sheet (cek koneksi / deployment).", "warn");
       }
@@ -1937,12 +2844,21 @@
     }
 
     // ==========================================
-    // 9. MODAL PENGATURAN ADMIN
+    // 11. MODAL PENGATURAN ADMIN
     // ==========================================
     function openAdminModal() {
-      document.getElementById("admin-pin-input").value = "";
-      document.getElementById("admin-pin-step").style.display = "block";
-      document.getElementById("admin-form-step").style.display = "none";
+      if (authUser && authUser.isAdmin) {
+        document.getElementById("admin-pin-step").style.display = "none";
+        document.getElementById("admin-form-step").style.display = "block";
+        document.getElementById("cfg-lat").value = config.officeLat;
+        document.getElementById("cfg-lng").value = config.officeLng;
+        document.getElementById("cfg-radius").value = config.maxRadius;
+        document.getElementById("cfg-url").value = config.gsUrl;
+      } else {
+        document.getElementById("admin-pin-input").value = "";
+        document.getElementById("admin-pin-step").style.display = "block";
+        document.getElementById("admin-form-step").style.display = "none";
+      }
       document.getElementById("admin-modal").classList.add("open");
     }
 
@@ -1953,16 +2869,20 @@
     function verifyAdminPin() {
       var pin = document.getElementById("admin-pin-input").value.trim();
       if (pin === "1234") {
-        isAdminUnlocked = true;
+        setActiveUserSession({
+          loggedIn: true,
+          isAdmin: true,
+          userId: "ADMIN",
+          nama: "Admin UD Beras Jasmine",
+          jabatan: "Administrator Pabrik",
+          photo: getDefaultAvatar("Admin")
+        });
         document.getElementById("admin-pin-step").style.display = "none";
         document.getElementById("admin-form-step").style.display = "block";
         document.getElementById("cfg-lat").value = config.officeLat;
         document.getElementById("cfg-lng").value = config.officeLng;
         document.getElementById("cfg-radius").value = config.maxRadius;
         document.getElementById("cfg-url").value = config.gsUrl;
-        populateRekapKaryawanDropdown();
-        renderRekapBulanan();
-        showToast("Mode Admin aktif: Anda bisa melihat semua karyawan.");
       } else {
         showToast("PIN Admin salah! Gunakan PIN default: 1234", "error");
       }
@@ -1982,7 +2902,7 @@
           showToast("Koordinat pabrik berhasil diambil! Klik Simpan Pengaturan.");
         },
         function(err) {
-          if (err.code === 1) {
+          if (err && err.code === 1) {
             showToast("Izin lokasi ditolak! Aktifkan izin lokasi di HP terlebih dahulu.", "error");
           } else {
             showToast("Gagal membaca GPS HP. Pastikan GPS HP menyala.", "error");
@@ -2009,7 +2929,8 @@
       config.gsUrl = newUrl || DEFAULT_GS_URL;
       safeSet("jasmine_cfg_v3", config);
 
-      document.getElementById("radius-label").textContent = "Radius Maks: " + config.maxRadius + "m";
+      var radiusEl = document.getElementById("radius-label");
+      if (radiusEl) radiusEl.textContent = "Radius Maks: " + config.maxRadius + "m";
       closeAdminModal();
       showToast("Pengaturan pabrik & Google Sheets disimpan!");
 
@@ -2021,18 +2942,24 @@
     }
 
     // ==========================================
-    // 10. INISIALISASI SAAT HALAMAN DIMUAT
+    // 12. INISIALISASI SAAT HALAMAN DIMUAT
     // ==========================================
-    document.getElementById("radius-label").textContent = "Radius Maks: " + config.maxRadius + "m";
     var periodeEl = document.getElementById("rekap-periode");
     if (periodeEl && !periodeEl.value) {
       periodeEl.value = getCurrentMonthStr();
     }
+    document.getElementById("reg-photo-preview").src = getDefaultAvatar("");
+    populateRegisteredNamesDatalist();
+    applyScreenVisibility();
     renderLogs();
     renderRekapBulanan();
+    renderKasbonSection();
+    renderAdminEmployeeList();
     refreshUIState();
     monitorPermissionState();
-    triggerGPSPermission();
+    if (authUser && authUser.loggedIn) {
+      triggerGPSPermission();
+    }
   </script>
 </body>
 </html>
