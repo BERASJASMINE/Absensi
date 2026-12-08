@@ -114,11 +114,73 @@
       gap: 5px;
       cursor: pointer;
       min-height: 40px;
+      position: relative;
     }
 
     .btn-admin:active, .btn-logout-sm:active {
       transform: scale(0.96);
       background: rgba(255, 255, 255, 0.24);
+    }
+
+    .notif-badge-dot {
+      display: none;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #ffffff;
+    }
+
+    .notif-badge-dot.show {
+      display: inline-flex;
+    }
+
+    .notif-banner-admin {
+      display: none;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.18);
+      animation: pulseBorder 2s infinite;
+    }
+
+    .notif-banner-admin.show {
+      display: block;
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { border-color: #f59e0b; }
+      50% { border-color: #dc2626; }
+    }
+
+    .notif-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .notif-banner-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notif-banner-list {
+      font-size: 12px;
+      color: #78350f;
+      margin-bottom: 8px;
     }
 
     .container {
@@ -945,6 +1007,7 @@
         <button type="button" id="btn-header-logout" class="btn-logout-sm" style="display:none;" onclick="logoutUser()">Keluar</button>
         <button type="button" class="btn-admin" onclick="openAdminModal()">
           <span>Admin</span>
+          <span id="header-kasbon-badge" class="notif-badge-dot">0</span>
         </button>
       </div>
     </div>
@@ -963,7 +1026,9 @@
       <div class="auth-tabs">
         <button type="button" id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Login Akun</button>
         <button type="button" id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">Registrasi</button>
-        <button type="button" id="tab-admin" class="auth-tab" onclick="switchAuthTab('admin')">Mode Admin</button>
+        <button type="button" id="tab-admin" class="auth-tab" onclick="switchAuthTab('admin')">
+          Mode Admin <span id="tab-kasbon-badge" class="notif-badge-dot" style="margin-left:3px;">0</span>
+        </button>
       </div>
 
       <!-- TAB 1: LOGIN KARYAWAN -->
@@ -1012,7 +1077,7 @@
             <option value="Penggilingan & Produksi">Penggilingan &amp; Produksi</option>
             <option value="Gudang & Packaging">Gudang &amp; Packaging</option>
             <option value="Sopir & Pengiriman">Sopir &amp; Pengiriman</option>
-            <option value="Admin & Keuangan">Admin &amp; Keuangan</option>
+            <option value="Admin & Keuangan">Admin & Keuangan</option>
             <option value="QC / Sortir Beras">QC / Sortir Beras</option>
             <option value="Umum">Umum</option>
           </select>
@@ -1051,6 +1116,25 @@
 
     <!-- HALAMAN UTAMA SETELAH LOGIN KARYAWAN / ADMIN -->
     <div id="main-app-screen" style="display:none;flex-direction:column;gap:14px;">
+
+      <!-- BANNER NOTIFIKASI KASBON BARU KHUSUS ADMIN -->
+      <section id="admin-kasbon-notif-banner" class="notif-banner-admin">
+        <div class="notif-banner-top">
+          <div class="notif-banner-title">
+            <span>🔔 Ada Pengajuan Kasbon Menunggu ACC!</span>
+          </div>
+          <span id="admin-notif-count-pill" class="badge-type badge-pending">0 Pengajuan</span>
+        </div>
+        <div id="admin-notif-summary-list" class="notif-banner-list"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary-sm" style="background:#b45309;" onclick="scrollToKasbonSection()">
+            Lihat &amp; ACC Kasbon Sekarang &darr;
+          </button>
+          <button type="button" class="btn-secondary" onclick="pullDataDariSheet()">
+            🔄 Cek Pengajuan Baru
+          </button>
+        </div>
+      </section>
 
       <!-- Jam Real-Time & Profil User Aktif -->
       <section class="card clock-card">
@@ -1173,7 +1257,7 @@
           <span id="admin-emp-count" class="status-pill active">0 Akun</span>
         </div>
         <div class="rekap-actions">
-          <button type="button" class="btn-primary-sm" onclick="pullDataDariSheet()">🔄 Sinkron Akun &amp; Limit dari GS</button>
+          <button type="button" class="btn-primary-sm" onclick="pullDataDariSheet()">🔄 Sinkron Akun &amp; Kasbon dari GS</button>
           <button type="button" class="btn-secondary" onclick="syncKaryawanKeSheet()">☁️ Kirim Akun &amp; Limit ke GS</button>
         </div>
         <div id="admin-emp-list"></div>
@@ -1223,19 +1307,25 @@
         </div>
 
         <div id="kasbon-admin-panel" style="display:none;margin-bottom:12px;">
-          <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:8px;">
-            Persetujuan &amp; Pencairan Kasbon (Periode Dipilih)
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+            <div style="font-size:12px;font-weight:800;color:#1e3a8a;">
+              Persetujuan &amp; Pencairan Kasbon
+            </div>
+            <button type="button" class="btn-primary-sm" style="padding:6px 10px;font-size:11px;" onclick="pullDataDariSheet()">
+              🔄 Refresh Kasbon GS
+            </button>
           </div>
           <div id="kasbon-admin-approval-list"></div>
         </div>
 
         <div style="margin-top:14px;">
-          <div style="font-size:12px;font-weight:800;color:#374151;margin-bottom:6px;">Riwayat Kasbon Periode Ini</div>
+          <div style="font-size:12px;font-weight:800;color:#374151;margin-bottom:6px;">Riwayat Kasbon</div>
           <div class="table-wrap">
             <table class="rekap-table">
               <thead>
                 <tr>
                   <th>Tanggal</th>
+                  <th>Periode</th>
                   <th>Nama</th>
                   <th>Nominal</th>
                   <th>Metode</th>
@@ -1245,7 +1335,7 @@
               </thead>
               <tbody id="kasbon-history-tbody">
                 <tr>
-                  <td colspan="6" style="text-align:center;color:#9ca3af;padding:12px;">Belum ada data kasbon pada periode ini.</td>
+                  <td colspan="7" style="text-align:center;color:#9ca3af;padding:12px;">Belum ada data kasbon.</td>
                 </tr>
               </tbody>
             </table>
@@ -1436,10 +1526,61 @@
       return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
     }
 
+    // Normalisasi format tanggal dari sheet (bisa ISO Date string, YYYY-MM-DD, DD/MM/YYYY, dll)
+    function normalizeSheetDateToIso(rawVal) {
+      if (!rawVal) return "";
+      var s = String(rawVal).trim();
+      if (!s) return "";
+
+      // Jika sudah YYYY-MM-DD atau ISO timestamp YYYY-MM-DDTHH:mm...
+      var isoMatch = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (isoMatch) {
+        return isoMatch[1] + "-" + isoMatch[2].padStart(2, "0") + "-" + isoMatch[3].padStart(2, "0");
+      }
+
+      // Jika DD/MM/YYYY atau DD-MM-YYYY
+      var slashMatch = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+      if (slashMatch) {
+        var dd = slashMatch[1].padStart(2, "0");
+        var mm = slashMatch[2].padStart(2, "0");
+        var yy = slashMatch[3].length === 2 ? ("20" + slashMatch[3]) : slashMatch[3];
+        return yy + "-" + mm + "-" + dd;
+      }
+
+      // Fallback parse Date JS (misal "Mon Dec 08 2026 ...")
+      var dt = new Date(s);
+      if (!isNaN(dt.getTime())) {
+        return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+      }
+      return s;
+    }
+
+    // Normalisasi periode agar selalu YYYY-MM (walaupun di GS kolom Periode terformat Date object)
+    function normalizePeriodeStr(rawPeriode, fallbackIsoDate) {
+      var s = String(rawPeriode || "").trim();
+      if (s) {
+        var ymMatch = s.match(/^(\d{4})-(\d{1,2})/);
+        if (ymMatch) {
+          return ymMatch[1] + "-" + ymMatch[2].padStart(2, "0");
+        }
+        var dt = new Date(s);
+        if (!isNaN(dt.getTime())) {
+          return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0");
+        }
+      }
+      var iso = normalizeSheetDateToIso(fallbackIsoDate);
+      if (iso && iso.length >= 7 && /^\d{4}-\d{2}/.test(iso)) {
+        return iso.slice(0, 7);
+      }
+      return getCurrentMonthStr();
+    }
+
     var usersList = safeGet("jasmine_users_v1", []);
     var authUser = safeGet("jasmine_auth_v1", null);
     var kasbonList = safeGet("jasmine_kasbon_v1", []);
     var adminEditingPhotoIdx = null;
+    var lastNotifiedPendingIds = {};
+    var adminPollingTimer = null;
 
     var session = safeGet("jasmine_session_v3", {
       dateStr: getTodayDateStr(),
@@ -1495,6 +1636,40 @@
     updateClock();
     setInterval(updateClock, 1000);
 
+    function playNotificationSound() {
+      try {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        var ctx = new AudioCtx();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+      } catch (e) {}
+    }
+
+    function sendBrowserNotification(title, bodyText) {
+      try {
+        if (!("Notification" in window)) return;
+        if (Notification.permission === "granted") {
+          new Notification(title, { body: bodyText });
+        } else if (Notification.permission !== "denied") {
+          Notification.requestPermission().then(function(perm) {
+            if (perm === "granted") {
+              new Notification(title, { body: bodyText });
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
     function showToast(msg, type) {
       var container = document.getElementById("toast-container");
       var el = document.createElement("div");
@@ -1503,7 +1678,7 @@
       container.appendChild(el);
       setTimeout(function() {
         if (el.parentNode) el.parentNode.removeChild(el);
-      }, 3800);
+      }, 4200);
     }
 
     function postToGS(payload) {
@@ -1683,6 +1858,7 @@
       });
 
       showToast("✅ Login berhasil! Halo, " + found.nama);
+      pullDataDariSheet(true);
     }
 
     function handleAdminAuthLogin() {
@@ -1692,6 +1868,12 @@
         return;
       }
       document.getElementById("auth-admin-pin").value = "";
+      try {
+        if ("Notification" in window && Notification.permission === "default") {
+          Notification.requestPermission();
+        }
+      } catch (e) {}
+
       setActiveUserSession({
         loggedIn: true,
         isAdmin: true,
@@ -1701,7 +1883,7 @@
         photo: getDefaultAvatar("Admin")
       });
       showToast("✅ Masuk Mode Admin! Menarik data terbaru dari Google Sheets...");
-      pullDataDariSheet();
+      pullDataDariSheet(false);
     }
 
     function setActiveUserSession(u) {
@@ -1731,16 +1913,33 @@
       renderRekapBulanan();
       renderKasbonSection();
       renderAdminEmployeeList();
+      startAdminAutoSync();
       triggerGPSPermission();
     }
 
     function logoutUser() {
       authUser = null;
       safeSet("jasmine_auth_v1", null);
+      if (adminPollingTimer) {
+        clearInterval(adminPollingTimer);
+        adminPollingTimer = null;
+      }
       applyScreenVisibility();
       populateRegisteredNamesDatalist();
       switchAuthTab("login");
       showToast("Anda telah keluar.");
+    }
+
+    function startAdminAutoSync() {
+      if (adminPollingTimer) {
+        clearInterval(adminPollingTimer);
+        adminPollingTimer = null;
+      }
+      if (authUser && authUser.loggedIn && authUser.isAdmin) {
+        adminPollingTimer = setInterval(function() {
+          pullDataDariSheet(true);
+        }, 25000);
+      }
     }
 
     function applyScreenVisibility() {
@@ -1753,11 +1952,13 @@
       var histBadge = document.getElementById("history-emp-badge");
       var kbReqForm = document.getElementById("kasbon-request-form");
       var kbAdminPanel = document.getElementById("kasbon-admin-panel");
+      var notifBanner = document.getElementById("admin-kasbon-notif-banner");
 
       if (!authUser || !authUser.loggedIn) {
         authScreen.style.display = "block";
         mainScreen.style.display = "none";
         btnLogout.style.display = "none";
+        if (notifBanner) notifBanner.classList.remove("show");
         return;
       }
 
@@ -1786,6 +1987,7 @@
         histBadge.textContent = authUser.nama;
         kbReqForm.style.display = "block";
         kbAdminPanel.style.display = "none";
+        if (notifBanner) notifBanner.classList.remove("show");
       }
     }
 
@@ -1821,8 +2023,9 @@
       var targetNama = String(nama || "").trim().toLowerCase();
       var totalCair = 0;
       kasbonList.forEach(function(item) {
+        var itemPeriode = normalizePeriodeStr(item.periode, item.tanggal);
         var cocokNama = !targetNama || String(item.nama || "").trim().toLowerCase() === targetNama;
-        var cocokPeriode = !periode || String(item.periode || "") === periode;
+        var cocokPeriode = !periode || itemPeriode === periode;
         var st = String(item.status || "").toUpperCase();
         if (cocokNama && cocokPeriode && st === "CAIR") {
           totalCair += Number(item.nominal) || 0;
@@ -1840,6 +2043,74 @@
       renderRekapBulanan();
       renderKasbonSection();
       renderAdminEmployeeList();
+    }
+
+    function scrollToKasbonSection() {
+      var sec = document.getElementById("kasbon-section");
+      if (sec) {
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function updateKasbonNotificationIndicators(triggerAlertIfNew) {
+      var pendingItems = kasbonList.filter(function(k) {
+        return String(k.status || "").trim().toUpperCase() === "MENUNGGU ACC";
+      });
+      var count = pendingItems.length;
+
+      var headerBadge = document.getElementById("header-kasbon-badge");
+      var tabBadge = document.getElementById("tab-kasbon-badge");
+      if (headerBadge) {
+        headerBadge.textContent = count;
+        headerBadge.classList.toggle("show", count > 0);
+      }
+      if (tabBadge) {
+        tabBadge.textContent = count;
+        tabBadge.classList.toggle("show", count > 0);
+      }
+
+      var banner = document.getElementById("admin-kasbon-notif-banner");
+      var pill = document.getElementById("admin-notif-count-pill");
+      var listDiv = document.getElementById("admin-notif-summary-list");
+
+      if (authUser && authUser.loggedIn && authUser.isAdmin && banner) {
+        if (count > 0) {
+          banner.classList.add("show");
+          if (pill) pill.textContent = count + " Menunggu ACC";
+          if (listDiv) {
+            listDiv.innerHTML = pendingItems.map(function(p) {
+              return "&bull; <strong>" + escapeHtml(p.nama) + "</strong> mengajukan <strong>" + formatRupiah(p.nominal) + "</strong> (" + escapeHtml(p.metode || "Cash") + " - Periode " + escapeHtml(normalizePeriodeStr(p.periode, p.tanggal)) + ")";
+            }).join("<br>");
+          }
+        } else {
+          banner.classList.remove("show");
+        }
+      }
+
+      if (triggerAlertIfNew && count > 0) {
+        var newlyArrived = [];
+        pendingItems.forEach(function(p) {
+          if (!lastNotifiedPendingIds[p.id]) {
+            lastNotifiedPendingIds[p.id] = true;
+            newlyArrived.push(p);
+          }
+        });
+
+        if (newlyArrived.length > 0 && authUser && authUser.loggedIn && authUser.isAdmin) {
+          var first = newlyArrived[0];
+          var msg = "🔔 Pengajuan Kasbon Baru: " + first.nama + " (" + formatRupiah(first.nominal) + ")";
+          if (newlyArrived.length > 1) {
+            msg += " + " + (newlyArrived.length - 1) + " lainnya";
+          }
+          showToast(msg, "warn");
+          playNotificationSound();
+          sendBrowserNotification("Pengajuan Kasbon Baru - UD Beras Jasmine", msg);
+        }
+      } else {
+        pendingItems.forEach(function(p) {
+          lastNotifiedPendingIds[p.id] = true;
+        });
+      }
     }
 
     function submitKasbonRequest() {
@@ -1895,7 +2166,8 @@
       document.getElementById("kb-ket").value = "";
 
       renderKasbonSection();
-      showToast("✅ Kasbon diajukan (MENUNGGU ACC). Sisa limit baru terpotong saat CAIR.");
+      updateKasbonNotificationIndicators(false);
+      showToast("✅ Kasbon diajukan (MENUNGGU ACC). Notifikasi siap dicek Admin.");
 
       postToGS({
         type: "kasbon",
@@ -1918,8 +2190,11 @@
       }
       if (!found) return;
 
+      var normPeriode = normalizePeriodeStr(found.periode, found.tanggal);
+      found.periode = normPeriode;
+
       var limitAkun = getKasbonLimitUser(found.nama);
-      var cairSekarang = hitungKasbonCairPeriode(found.nama, found.periode);
+      var cairSekarang = hitungKasbonCairPeriode(found.nama, normPeriode);
       var sisaSekarang = Math.max(0, limitAkun - cairSekarang);
 
       if (newStatus === "CAIR" && String(found.status).toUpperCase() !== "CAIR") {
@@ -1930,7 +2205,7 @@
       }
 
       found.status = newStatus;
-      var cairBaru = hitungKasbonCairPeriode(found.nama, found.periode);
+      var cairBaru = hitungKasbonCairPeriode(found.nama, normPeriode);
       var sisaBaru = Math.max(0, limitAkun - cairBaru);
       found.limit = limitAkun;
       found.sisaLimit = sisaBaru;
@@ -1938,9 +2213,10 @@
       safeSet("jasmine_kasbon_v1", kasbonList);
       renderKasbonSection();
       renderAdminEmployeeList();
+      updateKasbonNotificationIndicators(false);
 
       if (newStatus === "CAIR") {
-        showToast("✅ Kasbon " + found.nama + " DICAIRKAN! Limit berkurang & masuk potong gaji periode " + found.periode + ".");
+        showToast("✅ Kasbon " + found.nama + " DICAIRKAN! Limit berkurang & masuk potong gaji periode " + normPeriode + ".");
       } else if (newStatus === "LUNAS") {
         showToast("✅ Kasbon " + found.nama + " ditandai LUNAS. Limit kasbon kembali penuh.");
       } else {
@@ -1983,20 +2259,35 @@
         if (cairEl) cairEl.textContent = formatRupiah(cairAkun);
       }
 
+      // Panel Approval Admin: tampilkan SEMUA yang MENUNGGU ACC (lintas periode agar tidak tersembunyi) + transaksi periode aktif
       var appListEl = document.getElementById("kasbon-admin-approval-list");
       if (authUser.isAdmin && appListEl) {
-        var periodeRows = kasbonList.filter(function(k) {
-          return !periode || String(k.periode || "") === periode;
+        var adminRows = kasbonList.filter(function(k) {
+          var st = String(k.status || "MENUNGGU ACC").toUpperCase();
+          var kPer = normalizePeriodeStr(k.periode, k.tanggal);
+          return st === "MENUNGGU ACC" || !periode || kPer === periode;
         });
-        if (!periodeRows.length) {
-          appListEl.innerHTML = '<p style="font-size:12px;color:#9ca3af;">Belum ada pengajuan kasbon pada periode ini.</p>';
+
+        // Urutkan MENUNGGU ACC paling atas
+        adminRows.sort(function(a, b) {
+          var aWait = String(a.status || "").toUpperCase() === "MENUNGGU ACC" ? 0 : 1;
+          var bWait = String(b.status || "").toUpperCase() === "MENUNGGU ACC" ? 0 : 1;
+          return aWait - bWait;
+        });
+
+        if (!adminRows.length) {
+          appListEl.innerHTML = '<p style="font-size:12px;color:#9ca3af;">Belum ada pengajuan kasbon. Klik "Refresh Kasbon GS" untuk cek data terbaru.</p>';
         } else {
-          appListEl.innerHTML = periodeRows.map(function(k) {
+          appListEl.innerHTML = adminRows.map(function(k) {
             var st = String(k.status || "MENUNGGU ACC").toUpperCase();
-            return '<div class="admin-emp-card">' +
+            var kPer = normalizePeriodeStr(k.periode, k.tanggal);
+            var isPending = st === "MENUNGGU ACC";
+            var cardStyle = isPending ? 'style="background:#fffbeb;border-color:#f59e0b;"' : '';
+            return '<div class="admin-emp-card" ' + cardStyle + '>' +
               '<div>' +
                 '<div style="font-size:13px;font-weight:800;color:#111827;">' + escapeHtml(k.nama) + ' &bull; ' + formatRupiah(k.nominal) + '</div>' +
-                '<div style="font-size:11px;color:#6b7280;">' + escapeHtml(k.tanggalIndo || k.tanggal) + ' &bull; ' + escapeHtml(k.metode) + ' &bull; Status: <strong>' + escapeHtml(st) + '</strong></div>' +
+                '<div style="font-size:11px;color:#6b7280;">' + escapeHtml(k.tanggalIndo || k.tanggal) + ' (Periode ' + escapeHtml(kPer) + ') &bull; ' + escapeHtml(k.metode) + ' &bull; Status: <strong>' + escapeHtml(st) + '</strong></div>' +
+                (k.keterangan ? '<div style="font-size:11px;color:#374151;margin-top:2px;">Ket: ' + escapeHtml(k.keterangan) + '</div>' : '') +
               '</div>' +
               '<div class="admin-emp-actions">' +
                 '<button type="button" class="btn-mini-ok" onclick="updateStatusKasbon(\'' + escapeHtml(k.id) + '\', \'CAIR\')">Cairkan</button>' +
@@ -2009,19 +2300,23 @@
       }
 
       var visibleRows = kasbonList.filter(function(k) {
-        var cocokPeriode = !periode || String(k.periode || "") === periode;
-        if (!cocokPeriode) return false;
-        if (authUser.isAdmin) return true;
-        return String(k.nama || "").trim().toLowerCase() === String(authUser.nama || "").trim().toLowerCase();
+        var st = String(k.status || "MENUNGGU ACC").toUpperCase();
+        var kPer = normalizePeriodeStr(k.periode, k.tanggal);
+        if (authUser.isAdmin) {
+          return st === "MENUNGGU ACC" || !periode || kPer === periode;
+        }
+        var cocokNama = String(k.nama || "").trim().toLowerCase() === String(authUser.nama || "").trim().toLowerCase();
+        return cocokNama && (!periode || kPer === periode);
       });
 
       if (!visibleRows.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#9ca3af;padding:12px;">Belum ada data kasbon pada periode ' + escapeHtml(periode) + '.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#9ca3af;padding:12px;">Belum ada data kasbon pada periode ' + escapeHtml(periode) + '.</td></tr>';
         return;
       }
 
       tbody.innerHTML = visibleRows.map(function(k) {
         var st = String(k.status || "MENUNGGU ACC").toUpperCase();
+        var kPer = normalizePeriodeStr(k.periode, k.tanggal);
         var badgeCls = "badge-pending";
         if (st === "CAIR") badgeCls = "badge-cair";
         else if (st === "LUNAS") badgeCls = "badge-lunas";
@@ -2029,6 +2324,7 @@
 
         return '<tr>' +
           '<td>' + escapeHtml(k.tanggalIndo || k.tanggal) + '</td>' +
+          '<td>' + escapeHtml(kPer) + '</td>' +
           '<td><strong>' + escapeHtml(k.nama) + '</strong></td>' +
           '<td><strong>' + formatRupiah(k.nominal) + '</strong></td>' +
           '<td>' + escapeHtml(k.metode || "Cash") + '</td>' +
@@ -2046,7 +2342,7 @@
       if (countEl) countEl.textContent = usersList.length + " Akun";
 
       if (!usersList.length) {
-        listEl.innerHTML = '<p style="font-size:12px;color:#9ca3af;text-align:center;padding:10px 0;">Belum ada karyawan. Klik "Sinkron Akun &amp; Limit dari GS" di atas.</p>';
+        listEl.innerHTML = '<p style="font-size:12px;color:#9ca3af;text-align:center;padding:10px 0;">Belum ada karyawan. Klik "Sinkron Akun &amp; Kasbon dari GS" di atas.</p>';
         return;
       }
 
@@ -2631,7 +2927,7 @@
       var map = {};
       rows.forEach(function(r) {
         var nama = (r.nama || "-").trim();
-        var tgl = String(r.tanggal || "");
+        var tgl = normalizeSheetDateToIso(r.tanggal);
         var key = nama.toLowerCase() + "__" + tgl;
 
         if (!map[key]) {
@@ -2717,7 +3013,7 @@
       var periodeVal = periodeInput ? periodeInput.value : getCurrentMonthStr();
 
       var filtered = monthlyAttendance.filter(function(item) {
-        var tgl = String(item.tanggal || "");
+        var tgl = normalizeSheetDateToIso(item.tanggal);
         var cocokPeriode = !periodeVal || tgl.indexOf(periodeVal) === 0;
         if (!cocokPeriode) return false;
 
@@ -2771,19 +3067,22 @@
       }).join("");
     }
 
-    async function pullDataDariSheet() {
+    async function pullDataDariSheet(silentMode) {
       var targetUrl = config.gsUrl || DEFAULT_GS_URL;
       if (!targetUrl) {
-        showToast("URL Google Sheets belum diatur.", "warn");
+        if (!silentMode) showToast("URL Google Sheets belum diatur.", "warn");
         return;
       }
 
       try {
-        showToast("Menarik data akun, limit, absensi & kasbon dari GS...");
-        var res = await fetch(targetUrl, { method: "GET" });
+        if (!silentMode) showToast("Menarik data akun, limit, absensi & kasbon dari GS...");
+        // Anti-cache query param agar selalu baca data terbaru dari Google Sheets
+        var sep = targetUrl.indexOf("?") === -1 ? "?" : "&";
+        var fetchUrl = targetUrl + sep + "t=" + Date.now();
+        var res = await fetch(fetchUrl, { method: "GET", cache: "no-store" });
         var data = await res.json();
         if (!data || !data.ok) {
-          showToast("Gagal memuat data dari Sheet.", "warn");
+          if (!silentMode) showToast("Gagal memuat data dari Sheet.", "warn");
           return;
         }
 
@@ -2851,15 +3150,15 @@
 
         if (Array.isArray(data.absensi)) {
           monthlyAttendance = data.absensi.map(function(row, idx) {
-            var iso = row.tanggal || "";
+            var iso = normalizeSheetDateToIso(row.tanggal);
             var parts = iso.split("-");
             var indo = parts.length === 3 ? (parts[2] + "/" + parts[1] + "/" + parts[0]) : iso;
             return {
               id: "GS-" + (row.id || idx),
               tanggal: iso,
               tanggalIndo: indo,
-              nama: row.nama || "",
-              jabatan: row.jabatan || "",
+              nama: String(row.nama || "").trim(),
+              jabatan: String(row.jabatan || "").trim(),
               photo: findUserPhotoByName(row.nama || ""),
               jamMasuk: row.jamMasuk || "",
               jamPulang: row.jamPulang || "",
@@ -2874,22 +3173,23 @@
 
         if (Array.isArray(data.kasbon)) {
           kasbonList = data.kasbon.map(function(kb, idx) {
-            var iso = kb.tanggal || "";
+            var iso = normalizeSheetDateToIso(kb.tanggal);
+            var normPeriode = normalizePeriodeStr(kb.periode, iso);
             var parts = iso.split("-");
-            var indo = parts.length === 3 ? (parts[2] + "/" + parts[1] + "/" + parts[0]) : iso;
+            var indo = parts.length === 3 ? (parts[2] + "/" + parts[1] + "/" + parts[0]) : (iso || "-");
             return {
-              id: kb.id || ("GS-KB-" + idx),
-              periode: kb.periode || (iso ? iso.slice(0, 7) : getCurrentMonthStr()),
+              id: String(kb.id || ("GS-KB-" + idx)).trim(),
+              periode: normPeriode,
               tanggal: iso,
               tanggalIndo: indo,
-              nama: kb.nama || "",
-              jabatan: kb.jabatan || "",
+              nama: String(kb.nama || "").trim(),
+              jabatan: String(kb.jabatan || "").trim(),
               nominal: Number(kb.nominal) || 0,
               limit: Number(kb.limit) || DEFAULT_KASBON_LIMIT,
-              sisaLimit: Number(kb.sisaLimit) || DEFAULT_KASBON_LIMIT,
-              metode: kb.metode || "Cash",
-              status: String(kb.status || "MENUNGGU ACC").toUpperCase(),
-              keterangan: kb.keterangan || ""
+              sisaLimit: (kb.sisaLimit !== undefined && kb.sisaLimit !== null && kb.sisaLimit !== "") ? Number(kb.sisaLimit) : DEFAULT_KASBON_LIMIT,
+              metode: String(kb.metode || "Cash").trim(),
+              status: String(kb.status || "MENUNGGU ACC").trim().toUpperCase(),
+              keterangan: String(kb.keterangan || "").trim()
             };
           });
           safeSet("jasmine_kasbon_v1", kasbonList);
@@ -2899,9 +3199,18 @@
         renderRekapBulanan();
         renderKasbonSection();
         renderAdminEmployeeList();
-        showToast("✅ Data akun (" + usersList.length + "), limit, absensi & kasbon tersinkron!");
+        updateKasbonNotificationIndicators(true);
+
+        if (!silentMode) {
+          var pendingCnt = kasbonList.filter(function(k) {
+            return String(k.status || "").toUpperCase() === "MENUNGGU ACC";
+          }).length;
+          showToast("✅ Tersinkron! (" + usersList.length + " akun, " + kasbonList.length + " kasbon, " + pendingCnt + " menunggu ACC)");
+        }
       } catch (err) {
-        showToast("Gagal menarik data dari Sheet. Pastikan URL GS & akses 'Anyone' sudah benar.", "warn");
+        if (!silentMode) {
+          showToast("Gagal menarik data dari Sheet. Pastikan URL GS & akses 'Anyone' sudah benar.", "warn");
+        }
       }
     }
 
@@ -2936,6 +3245,12 @@
     function verifyAdminPin() {
       var pin = document.getElementById("admin-pin-input").value.trim();
       if (pin === "1234") {
+        try {
+          if ("Notification" in window && Notification.permission === "default") {
+            Notification.requestPermission();
+          }
+        } catch (e) {}
+
         setActiveUserSession({
           loggedIn: true,
           isAdmin: true,
@@ -2950,7 +3265,7 @@
         document.getElementById("cfg-lng").value = config.officeLng;
         document.getElementById("cfg-radius").value = config.maxRadius;
         document.getElementById("cfg-url").value = config.gsUrl;
-        pullDataDariSheet();
+        pullDataDariSheet(false);
       } else {
         showToast("PIN Admin salah! Gunakan PIN default: 1234", "error");
       }
@@ -3020,11 +3335,13 @@
     renderRekapBulanan();
     renderKasbonSection();
     renderAdminEmployeeList();
+    updateKasbonNotificationIndicators(false);
     refreshUIState();
     monitorPermissionState();
+    // Selalu tarik data terbaru saat halaman pertama kali dibuka (baik belum login maupun sudah login)
+    pullDataDariSheet(true);
     if (authUser && authUser.loggedIn) {
       triggerGPSPermission();
-      pullDataDariSheet();
     }
   </script>
 </body>
